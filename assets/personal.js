@@ -301,7 +301,7 @@ function fantasy(F) {
       svg.append("line").attr("x1", x(2025)).attr("y1", y(1)).attr("x2", x(2026)).attr("y2", y(live.rank)).attr("stroke", P.s1).attr("stroke-width", 2).attr("stroke-dasharray", "4 4");
       svg.append("g").selectAll("circle").data(S).join("circle").attr("cx", d => x(d.y)).attr("cy", d => y(d.live ? d.rank : d.final)).attr("r", d => d.champ ? 0 : 6)
         .attr("fill", d => d.live ? P.surface : P.s1).attr("stroke", d => d.live ? P.s1 : P.surface).attr("stroke-width", 2)
-        .on("mouseenter", (e, d) => showTip(e, d.live ? `<b>2026 (in progress)</b><br>${d.w}–${d.l}, 1st in the standings` : `<b>${d.y}</b><br>Finished ${d.final} of ${d.size} · ${d.w}–${d.l}<br>${d.pfRank === 1 ? "Most points in the league" : `#${d.pfRank} in points scored`}`)).on("mousemove", moveTip).on("mouseleave", hideTip);
+        .on("mouseenter", (e, d) => showTip(e, d.live ? `<b>2026 · ${F.s2026.team} (in progress)</b><br>${d.w}–${d.l}, #${d.rank} in the standings` : `<b>${d.y} · ${d.team}</b><br>Finished ${d.final} of ${d.size} · ${d.w}–${d.l}<br>${d.pfRank === 1 ? "Most points in the league" : `#${d.pfRank} in points scored`}<br>Champion: ${d.champion}`)).on("mousemove", moveTip).on("mouseleave", hideTip);
       const ch = S.filter(d => d.champ);
       svg.append("g").selectAll("path.star").data(ch).join("path").attr("class", "star").attr("d", d3.symbol(d3.symbolStar, 260)).attr("transform", d => `translate(${x(d.y)},${y(1)})`).attr("fill", P.s2).attr("stroke", P.surface).attr("stroke-width", 1.5)
         .on("mouseenter", (e, d) => showTip(e, `<b>${d.y}: Champion</b><br>${d.w}–${d.l} regular season`)).on("mousemove", moveTip).on("mouseleave", hideTip);
@@ -320,7 +320,7 @@ function fantasy(F) {
       const D = F.luck.slice().sort((a, b) => a.me - b.me);
       svg.append("g").selectAll("circle").data(D).join("circle").attr("cx", d => x(d.ap)).attr("cy", d => y(d.wp)).attr("r", d => d.me ? 7 : 5)
         .attr("fill", d => d.me ? P.s2 : P.muted).attr("fill-opacity", d => d.me ? 1 : .7).attr("stroke", P.surface).attr("stroke-width", 1.5)
-        .on("mouseenter", (e, d) => showTip(e, `<b>${d.me ? "Me, " : ""}${d.y}${d.y === 2026 ? " (so far)" : ""}</b><br>Record ${d.w}–${d.l} · all-play ${pct(d.ap)}<br>${d.luck >= 0 ? "+" : ""}${d.luck.toFixed(1)} wins vs. expected`)).on("mousemove", moveTip).on("mouseleave", hideTip);
+        .on("mouseenter", (e, d) => showTip(e, `<b>${d.name}, ${d.y}${d.y === 2026 ? " (so far)" : ""}</b><br>Record ${d.w}–${d.l} · all-play ${pct(d.ap)}<br>${d.luck >= 0 ? "+" : ""}${d.luck.toFixed(1)} wins vs. expected`)).on("mousemove", moveTip).on("mouseleave", hideTip);
       svg.append("text").attr("class", "halo").attr("x", x(.98)).attr("y", y(.98) + 16).attr("text-anchor", "end").text("luck-neutral");
     }
     { // careers
@@ -334,9 +334,10 @@ function fantasy(F) {
       svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(.5)).attr("y2", y(.5)).attr("stroke", P.ink).attr("stroke-dasharray", "4 4").attr("stroke-width", 1.5);
       svg.append("g").selectAll("circle").data(C.slice().sort((a, b) => a.me - b.me)).join("circle").attr("cx", d => x(d.ppg)).attr("cy", d => y(d.pct)).attr("r", d => r(d.titles))
         .attr("fill", d => d.me ? P.s2 : P.s1).attr("fill-opacity", d => d.me ? 1 : .55).attr("stroke", P.surface).attr("stroke-width", 2)
-        .on("mouseenter", (e, d) => showTip(e, `<b>${d.me ? "Me" : "A league manager"}</b><br>${pct(d.pct)} wins · ${d.ppg} pts/game<br>${d.n} seasons · ${d.titles} title${d.titles === 1 ? "" : "s"} · ${d.playoffs} playoff trips`)).on("mousemove", moveTip).on("mouseleave", hideTip);
-      const me = C.find(d => d.me);
-      svg.append("text").attr("class", "lbl-strong halo").attr("x", x(me.ppg) + r(me.titles) + 6).attr("y", y(me.pct) + 4).text("Me");
+        .on("mouseenter", (e, d) => showTip(e, `<b>${d.name}</b><br>${pct(d.pct)} wins · ${d.ppg} pts/game<br>${d.n} seasons since 2015 · ${d.playoffs} playoff trips<br>${d.titles} title${d.titles === 1 ? "" : "s"} all-time (½ = shared)`)).on("mousemove", moveTip).on("mouseleave", hideTip);
+      svg.append("g").selectAll("text").data(C).join("text").attr("class", d => d.me ? "lbl-strong halo" : "halo").style("font-size", "11px").style("pointer-events", "none")
+        .attr("x", d => x(d.ppg) > W - 60 ? x(d.ppg) : x(d.ppg) + (x(d.ppg) > W - 110 ? -r(d.titles) - 4 : r(d.titles) + 4))
+        .attr("y", d => x(d.ppg) > W - 60 ? y(d.pct) + r(d.titles) + 13 : y(d.pct) + 4).attr("text-anchor", d => x(d.ppg) > W - 60 ? "middle" : x(d.ppg) > W - 110 ? "end" : "start").text(d => d.me ? "Matt (me)" : d.name);
     }
     { // draft slot
       const W = 560, H = 280, m = { t: 14, r: 10, b: 36, l: 44 }, svg = fresh("#ff-draft", W, H);
@@ -346,7 +347,7 @@ function fantasy(F) {
       svg.append("text").attr("x", (m.l + W - m.r) / 2).attr("y", H - 2).attr("text-anchor", "middle").text("First-round pick");
       svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(.5)).attr("y2", y(.5)).attr("stroke", P.ink).attr("stroke-dasharray", "4 4").attr("stroke-width", 1.5);
       svg.append("g").selectAll("circle").data(bySlot).join("circle").attr("cx", d => x(d.k) + x.bandwidth() / 2).attr("cy", d => y(d.p)).attr("r", 7).attr("fill", d => d.k <= 3 ? P.s2 : P.s1).attr("stroke", P.surface).attr("stroke-width", 2)
-        .on("mouseenter", (e, d) => showTip(e, `<b>Pick ${d.k}</b><br>Average finish: ${pct(d.p)} down the standings<br>${d.n} seasons`)).on("mousemove", moveTip).on("mouseleave", hideTip);
+        .on("mouseenter", (e, d) => showTip(e, `<b>Pick ${d.k}</b><br>Average finish: ${pct(d.p)} down the standings<br>${d.n} seasons, e.g. ${F.slots.filter(q => q.pick === d.k).slice(-3).map(q => `${q.y} ${q.name} (${q.player}, finished ${q.final})`).join('<br>')}`)).on("mousemove", moveTip).on("mouseleave", hideTip);
       svg.append("g").selectAll("line.s").data(bySlot).join("line").attr("class", "s").attr("x1", d => x(d.k) + x.bandwidth() / 2).attr("x2", d => x(d.k) + x.bandwidth() / 2).attr("y1", y(.5)).attr("y2", d => y(d.p) + (d.p > .5 ? -7 : 7)).attr("stroke", P.muted).attr("stroke-width", 2);
       svg.append("text").attr("class", "halo").attr("x", W - m.r).attr("y", y(.5) - 6).attr("text-anchor", "end").text("middle of the pack");
       svg.append("text").attr("class", "halo").attr("x", m.l + 4).attr("y", y(0) + 12).text("↑ better finish");
