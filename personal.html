@@ -70,14 +70,14 @@
     <div class="eyebrow">Computer vision · Desktop app</div>
     <h2>Intersection Watch: an AI traffic camera</h2>
     <p>A Windows app that watches the intersection outside my window through a USB webcam. It finds and tracks every vehicle, reads the traffic lights, flags bad driving (red-light runners, blocking the box, right on red without stopping, near misses) and keeps only those clips, plus traffic stats like cars per hour and light timing.</p>
-  </div></div>
+  </div><a class="btn primary" href="https://matt-albar.github.io/traffic-cam/" target="_blank" rel="noopener">See the live traffic stats ↗</a></div>
   <figure class="card shot"><img src="assets/intersection-demo.svg" alt="Illustration of the Intersection Watch live view with detection boxes on cars, the intersection zone, two traffic lights and a flagged red-light runner"><figcaption>An illustration of the live view (not a real camera frame): detection boxes on each vehicle, the intersection zone, two lights being read, and a red-light runner flagged in orange.</figcaption></figure>
   <div class="grid-3" style="margin-top:16px">
     <div class="card"><h3>See</h3><p>YOLO11 detects cars, trucks, buses, motorcycles and people on the GPU; ByteTrack follows each one frame to frame.</p></div>
     <div class="card"><h3>Judge</h3><p>A rules engine turns tracks, zones and light states into incidents, measuring speed in car-widths per second so it works near and far. Simulated-traffic tests cover each rule.</p></div>
     <div class="card"><h3>Keep</h3><p>Saves a 15-second clip of each incident with the reason, blurs plates and faces for sharing, and logs every passing car to SQLite for a stats dashboard.</p></div>
   </div>
-  <div class="tags" style="margin-top:16px"><span class="tag">Python</span><span class="tag">YOLO11</span><span class="tag">ByteTrack</span><span class="tag">OpenCV</span><span class="tag">PySide6</span><span class="tag">SQLite</span><span class="tag">Built with Claude Code</span></div>
+  <div class="tags" style="margin-top:16px"><span class="tag">Python</span><span class="tag">YOLO11</span><span class="tag">ByteTrack</span><span class="tag">OpenCV</span><span class="tag">PySide6</span><span class="tag">SQLite</span><span class="tag">Built with Claude Code</span><a class="tag" href="https://github.com/matt-albar/traffic-cam" target="_blank" rel="noopener">Stats site ↗</a></div>
 </div></section>
 
 <!-- CribGuessr -->
