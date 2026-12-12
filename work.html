@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work case studies · Matt Albar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/theme.js"></script>
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="index.html">Matt Albar<span>.</span></a>
+  <div class="nav-r"><ul><li><a href="index.html#featured">Featured</a></li><li><a href="work.html">Work</a></li><li><a href="index.html#tools">Tools</a></li><li><a href="index.html#about">About</a></li><li><a href="personal.html">Personal projects</a></li></ul><button class="theme-btn" id="theme-btn" type="button"></button></div>
+</div></nav>
+
+<header class="page-hero"><div class="wrap">
+  <div class="eyebrow">Work case studies</div>
+  <h1>Selection research & people analytics, in practice</h1>
+  <p class="lede">How I've applied I-O psychology at Charter Communications (Spectrum) and GAF. Each one covers the business problem, the approach and the outcome.</p>
+  <p class="callout" style="max-width:760px">Confidentiality note: company data, internal charts and code aren't shown. The numbers in the text are aggregate outcomes I've shared publicly. Every chart marked <b>SIMULATED</b> uses made-up data generated in your browser to show the kind of analysis I ran, not the actual results. To see the methods in action, try the <a href="tools/adverse-impact.html">adverse impact calculator</a> or the <a href="tools/survival.html">simulated survival demo</a>.</p>
+</div></header>
+
+<div class="wrap with-toc" style="padding-bottom:64px">
+  <nav class="toc">
+    <b style="display:block;margin-bottom:6px">Spectrum</b>
+    <a href="#fit-finder">Fit Finder</a><a href="#validation">Assessment validation</a><a href="#fairness">Adverse impact & AI fairness</a><a href="#retention">Retention survival</a><a href="#compliance">Recruiter compliance</a><a href="#leadership">Leadership profiles</a>
+    <b style="display:block;margin:14px 0 6px">GAF</b>
+    <a href="#agility">Agility scorecard</a><a href="#leadtime">Order lead time</a>
+  </nav>
+  <article class="prose">
+
+    <h2 id="fit-finder">Spectrum Fit Finder <span class="badge" style="vertical-align:middle">★ SIOP & SHRM HRM Impact Award</span></h2>
+    <div class="kv"><div><b>15k+</b><span>job seekers matched</span></div><div><b>1k+</b><span>hires</span></div><div><b>Stage 1</b><span>of an award-winning 4-stage process</span></div></div>
+    <h3>Problem</h3>
+    <p>Fit Finder is a recruitment-marketing tool that matches job seekers to Spectrum roles from their interests and preferences. Leadership needed to know whether it was producing hires, and whether it served every applicant group equally well.</p>
+    <h3>Approach</h3>
+    <ul>
+      <li>Joined the tool's response data with applicant-tracking records to follow each candidate from match through application to hire.</li>
+      <li>Built recurring funnel views (apply → assess → interview → offer → hire), split by Fit Finder source and by the jobs it most often recommended.</li>
+      <li>Compared assessment completion rates across gender and ethnicity groups, for Fit Finder and non-Fit Finder applicants, to catch any equity gaps the tool might introduce.</li>
+      <li>Automated the pipeline in R, replacing manual Excel pulls.</li>
+    </ul>
+    <h3>Outcome</h3>
+    <p>The evaluation showed real hiring impact: 15k+ job seekers matched and 1k+ hires. Fit Finder is the first stage of Spectrum's four-stage virtual job tryout for store specialists, which <a href="https://www.siop.org/post/charter-communications-named-2023-hrm-impact-award-winner/" target="_blank" rel="noopener">won the SIOP & SHRM HRM Impact Award</a> for evidence-based HR practice.</p>
+    <div class="card chart-card figure"><h4>Where candidates drop out, by source<span class="sim">SIMULATED</span></h4><p class="sub">Share of applicants reaching each stage. Fit Finder candidates arrive already matched to a role. Hover a bar.</p><div class="legend" id="f-funnel-lg"></div><div id="f-funnel" class="chart"></div></div>
+    <div class="card chart-card figure"><h4>Assessment completion rate by applicant group<span class="sim">SIMULATED</span></h4><p class="sub">Equity check: each group's completion rate relative to the highest group. Dashed line = 4/5ths (80%).</p><div id="f-equity" class="chart"></div></div>
+    <div class="tags"><span class="tag">Program evaluation</span><span class="tag">Funnel analytics</span><span class="tag">Equity analysis</span><span class="tag">R</span></div>
+
+    <h2 id="validation">Validating hiring assessments end to end</h2>
+    <div class="kv"><div><b>700–800</b><span>sellers in a concurrent validation</span></div><div><b>3</b><span>parallel call-center studies</span></div><div><b>55–58</b><span>productive days gained per year</span></div></div>
+    <h3>Problem</h3>
+    <p>Pre-employment tests and AI-scored interviews have to predict job performance and hold up legally. Several roles needed new or refreshed validation evidence.</p>
+    <h3>Approach</h3>
+    <ul>
+      <li><b>Job analysis:</b> SME focus groups and stratified job-analysis questionnaires to define what the work requires.</li>
+      <li><b>Criterion data:</b> for an enterprise B2B sales assessment, drove matched incumbent–supervisor data collection to 43% incumbent and 58% supervisor completion.</li>
+      <li><b>Call-center studies:</b> ran inbound sales, retention and outbound telemarketing validations in parallel, setting sample and tenure criteria and making item keep/cut recommendations.</li>
+      <li><b>Cut scores, go-live and hypercare</b> with each business owner.</li>
+      <li><b>Utility analysis</b> turning validity into business value, such as productive work days gained and score bands linked to promotion rates.</li>
+    </ul>
+    <div class="card chart-card figure"><h4>Assessment score vs. supervisor performance rating<span class="sim">SIMULATED</span></h4><p class="sub">Each dot is one incumbent. Drag the slider to change the true validity and watch the cloud and the expectancy chart respond.</p><div class="ctrl"><label for="f-r">Validity</label><input id="f-r" type="range" min="0" max="0.6" step="0.05" value="0.35"><b id="f-r-v">r = .35</b><button class="tab" id="f-reseed" type="button">Re-sample</button></div><div id="f-scatter" class="chart"></div></div>
+    <div class="card chart-card figure"><h4>Expectancy chart: odds of a top-third performer, by score band<span class="sim">SIMULATED</span></h4><p class="sub">The format business owners actually use to set cut scores.</p><div id="f-expect" class="chart"></div></div>
+    <div class="tags"><span class="tag">Criterion validation</span><span class="tag">Job analysis</span><span class="tag">Utility analysis</span><span class="tag">Cut scores</span></div>
+
+    <h2 id="fairness">Adverse impact & AI fairness</h2>
+    <h3>Problem</h3>
+    <p>Every selection step, especially AI-scored video interviews, has to be monitored for adverse impact under the Uniform Guidelines (UGESP). A growing patchwork of state laws now regulates AI in hiring.</p>
+    <h3>Approach</h3>
+    <ul>
+      <li>Recurring 4/5ths-rule pass-rate testing, paired with statistical significance tests, broken down by item and by location.</li>
+      <li>A structured UGESP review of an AI interviewing vendor covering validation evidence, scoring methodology and human oversight. Conclusion: <b>not legally defensible</b>, so it wasn't adopted.</li>
+      <li>A maintained multi-state matrix of AI employment legislation.</li>
+    </ul>
+    <p><a class="btn ghost" href="tools/adverse-impact.html">Try the adverse impact calculator →</a></p>
+    <div class="card chart-card figure"><h4>Impact ratio by location<span class="sim">SIMULATED</span></h4><p class="sub">40 simulated locations. Red = below 4/5ths <em>and</em> statistically significant (Fisher p < .05). Small samples swing widely, which is why both tests matter.</p><div id="f-loc" class="chart"></div></div>
+    <div class="tags"><span class="tag">UGESP</span><span class="tag">4/5ths rule</span><span class="tag">AI governance</span></div>
+
+    <h2 id="retention">Do assessment scores predict who stays?</h2>
+    <h3>Problem</h3>
+    <p>Retail and call-center roles have expensive early turnover. Does the assessment's recommendation band tell us anything about who will still be here at 90, 180 or 360 days?</p>
+    <h3>Approach</h3>
+    <ul>
+      <li>Built survival curves of new-hire tenure by recommendation band in 30-day bins over the first year.</li>
+      <li>Turned a manual Excel process into a reusable R workflow for quarterly readouts (for example, a 1Q25 Stores assessment readout).</li>
+      <li>Paired retention results with funnel completion rates by region to show where candidates drop out.</li>
+    </ul>
+    <p><a class="btn ghost" href="tools/survival.html">See the method on simulated data →</a></p>
+    <div class="card chart-card figure"><h4>Still employed at 90, 180 and 360 days, by recommendation band<span class="sim">SIMULATED</span></h4><p class="sub">The quarterly readout format: one line per band, read across the first year.</p><div class="legend" id="f-ret-lg"></div><div id="f-ret" class="chart"></div></div>
+    <div class="tags"><span class="tag">Survival analysis</span><span class="tag">Kaplan–Meier</span><span class="tag">R</span></div>
+
+    <h2 id="compliance">Recruiter compliance scorecard</h2>
+    <div class="kv"><div><b>+30%</b><span>recruiter compliance</span></div><div><b>$5k/yr</b><span>license savings (−20% inactive)</span></div><div><b>~10%</b><span>shorter time-to-hire (contributed)</span></div></div>
+    <p>Built the process-compliance scorecard and appeals process used across Talent Acquisition, backed by monthly audits of assessment usage, disposition coding and interview documentation. Tableau, Alteryx and Oracle FDI dashboards track completion, score distributions and sourcing KPIs, with quarterly insights for the Talent Acquisition Council.</p>
+    <div class="card chart-card figure"><h4>Monthly recruiter compliance rate<span class="sim">SIMULATED</span></h4><p class="sub">Share of requisitions passing the monthly audit. The scorecard and appeals process launch at the dashed line.</p><div id="f-comp" class="chart"></div></div>
+    <div class="tags"><span class="tag">Tableau</span><span class="tag">Alteryx</span><span class="tag">Oracle FDI</span><span class="tag">Process audit</span></div>
+
+    <h2 id="leadership">Leadership success profiles & interview bank</h2>
+    <p>Built success profiles, talent maps and interview guides for about 290 store, market and area leaders, isolating the competencies that predict store performance. Rebuilt the enterprise interview-question bank from 425 items to 236 validated, competency-mapped questions, then wrote 180 new behavioral questions for retail, field sales and call-center leadership.</p>
+    <div class="card chart-card figure"><h4>Rebuilding the interview question bank</h4><p class="sub">Real counts from the project. Hover a bar.</p><div id="f-bank" class="chart"></div></div>
+    <div class="tags"><span class="tag">Competency modeling</span><span class="tag">Structured interviewing</span></div>
+
+    <h2 id="agility">GAF · Agility scorecard & org health</h2>
+    <h3>Problem</h3>
+    <p>GAF was rolling out agile ways of working and needed evidence that day-to-day work was connecting to business outcomes.</p>
+    <h3>Approach</h3>
+    <ul>
+      <li>Designed a measurement framework linking corporate strategy, program portfolios and cross-functional projects to impact metrics.</li>
+      <li>Analyzed a 21-practice organizational agility survey (decision-making, role clarity, knowledge sharing and more) over three waves from 2018 to 2020, including the shift to remote work.</li>
+      <li>Automated per-practice trend charts in R for leadership readouts, and supported C-suite strategic planning.</li>
+      <li>Introduced an agile project methodology and stood up a Community of Practice.</li>
+    </ul>
+    <div class="card chart-card figure"><h4>Agility survey: first wave vs. third wave<span class="sim">SIMULATED</span></h4><p class="sub">Average agreement (1–5) on a sample of practices. Hover for the change.</p><div class="legend" id="f-agility-lg"></div><div id="f-agility" class="chart"></div></div>
+    <div class="tags"><span class="tag">Survey research</span><span class="tag">Org health</span><span class="tag">Change management</span></div>
+
+    <h2 id="leadtime">GAF · Order lead-time analysis</h2>
+    <p>For an operations initiative, I analyzed a year of commercial order data to compare the delivery dates customers requested with the dates orders were scheduled, splitting top distributors from everyone else and stocking from non-stocking SKUs. The results fed recommendations for order-management and inventory policy.</p>
+    <div class="card chart-card figure"><h4>Scheduled vs. requested delivery date<span class="sim">SIMULATED</span></h4><p class="sub">Days between the date the customer asked for and the date the order was scheduled. Negative = early, positive = late.</p><div class="ctrl"><label for="f-lead-g">Customers</label><select id="f-lead-g"><option value="top">Top distributors</option><option value="other">All other customers</option></select></div><div id="f-lead" class="chart"></div></div>
+    <div class="tags"><span class="tag">Operations analytics</span><span class="tag">R</span><span class="tag">ggplot2</span></div>
+
+  </article>
+</div>
+
+<footer><div class="wrap">
+  <div>© 2026 Matt Albar</div>
+  <div><a href="https://www.linkedin.com/in/mattalbar/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/matt-albar" target="_blank" rel="noopener">GitHub</a><a href="mailto:matt.albar@gmail.com">Email</a></div>
+</div></footer>
+<div class="tooltip" id="tt"></div>
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="assets/work.js"></script>
+</body>
+</html>

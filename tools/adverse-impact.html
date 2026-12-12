@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adverse impact calculator · Matt Albar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/theme.js"></script>
+<style>
+  .ai-grid { display: grid; grid-template-columns: 340px 1fr; gap: 28px; align-items: start; }
+  .inputs table { width: 100%; border-collapse: collapse; }
+  .inputs th { text-align: left; font-size: 13px; color: var(--ink-3); font-weight: 600; padding: 6px 4px; }
+  .inputs td { padding: 6px 4px; }
+  .inputs input { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; }
+  .verdict { border-radius: 12px; padding: 14px 16px; margin-top: 14px; font-size: 15px; }
+  .verdict.ok { background: var(--green-soft); color: var(--green-ink); }
+  .verdict.warn { background: var(--gold-soft); color: var(--gold-ink); }
+  .verdict.bad { background: var(--red-soft); color: var(--red); }
+  .verdict b { display: block; margin-bottom: 4px; }
+  @media (max-width: 880px) { .ai-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="../index.html">Matt Albar<span>.</span></a>
+  <div class="nav-r"><ul><li><a href="../index.html#featured">Featured</a></li><li><a href="../work.html">Work</a></li><li><a href="../index.html#tools">Tools</a></li><li><a href="../index.html#about">About</a></li><li><a href="../personal.html">Personal projects</a></li></ul><button class="theme-btn" id="theme-btn" type="button"></button></div>
+</div></nav>
+
+<header class="page-hero"><div class="wrap">
+  <div class="eyebrow">Interactive tool</div>
+  <h1>Adverse impact calculator</h1>
+  <p class="lede">Does a hiring step select one group at a meaningfully lower rate than another? Enter counts for a reference group (usually the highest-rate group) and a focal group. Everything runs in your browser, and nothing is sent anywhere.</p>
+</div></header>
+
+<div class="wrap" style="padding-bottom:64px">
+  <div class="ai-grid">
+    <div class="card inputs">
+      <table>
+        <tr><th></th><th>Applicants</th><th>Passed</th></tr>
+        <tr><td><b>Reference</b></td><td><input id="na" type="number" min="1" value="400"></td><td><input id="pa" type="number" min="0" value="240"></td></tr>
+        <tr><td><b>Focal</b></td><td><input id="nb" type="number" min="1" value="150"></td><td><input id="pb" type="number" min="0" value="66"></td></tr>
+      </table>
+      <div id="verdict"></div>
+      <p style="font-size:13px;color:var(--ink-3);margin-top:14px">Example numbers are made up. Use your own.</p>
+    </div>
+    <div>
+      <div class="card chart-card">
+        <h3>Selection rates</h3>
+        <p class="sub">The dashed line marks 80% of the reference group's rate (the 4/5ths threshold).</p>
+        <div id="ai-chart" class="chart"></div>
+      </div>
+      <div class="kv" id="ai-kv"></div>
+    </div>
+  </div>
+
+  <div class="prose">
+    <h2>How to read this</h2>
+    <p><b>Impact ratio (4/5ths rule).</b> Under the Uniform Guidelines on Employee Selection Procedures (UGESP), a focal-group selection rate below 80% of the highest group's rate is generally treated as evidence of adverse impact. It's a practical rule of thumb, not a statistical test.</p>
+    <p><b>Statistical significance.</b> With large samples, small gaps become "significant". With small samples, big gaps may not be. I report a two-proportion Z-test (a |Z| of 1.96 or more is roughly p &lt; .05, and practitioners often use about 2 standard deviations) and Fisher's exact test, which holds up better at small n.</p>
+    <p><b>Practical significance.</b> The shortfall is how many more focal-group passes would close the gap to 80%. If moving one or two people flips the result, treat the finding as fragile.</p>
+    <p class="callout">These checks are evidence to weigh together, not a legal conclusion. When a step shows adverse impact, the next questions are about job-relatedness (validation evidence) and whether a less discriminatory alternative exists.</p>
+  </div>
+</div>
+
+<footer><div class="wrap">
+  <div>© 2026 Matt Albar</div>
+  <div><a href="https://www.linkedin.com/in/mattalbar/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/matt-albar" target="_blank" rel="noopener">GitHub</a><a href="mailto:matt.albar@gmail.com">Email</a></div>
+</div></footer>
+<div class="tooltip" id="tt"></div>
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const pct = d3.format(".1%");
+function fisher(a, b, c, d) { // two-sided, 2x2 [[a,b],[c,d]]
+  const n = a + b + c + d, r1 = a + b, c1 = a + c, r2 = c + d, c2 = b + d;
+  const L = [0]; for (let i = 1; i <= n; i++) L[i] = L[i - 1] + Math.log(i);
+  const p = x => Math.exp(L[r1] + L[r2] + L[c1] + L[c2] - L[n] - L[x] - L[r1 - x] - L[c1 - x] - L[r2 - c1 + x]);
+  const lo = Math.max(0, c1 - r2), hi = Math.min(r1, c1), p0 = p(a);
+  let s = 0; for (let x = lo; x <= hi; x++) { const px = p(x); if (px <= p0 * (1 + 1e-7)) s += px; }
+  return Math.min(1, s);
+}
+function normCdf(z) { // Abramowitz-Stegun
+  const t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989423 * Math.exp(-z * z / 2);
+  const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+  return z > 0 ? 1 - p : p;
+}
+function run() {
+  const na = +$("na").value, pa = +$("pa").value, nb = +$("nb").value, pb = +$("pb").value;
+  if (!(na > 0 && nb > 0) || pa > na || pb > nb || pa < 0 || pb < 0) { $("verdict").innerHTML = `<div class="verdict warn"><b>Check the inputs</b>Passes can't exceed applicants.</div>`; return; }
+  const ra = pa / na, rb = pb / nb, ir = ra > 0 ? rb / ra : NaN;
+  const pp = (pa + pb) / (na + nb), se = Math.sqrt(pp * (1 - pp) * (1 / na + 1 / nb));
+  const z = se > 0 ? (rb - ra) / se : 0, pz = 2 * (1 - normCdf(Math.abs(z)));
+  const pf = fisher(pa, na - pa, pb, nb - pb);
+  const need = Math.max(0, Math.ceil(0.8 * ra * nb - pb));
+  const fails = ir < 0.8, sig = pf < 0.05 || Math.abs(z) >= 1.96;
+  const cls = fails && sig ? "bad" : (fails || sig ? "warn" : "ok");
+  const msg = fails && sig ? "Adverse impact indicated: below 4/5ths and statistically significant."
+    : fails ? "Below 4/5ths but not statistically significant. Watch it, and check sample size."
+    : sig ? "Passes 4/5ths, but the gap is statistically significant. Large samples can do this."
+    : "No adverse impact indicated by either test.";
+  $("verdict").innerHTML = `<div class="verdict ${cls}"><b>${cls === "ok" ? "✓" : "⚠"} ${msg}</b></div>`;
+  $("ai-kv").innerHTML = [[isNaN(ir) ? "–" : ir.toFixed(2), "impact ratio (≥ 0.80 passes)"], [z.toFixed(2), `Z-statistic (p = ${pz < .001 ? "<.001" : pz.toFixed(3)})`],
+    [pf < .001 ? "<.001" : pf.toFixed(3), "Fisher's exact p"], [pct(ra), "reference selection rate"], [pct(rb), "focal selection rate"], [need, "more focal passes to reach 80%"]]
+    .map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("");
+  draw([{ g: "Reference", r: ra, n: na, p: pa }, { g: "Focal", r: rb, n: nb, p: pb }], ra * 0.8);
+}
+function draw(data, thr) {
+  d3.select("#ai-chart").selectAll("*").remove();
+  const W = 560, H = 170, m = { t: 10, r: 60, b: 26, l: 86 };
+  const svg = d3.select("#ai-chart").append("svg").attr("viewBox", `0 0 ${W} ${H}`);
+  const y = d3.scaleBand().domain(data.map(d => d.g)).range([m.t, H - m.b]).padding(.35);
+  const x = d3.scaleLinear().domain([0, Math.max(1e-9, d3.max(data, d => d.r)) * 1.1]).nice().range([m.l, W - m.r]);
+  svg.append("g").attr("class", "grid").selectAll("line").data(x.ticks(5)).join("line").attr("x1", x).attr("x2", x).attr("y1", m.t).attr("y2", H - m.b);
+  svg.append("g").selectAll("text").data(x.ticks(5)).join("text").attr("x", x).attr("y", H - 6).attr("text-anchor", "middle").text(d3.format(".0%"));
+  const tt = $("tt");
+  svg.selectAll("rect").data(data).join("rect").attr("x", x(0)).attr("y", d => y(d.g)).attr("height", y.bandwidth()).attr("rx", 4)
+    .attr("width", d => Math.max(0, x(d.r) - x(0))).attr("fill", (d, i) => i ? colors().s2 : colors().s1)
+    .on("mouseenter", (e, d) => { tt.innerHTML = `<b>${d.g}</b><br>${d.p} of ${d.n} passed (${pct(d.r)})`; tt.style.opacity = 1; tt.style.left = e.clientX + 12 + "px"; tt.style.top = e.clientY - 40 + "px"; })
+    .on("mouseleave", () => tt.style.opacity = 0);
+  svg.selectAll("text.l").data(data).join("text").attr("class", "lbl-strong").attr("x", m.l - 8).attr("y", d => y(d.g) + y.bandwidth() / 2 + 4).attr("text-anchor", "end").text(d => d.g);
+  svg.selectAll("text.v").data(data).join("text").attr("x", d => x(d.r) + 6).attr("y", d => y(d.g) + y.bandwidth() / 2 + 4).text(d => pct(d.r));
+  svg.append("line").attr("x1", x(thr)).attr("x2", x(thr)).attr("y1", m.t - 4).attr("y2", H - m.b).attr("stroke", colors().ink).attr("stroke-dasharray", "4 4").attr("stroke-width", 1.5);
+  svg.append("text").attr("x", x(thr)).attr("y", m.t + 2).attr("dx", 4).attr("class", "lbl-strong").style("font-size", "11px").text("4/5ths");
+}
+["na", "pa", "nb", "pb"].forEach(id => $(id).addEventListener("input", run));
+onTheme(run);
+</script>
+</body>
+</html>

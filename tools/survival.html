@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tenure survival demo · Matt Albar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/theme.js"></script>
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="../index.html">Matt Albar<span>.</span></a>
+  <div class="nav-r"><ul><li><a href="../index.html#featured">Featured</a></li><li><a href="../work.html">Work</a></li><li><a href="../index.html#tools">Tools</a></li><li><a href="../index.html#about">About</a></li><li><a href="../personal.html">Personal projects</a></li></ul><button class="theme-btn" id="theme-btn" type="button"></button></div>
+</div></nav>
+
+<header class="page-hero"><div class="wrap">
+  <div class="eyebrow">Interactive demo · simulated data</div>
+  <h1>Do assessment scores predict who stays?</h1>
+  <p class="lede">This is the method behind my quarterly retention readouts, run on <b>simulated</b> new hires. Each hire gets an assessment band. Kaplan–Meier curves then show the share still employed at each day of their first year.</p>
+</div></header>
+
+<div class="wrap" style="padding-bottom:64px">
+  <div class="card chart-card">
+    <div class="ctrl">
+      <label>Hires per band <input id="n" type="range" min="30" max="1000" step="10" value="300"> <b id="nv"></b></label>
+      <label style="margin-left:18px">Assessment effect <input id="eff" type="range" min="0" max="100" value="50"> <b id="ev"></b></label>
+      <button class="tab" id="resim">Re-simulate</button>
+    </div>
+    <div class="legend" id="lg"></div>
+    <div id="km" class="chart"></div>
+    <p class="foot"><b>Simulated data. Not from any employer.</b> Tenure follows an exponential model with an early-turnover bump. Hires still employed at day 360 (or who joined recently) are censored. Curves stop once fewer than 15 hires remain at risk.</p>
+  </div>
+  <div class="kv" id="km-kv"></div>
+  <div class="prose">
+    <h2>Why survival analysis?</h2>
+    <p>"Percent still employed" is misleading when hires join at different times: someone hired last month <em>can't</em> have reached 180 days yet. Kaplan–Meier handles this by counting each person only while they're observable (censoring). That gives a fair curve per group.</p>
+    <p>In practice, I pair these curves with funnel and completion data. If the "highly recommended" band holds noticeably more hires at 90 and 180 days, that supports the assessment's business value and feeds a utility analysis.</p>
+  </div>
+</div>
+
+<footer><div class="wrap">
+  <div>© 2026 Matt Albar</div>
+  <div><a href="https://www.linkedin.com/in/mattalbar/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/matt-albar" target="_blank" rel="noopener">GitHub</a><a href="mailto:matt.albar@gmail.com">Email</a></div>
+</div></footer>
+<div class="tooltip" id="tt"></div>
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const BANDS = [{ k: "Highly recommended", cv: "s2", h: 1.0 }, { k: "Recommended", cv: "s1", h: 1.7 }, { k: "Proceed with caution", cv: "s3", h: 2.8 }];
+let seed = 7;
+function sim() {
+  const n = +$("n").value, eff = +$("eff").value / 100;
+  const rng = d3.randomLcg(seed), exp = d3.randomExponential.source(rng);
+  return BANDS.map(b => {
+    const mult = 1 + (b.h - 1) * eff, base = 1 / 520; // ~50% annual turnover at baseline
+    const rows = d3.range(n).map(() => {
+      let t = exp(base * mult)();
+      if (rng() < 0.12 * mult / 2) t = Math.min(t, rng() * 45); // early no-show / washout bump
+      const follow = 200 + rng() * 400; // staggered start dates => censoring
+      const end = Math.min(360, follow);
+      return t <= end ? { t: Math.max(1, Math.round(t)), e: 1 } : { t: Math.round(end), e: 0 };
+    });
+    return { ...b, curve: km(rows), n };
+  });
+}
+function km(rows) {
+  const times = [...new Set(rows.filter(r => r.e).map(r => r.t))].sort((a, b) => a - b);
+  let s = 1; const out = [{ t: 0, s: 1, risk: rows.length }];
+  for (const t of times) {
+    const risk = rows.filter(r => r.t >= t).length, d = rows.filter(r => r.t === t && r.e).length;
+    if (risk < 15) break; s *= 1 - d / risk; out.push({ t, s, risk });
+  }
+  return out;
+}
+const at = (c, day) => { let v = 1; for (const p of c) { if (p.t <= day) v = p.s; else break; } return v; };
+function draw() {
+  const P = colors(); BANDS.forEach(b => b.c = P[b.cv]);
+  $("nv").textContent = $("n").value; $("ev").textContent = (v => v == 0 ? "none" : v < 40 ? "weak" : v < 70 ? "moderate" : "strong")(+$("eff").value);
+  const groups = sim();
+  $("lg").innerHTML = groups.map(g => `<span><i style="background:${g.c}"></i>${g.k}</span>`).join("");
+  d3.select("#km").selectAll("*").remove();
+  const W = 900, H = 360, m = { t: 14, r: 150, b: 34, l: 46 };
+  const svg = d3.select("#km").append("svg").attr("viewBox", `0 0 ${W} ${H}`);
+  const x = d3.scaleLinear().domain([0, 360]).range([m.l, W - m.r]);
+  const y = d3.scaleLinear().domain([0, 1]).range([H - m.b, m.t]);
+  svg.append("g").attr("class", "grid").selectAll("line").data([.25, .5, .75, 1]).join("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y).attr("y2", y);
+  svg.append("g").selectAll("text").data([0, .25, .5, .75, 1]).join("text").attr("x", m.l - 8).attr("y", d => y(d) + 4).attr("text-anchor", "end").text(d3.format(".0%"));
+  svg.append("g").selectAll("text").data(d3.range(0, 361, 60)).join("text").attr("x", x).attr("y", H - 12).attr("text-anchor", "middle").text(d => d);
+  svg.append("text").attr("x", (W - m.r + m.l) / 2).attr("y", H).attr("text-anchor", "middle").text("Days since hire");
+  svg.append("text").attr("x", W - m.r).attr("y", m.t + 4).attr("text-anchor", "end").style("font-weight", 700).style("fill", P.red).text("SIMULATED");
+  const line = d3.line().x(d => x(d.t)).y(d => y(d.s)).curve(d3.curveStepAfter);
+  groups.forEach(g => {
+    const pts = g.curve;
+    svg.append("path").attr("d", line(pts)).attr("fill", "none").attr("stroke", g.c).attr("stroke-width", 2);
+  });
+  // direct labels at end, de-collided
+  const ends = groups.map(g => ({ g, y: y(g.curve.at(-1).s), x: g.curve.at(-1).t })).sort((a, b) => a.y - b.y);
+  for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 16) ends[i].y = ends[i - 1].y + 16;
+  ends.forEach(e => svg.append("text").attr("x", W - m.r + 8).attr("y", e.y + 4).attr("class", "lbl-strong").text(`${e.g.k} ${d3.format(".0%")(e.g.curve.at(-1).s)}`));
+  // crosshair
+  const cross = svg.append("line").attr("y1", m.t).attr("y2", H - m.b).attr("stroke", P.ink3).style("opacity", 0);
+  const tt = $("tt");
+  svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", W - m.r - m.l).attr("height", H - m.b - m.t).attr("fill", "transparent")
+    .on("mousemove", e => {
+      const [mx] = d3.pointer(e), day = Math.round(Math.max(0, Math.min(360, x.invert(mx))));
+      cross.attr("x1", x(day)).attr("x2", x(day)).style("opacity", 1);
+      tt.innerHTML = `<b>Day ${day}</b><br>` + groups.map(g => `<span style="color:${g.c}">●</span> ${g.k}: ${d3.format(".0%")(at(g.curve, day))}`).join("<br>");
+      tt.style.opacity = 1; tt.style.left = Math.min(e.clientX + 14, innerWidth - 260) + "px"; tt.style.top = e.clientY - 80 + "px";
+    })
+    .on("mouseleave", () => { cross.style("opacity", 0); tt.style.opacity = 0; });
+  const hi = groups[0].curve, lo = groups[2].curve;
+  $("km-kv").innerHTML = [[d3.format(".0%")(at(hi, 90)), "highly recommended still employed at 90 days"], [d3.format(".0%")(at(lo, 90)), "proceed-with-caution still employed at 90 days"],
+    [`${Math.round((at(hi, 180) - at(lo, 180)) * 100)} pts`, "retention gap at 180 days"]].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("");
+}
+["n", "eff"].forEach(id => $(id).addEventListener("input", draw));
+$("resim").addEventListener("click", () => { seed = Math.floor(Math.random() * 1e6); draw(); });
+onTheme(draw);
+</script>
+</body>
+</html>

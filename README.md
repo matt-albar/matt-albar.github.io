@@ -1,0 +1,22 @@
+# matt-albar.github.io
+
+Personal portfolio for Matt Albar: I-O psychology, talent selection research and people analytics.
+
+**Live:** https://matt-albar.github.io
+
+## Structure
+| Path | What |
+|---|---|
+| `index.html` | Home: hero chart, featured work project (Fit Finder), case-study cards, tools, about, personal-project teasers |
+| `personal.html` | Personal projects: CribGuessr, Valorant, watch log, NJ basketball |
+| `work.html` | Long-form work case studies (narrative only, no proprietary data) |
+| `tools/adverse-impact.html` | Interactive 4/5ths-rule, Z-test and Fisher's exact calculator |
+| `tools/survival.html` | Kaplan–Meier tenure demo on simulated data |
+| `assets/` | Styles, chart code (D3 v7) and headshot |
+| `data/` | Small, scrubbed data files (as JS, so pages also open from disk) that drive the charts |
+
+Plain static HTML with no build step. GitHub Pages serves it straight from `main`.
+
+## Data & privacy
+Work projects (Charter/Spectrum, GAF) are described as case studies only. No company data, figures or code are published.
+Side-project data is trimmed to what each chart needs: no teammate names, account handles or third-party player names.
