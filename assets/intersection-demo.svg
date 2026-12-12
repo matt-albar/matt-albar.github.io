@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" font-family="Inter, Segoe UI, sans-serif" role="img" aria-label="Illustration of the Intersection Watch live view: cars with detection boxes, the intersection zone, two traffic lights and a flagged red-light runner">
+  <defs>
+    <pattern id="walk" width="14" height="10" patternUnits="userSpaceOnUse"><rect width="8" height="10" fill="#e9edf2" opacity=".85"/></pattern>
+    <pattern id="walkv" width="10" height="14" patternUnits="userSpaceOnUse"><rect width="10" height="8" fill="#e9edf2" opacity=".85"/></pattern>
+    <filter id="glow"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+  <!-- window chrome -->
+  <rect width="960" height="560" rx="12" fill="#1b2027"/>
+  <rect x="0" y="0" width="960" height="40" rx="12" fill="#262c35"/><rect x="0" y="28" width="960" height="12" fill="#262c35"/>
+  <text x="18" y="26" fill="#e8ecf1" font-size="14" font-weight="600">Intersection Watch</text>
+  <g font-size="13" fill="#9aa4b1"><text x="200" y="26" fill="#fff" font-weight="600">Live view</text><text x="290" y="26">Set up</text><text x="356" y="26">Clips</text><text x="410" y="26">Stats</text><text x="462" y="26">Settings</text></g>
+  <rect x="200" y="32" width="70" height="3" rx="1.5" fill="#2a9d8f"/>
+  <circle cx="838" cy="20" r="5" fill="#e76f51"/><text x="850" y="25" fill="#e8ecf1" font-size="12">REC · 30 fps</text>
+
+  <!-- camera frame -->
+  <g transform="translate(16,52)">
+    <rect width="660" height="492" rx="6" fill="#4a5058"/>
+    <!-- grass/sidewalk corners -->
+    <g fill="#5b6b52"><rect x="0" y="0" width="220" height="160" rx="6"/><rect x="440" y="0" width="220" height="160" rx="6"/><rect x="0" y="330" width="220" height="162" rx="6"/><rect x="440" y="330" width="220" height="162" rx="6"/></g>
+    <g fill="#8d939a"><path d="M0 150h214v-150h10v160H0z"/><path d="M660 150H446V0h-10v160h224z"/><path d="M0 340h214v152h10V330H0z"/><path d="M660 340H446v152h-10V330h224z"/></g>
+    <!-- lane markings -->
+    <g stroke="#e9c46a" stroke-width="3"><line x1="330" y1="0" x2="330" y2="120"/><line x1="330" y1="372" x2="330" y2="492"/><line x1="0" y1="245" x2="176" y2="245"/><line x1="484" y1="245" x2="660" y2="245"/></g>
+    <g stroke="#e9edf2" stroke-width="2" stroke-dasharray="14 12" opacity=".6"><line x1="275" y1="0" x2="275" y2="120"/><line x1="385" y1="0" x2="385" y2="120"/><line x1="275" y1="372" x2="275" y2="492"/><line x1="385" y1="372" x2="385" y2="492"/></g>
+    <!-- crosswalks -->
+    <rect x="224" y="128" width="212" height="22" fill="url(#walk)"/><rect x="224" y="342" width="212" height="22" fill="url(#walk)"/>
+    <rect x="184" y="160" width="22" height="170" fill="url(#walkv)"/><rect x="454" y="160" width="22" height="170" fill="url(#walkv)"/>
+    <!-- intersection zone -->
+    <polygon points="214,156 446,156 446,336 214,336" fill="#2a9d8f" fill-opacity=".10" stroke="#2a9d8f" stroke-width="2.5" stroke-dasharray="8 6"/>
+    <text x="222" y="174" fill="#7fd3c8" font-size="12" font-weight="600">INTERSECTION BOX</text>
+    <!-- approach lanes -->
+    <g fill="none" stroke-width="2" stroke-dasharray="4 5" opacity=".9">
+      <rect x="334" y="6" width="98" height="114" stroke="#9fb4ff"/><text x="340" y="22" fill="#c9d4ff" font-size="11" stroke="none">LANE N</text>
+      <rect x="6" y="250" width="168" height="74" stroke="#9fb4ff"/><text x="12" y="316" fill="#c9d4ff" font-size="11" stroke="none">LANE W</text>
+    </g>
+    <!-- traffic lights -->
+    <g><rect x="452" y="96" width="22" height="54" rx="4" fill="#111"/><circle cx="463" cy="108" r="6" fill="#ff4b3e"/><circle cx="463" cy="108" r="9" fill="#ff4b3e" opacity=".55" filter="url(#glow)"/><circle cx="463" cy="123" r="5" fill="#333"/><circle cx="463" cy="138" r="5" fill="#333"/>
+      <rect x="446" y="90" width="34" height="66" fill="none" stroke="#ff7b70" stroke-width="2"/><rect x="482" y="90" width="66" height="18" rx="3" fill="#ff7b70"/><text x="487" y="103" font-size="11" font-weight="700" fill="#1b2027">N-S · RED</text></g>
+    <g><rect x="186" y="340" width="54" height="22" rx="4" fill="#111"/><circle cx="198" cy="351" r="5" fill="#333"/><circle cx="213" cy="351" r="5" fill="#333"/><circle cx="228" cy="351" r="6" fill="#5ff5e0"/><circle cx="228" cy="351" r="9" fill="#5ff5e0" opacity=".5" filter="url(#glow)"/>
+      <rect x="180" y="334" width="66" height="34" fill="none" stroke="#5ff5e0" stroke-width="2"/><rect x="104" y="370" width="74" height="18" rx="3" fill="#5ff5e0"/><text x="109" y="383" font-size="11" font-weight="700" fill="#1b2027">E-W · GREEN</text></g>
+
+    <!-- cars: body + detection box + label -->
+    <g font-size="11" font-weight="600">
+      <!-- queued N lane cars (stopped) -->
+      <rect x="344" y="62" width="34" height="56" rx="8" fill="#c9ced6"/><rect x="340" y="58" width="42" height="64" fill="none" stroke="#2a9d8f" stroke-width="2"/><rect x="340" y="44" width="78" height="15" fill="#2a9d8f"/><text x="344" y="55" fill="#fff">car 0.93 #41</text>
+      <rect x="392" y="10" width="34" height="56" rx="8" fill="#3f6fb5"/><rect x="388" y="6" width="42" height="64" fill="none" stroke="#2a9d8f" stroke-width="2"/>
+      <!-- E-W through traffic (green) -->
+      <rect x="40" y="258" width="64" height="32" rx="8" fill="#e6e1d6"/><rect x="36" y="254" width="72" height="40" fill="none" stroke="#2a9d8f" stroke-width="2"/><rect x="36" y="240" width="78" height="15" fill="#2a9d8f"/><text x="40" y="251" fill="#fff">car 0.96 #38</text>
+      <rect x="520" y="200" width="88" height="36" rx="8" fill="#8a96a3"/><rect x="516" y="196" width="96" height="44" fill="none" stroke="#2a9d8f" stroke-width="2"/><rect x="516" y="182" width="84" height="15" fill="#2a9d8f"/><text x="520" y="193" fill="#fff">truck 0.88 #35</text>
+      <!-- motion trail of violator -->
+      <path d="M296 492 C296 430 300 380 300 300" stroke="#e76f51" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round" fill="none"/>
+      <!-- the violator: came from S on red -->
+      <rect x="282" y="214" width="36" height="58" rx="8" fill="#b23a2b"/><rect x="274" y="206" width="52" height="74" fill="none" stroke="#e76f51" stroke-width="3.5"/>
+      <rect x="274" y="186" width="148" height="20" fill="#e76f51"/><text x="280" y="200" fill="#fff" font-size="12" font-weight="700">⚠ Ran a red light · #44</text>
+      <!-- pedestrian -->
+      <circle cx="474" cy="190" r="6" fill="#f1d3b3"/><rect x="469" y="196" width="10" height="16" rx="3" fill="#264653"/><rect x="462" y="180" width="24" height="36" fill="none" stroke="#e9c46a" stroke-width="2"/><rect x="488" y="164" width="28" height="15" fill="#e9c46a"/><text x="491" y="175" fill="#1b2027">ped</text>
+    </g>
+    <text x="650" y="484" text-anchor="end" fill="#e8ecf1" font-size="11" opacity=".8">ILLUSTRATION · not a real camera frame</text>
+  </g>
+
+  <!-- side panel -->
+  <g transform="translate(692,52)" fill="#e8ecf1">
+    <rect width="252" height="492" rx="6" fill="#232931"/>
+    <text x="16" y="28" font-size="13" font-weight="700">Last hour</text>
+    <g font-size="12"><text x="16" y="54" fill="#9aa4b1">Cars</text><text x="236" y="54" text-anchor="end" font-weight="600">412</text>
+      <text x="16" y="76" fill="#9aa4b1">People on foot</text><text x="236" y="76" text-anchor="end" font-weight="600">37</text>
+      <text x="16" y="98" fill="#9aa4b1">Avg green, N-S</text><text x="236" y="98" text-anchor="end" font-weight="600">41 s</text>
+      <text x="16" y="120" fill="#9aa4b1">Cars per green</text><text x="236" y="120" text-anchor="end" font-weight="600">9.3</text></g>
+    <line x1="16" x2="236" y1="138" y2="138" stroke="#38404b"/>
+    <text x="16" y="162" font-size="13" font-weight="700">Incidents today</text>
+    <g font-size="12">
+      <rect x="16" y="174" width="220" height="44" rx="6" fill="#3a2a26"/><rect x="16" y="174" width="4" height="44" rx="2" fill="#e76f51"/><text x="28" y="192" font-weight="600">Ran a red light</text><text x="28" y="209" fill="#c7b2ab">4:12 PM · clip saved (15 s)</text>
+      <rect x="16" y="226" width="220" height="44" rx="6" fill="#2c3139"/><rect x="16" y="226" width="4" height="44" rx="2" fill="#e9c46a"/><text x="28" y="244" font-weight="600">Blocked the crosswalk</text><text x="28" y="261" fill="#9aa4b1">2:47 PM · clip saved</text>
+      <rect x="16" y="278" width="220" height="44" rx="6" fill="#2c3139"/><rect x="16" y="278" width="4" height="44" rx="2" fill="#e9c46a"/><text x="28" y="296" font-weight="600">Right on red, no stop</text><text x="28" y="313" fill="#9aa4b1">11:05 AM · clip saved</text>
+    </g>
+    <line x1="16" x2="236" y1="340" y2="340" stroke="#38404b"/>
+    <text x="16" y="364" font-size="13" font-weight="700">Cars per hour</text>
+    <g fill="#2a9d8f"><rect x="16" y="430" width="14" height="30" rx="2"/><rect x="34" y="420" width="14" height="40" rx="2"/><rect x="52" y="400" width="14" height="60" rx="2"/><rect x="70" y="384" width="14" height="76" rx="2"/><rect x="88" y="396" width="14" height="64" rx="2"/><rect x="106" y="408" width="14" height="52" rx="2"/><rect x="124" y="402" width="14" height="58" rx="2"/><rect x="142" y="390" width="14" height="70" rx="2"/><rect x="160" y="380" width="14" height="80" rx="2"/><rect x="178" y="392" width="14" height="68" rx="2"/><rect x="196" y="412" width="14" height="48" rx="2"/><rect x="214" y="426" width="14" height="34" rx="2" fill="#e76f51"/></g>
+    <text x="16" y="478" font-size="10" fill="#9aa4b1">6 AM</text><text x="236" y="478" font-size="10" fill="#9aa4b1" text-anchor="end">now</text>
+  </g>
+</svg>

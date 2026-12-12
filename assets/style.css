@@ -232,3 +232,13 @@ body.personal .tag { background: var(--p-gold-soft); color: var(--ink-2); }
   .kv { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 560px) { .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+
+/* featured personal project */
+.pcard.pfeat, #personal .grid-4 .pcard:last-child { grid-column: span 2; }
+.pcard.pfeat { background: var(--p-soft); border-color: var(--p-teal); }
+.pcard.pfeat h3 { font-size: 22px; }
+.proj.featured-proj { background: linear-gradient(180deg, var(--p-soft), transparent 420px); border-top: 4px solid var(--p-gold); }
+@media (max-width: 560px) { .pcard.pfeat, #personal .grid-4 .pcard:last-child { grid-column: auto; } }
+figure.shot { margin: 0; padding: 12px; }
+figure.shot img { display: block; width: 100%; height: auto; border-radius: 8px; }
+figure.shot figcaption { font-size: 13px; color: var(--ink2); margin-top: 10px; }

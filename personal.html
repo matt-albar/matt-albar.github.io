@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Personal projects · Matt Albar</title>
-<meta name="description" content="Personal data projects by Matt Albar: house-price guessing, Valorant, a three-year watch log and NJ high school basketball.">
+<meta name="description" content="Personal data projects by Matt Albar: a fantasy football analytics site, an AI traffic camera, house-price guessing, Valorant, a three-year watch log and NJ high school basketball.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
@@ -14,15 +14,71 @@
 <nav class="nav"><div class="wrap">
   <a class="brand" href="index.html">Matt Albar<span>.</span></a>
   <div class="nav-r"><ul>
-    <li><a href="#cribguessr">CribGuessr</a></li><li><a href="#valorant">Valorant</a></li><li><a href="#watch">Watch log</a></li><li><a href="#basketball">Basketball</a></li><li><a href="index.html">← Professional site</a></li>
+    <li><a href="#fantasy">Fantasy football</a></li><li><a href="#intersection">Traffic cam</a></li><li><a href="#cribguessr">CribGuessr</a></li><li><a href="#valorant">Valorant</a></li><li><a href="#watch">Watch log</a></li><li><a href="#basketball">Basketball</a></li><li><a href="index.html">← Professional site</a></li>
   </ul><button class="theme-btn" id="theme-btn" type="button"></button></div>
 </div></nav>
 
 <header class="page-hero"><div class="wrap">
   <div class="eyebrow">Personal projects</div>
   <h1>Curiosity, quantified</h1>
-  <p class="lede">The same habits I use at work (log it, clean it, test the hunch) pointed at games, sports, TV and a YouTube series.</p>
+  <p class="lede">The same habits I use at work (log it, clean it, test the hunch) pointed at fantasy football, a traffic camera, games, TV and a YouTube series.</p>
 </div></header>
+
+<!-- Fantasy football (featured) -->
+<section class="proj featured-proj" id="fantasy"><div class="wrap">
+  <div class="section-head"><div>
+    <div class="eyebrow">Featured · League analytics site</div>
+    <h2>West Milford Fantasy Football, 2010 to today</h2>
+    <p>My biggest personal build: a full history and analytics site for our 12-team league. I stitched together NFL.com exports, years of league spreadsheets and Sleeper's live API into one dataset, then built standings, brackets, head-to-head records, all-play luck, playoff odds, draft grades and injury luck on top of it. It updates weekly during the season.</p>
+  </div><a class="btn primary" href="https://matt-albar.github.io/wmffb/" target="_blank" rel="noopener">Open the league site ↗</a></div>
+  <div class="kv" id="ff-kv" style="grid-template-columns:repeat(5,1fr)"></div>
+  <div class="chart-row">
+    <div class="card chart-card">
+      <h3>My finish, season by season</h3>
+      <p class="sub">Final standing out of 10 teams (12 from 2021). Higher is better; the star is a title.</p>
+      <div id="ff-finish" class="chart"></div>
+    </div>
+    <div class="card chart-card">
+      <h3>Skill or schedule?</h3>
+      <p class="sub">Each dot is one team-season, 2023–2026. All-play win % = record if you played every team every week.</p>
+      <div class="legend" id="ff-luck-lg"></div>
+      <div id="ff-luck" class="chart"></div>
+      <p class="foot">Dots below the line won fewer games than their scoring deserved: unlucky schedule.</p>
+    </div>
+  </div>
+  <div class="chart-row">
+    <div class="card chart-card">
+      <h3>Every manager's career</h3>
+      <p class="sub">Win % vs. points per game, managers with 4+ seasons since 2015. Dot size = titles.</p>
+      <div class="legend" id="ff-career-lg"></div>
+      <div id="ff-career" class="chart"></div>
+      <p class="foot">Other managers aren't named here; the league site has the full leaderboard.</p>
+    </div>
+    <div class="card chart-card">
+      <h3>Does a top draft pick matter?</h3>
+      <p class="sub">Average final finish by first-round pick, 2015–2025 (0% = champion, 100% = last).</p>
+      <div id="ff-draft" class="chart"></div>
+      <p class="foot" id="ff-draft-foot"></p>
+    </div>
+  </div>
+  <div class="tags" style="margin-top:16px"><span class="tag">Python</span><span class="tag">Sleeper API</span><span class="tag">Data wrangling</span><span class="tag">D3</span><span class="tag">All-play luck index</span><a class="tag" href="https://github.com/matt-albar/wmffb" target="_blank" rel="noopener">Code ↗</a></div>
+</div></section>
+
+<!-- Intersection Watch -->
+<section class="proj" id="intersection"><div class="wrap">
+  <div class="section-head"><div>
+    <div class="eyebrow">Computer vision · Desktop app</div>
+    <h2>Intersection Watch: an AI traffic camera</h2>
+    <p>A Windows app that watches the intersection outside my window through a USB webcam. It finds and tracks every vehicle, reads the traffic lights, flags bad driving (red-light runners, blocking the box, right on red without stopping, near misses) and keeps only those clips, plus traffic stats like cars per hour and light timing.</p>
+  </div></div>
+  <figure class="card shot"><img src="assets/intersection-demo.svg" alt="Illustration of the Intersection Watch live view with detection boxes on cars, the intersection zone, two traffic lights and a flagged red-light runner"><figcaption>An illustration of the live view (not a real camera frame): detection boxes on each vehicle, the intersection zone, two lights being read, and a red-light runner flagged in orange.</figcaption></figure>
+  <div class="grid-3" style="margin-top:16px">
+    <div class="card"><h3>See</h3><p>YOLO11 detects cars, trucks, buses, motorcycles and people on the GPU; ByteTrack follows each one frame to frame.</p></div>
+    <div class="card"><h3>Judge</h3><p>A rules engine turns tracks, zones and light states into incidents, measuring speed in car-widths per second so it works near and far. Simulated-traffic tests cover each rule.</p></div>
+    <div class="card"><h3>Keep</h3><p>Saves a 15-second clip of each incident with the reason, blurs plates and faces for sharing, and logs every passing car to SQLite for a stats dashboard.</p></div>
+  </div>
+  <div class="tags" style="margin-top:16px"><span class="tag">Python</span><span class="tag">YOLO11</span><span class="tag">ByteTrack</span><span class="tag">OpenCV</span><span class="tag">PySide6</span><span class="tag">SQLite</span><span class="tag">Built with Claude Code</span></div>
+</div></section>
 
 <!-- CribGuessr -->
 <section class="proj" id="cribguessr"><div class="wrap">
@@ -183,6 +239,7 @@
 <script src="data/valorant.js"></script>
 <script src="data/watch.js"></script>
 <script src="data/basketball.js"></script>
+<script src="data/wmffb.js"></script>
 <script src="assets/personal.js"></script>
 </body>
 </html>
