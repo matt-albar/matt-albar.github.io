@@ -25,7 +25,7 @@
 <div class="wrap with-toc" style="padding-bottom:64px">
   <nav class="toc">
     <b style="display:block;margin-bottom:6px">Spectrum</b>
-    <a href="#fit-finder">Fit Finder</a><a href="#validation">Assessment validation</a><a href="#fairness">Adverse impact & AI fairness</a><a href="#retention">Retention survival</a><a href="#compliance">Recruiter compliance</a><a href="#leadership">Leadership profiles</a>
+    <a href="#fit-finder">Fit Finder</a><a href="#validation">Assessment validation</a><a href="#fairness">Adverse impact & AI fairness</a><a href="#retention">Retention survival</a><a href="#compliance">Recruiter compliance</a><a href="#data-trust">Trustworthy data</a><a href="#leadership">Interviews & assessment design</a>
     <b style="display:block;margin:14px 0 6px">GAF</b>
     <a href="#agility">Agility scorecard</a><a href="#leadtime">Order lead time</a>
   </nav>
@@ -59,10 +59,14 @@
       <li><b>Call-center studies:</b> ran inbound sales, retention and outbound telemarketing validations in parallel, setting sample and tenure criteria and making item keep/cut recommendations.</li>
       <li><b>Cut scores, go-live and hypercare</b> with each business owner.</li>
       <li><b>Utility analysis</b> turning validity into business value, such as productive work days gained and score bands linked to promotion rates.</li>
+      <li><b>Quarterly effectiveness reviews</b> across several frontline business lines: do score bands still line up with performance, ramp and retention? Splitting results by site type, not just pooling them, kept the readouts honest.</li>
+      <li><b>One scorecard across assessments:</b> a cross-assessment deep dive put several tools into the same framework and metric definitions, replacing one-off reports with a comparable view.</li>
+      <li><b>Studying the “misses”:</b> when low scorers succeed or high scorers leave early, is that the test or something else? A moderation analysis helped separate assessment questions from onboarding questions.</li>
     </ul>
+    <p>The decks went through several review rounds to reach an executive standard: the finding goes in the slide title, the charts are native, and the statistics live in the speaker notes for anyone who asks.</p>
     <div class="card chart-card figure"><h4>Assessment score vs. supervisor performance rating<span class="sim">SIMULATED</span></h4><p class="sub">Each dot is one incumbent. Drag the slider to change the true validity and watch the cloud and the expectancy chart respond.</p><div class="ctrl"><label for="f-r">Validity</label><input id="f-r" type="range" min="0" max="0.6" step="0.05" value="0.35"><b id="f-r-v">r = .35</b><button class="tab" id="f-reseed" type="button">Re-sample</button></div><div id="f-scatter" class="chart"></div></div>
     <div class="card chart-card figure"><h4>Expectancy chart: odds of a top-third performer, by score band<span class="sim">SIMULATED</span></h4><p class="sub">The format business owners actually use to set cut scores.</p><div id="f-expect" class="chart"></div></div>
-    <div class="tags"><span class="tag">Criterion validation</span><span class="tag">Job analysis</span><span class="tag">Utility analysis</span><span class="tag">Cut scores</span></div>
+    <div class="tags"><span class="tag">Criterion validation</span><span class="tag">Job analysis</span><span class="tag">Utility analysis</span><span class="tag">Cut scores</span><span class="tag">Moderation analysis</span><span class="tag">Executive storytelling</span></div>
 
     <h2 id="fairness">Adverse impact & AI fairness</h2>
     <h3>Problem</h3>
@@ -72,10 +76,11 @@
       <li>Recurring 4/5ths-rule pass-rate testing, paired with statistical significance tests, broken down by item and by location.</li>
       <li>A structured UGESP review of an AI interviewing vendor covering validation evidence, scoring methodology and human oversight. Conclusion: <b>not legally defensible</b>, so it wasn't adopted.</li>
       <li>A maintained multi-state matrix of AI employment legislation.</li>
+      <li>A <b>responsible-AI prompt kit for recruiters</b>, written guardrails-first: use AI for productivity, never to score, rank or screen candidates or to infer protected characteristics, and have it flag biased language in postings.</li>
     </ul>
     <p><a class="btn ghost" href="tools/adverse-impact.html">Try the adverse impact calculator →</a></p>
     <div class="card chart-card figure"><h4>Impact ratio by location<span class="sim">SIMULATED</span></h4><p class="sub">40 simulated locations. Red = below 4/5ths <em>and</em> statistically significant (Fisher p < .05). Small samples swing widely, which is why both tests matter.</p><div id="f-loc" class="chart"></div></div>
-    <div class="tags"><span class="tag">UGESP</span><span class="tag">4/5ths rule</span><span class="tag">AI governance</span></div>
+    <div class="tags"><span class="tag">UGESP</span><span class="tag">4/5ths rule</span><span class="tag">AI governance</span><span class="tag">Responsible AI</span></div>
 
     <h2 id="retention">Do assessment scores predict who stays?</h2>
     <h3>Problem</h3>
@@ -85,10 +90,11 @@
       <li>Built survival curves of new-hire tenure by recommendation band in 30-day bins over the first year.</li>
       <li>Turned a manual Excel process into a reusable R workflow for quarterly readouts (for example, a 1Q25 Stores assessment readout).</li>
       <li>Paired retention results with funnel completion rates by region to show where candidates drop out.</li>
+      <li>Added <b>ramp timelines</b> (how long new hires take to reach productivity) and monthly exit-rate heatmaps showing when early exits taper off, so one view connects hiring, ramp and retention for a role.</li>
     </ul>
     <p><a class="btn ghost" href="tools/survival.html">See the method on simulated data →</a></p>
     <div class="card chart-card figure"><h4>Still employed at 90, 180 and 360 days, by recommendation band<span class="sim">SIMULATED</span></h4><p class="sub">The quarterly readout format: one line per band, read across the first year.</p><div class="legend" id="f-ret-lg"></div><div id="f-ret" class="chart"></div></div>
-    <div class="tags"><span class="tag">Survival analysis</span><span class="tag">Kaplan–Meier</span><span class="tag">R</span></div>
+    <div class="tags"><span class="tag">Survival analysis</span><span class="tag">Kaplan–Meier</span><span class="tag">Ramp analysis</span><span class="tag">R</span></div>
 
     <h2 id="compliance">Recruiter compliance scorecard</h2>
     <div class="kv"><div><b>+30%</b><span>recruiter compliance</span></div><div><b>$5k/yr</b><span>license savings (−20% inactive)</span></div><div><b>~10%</b><span>shorter time-to-hire (contributed)</span></div></div>
@@ -96,10 +102,34 @@
     <div class="card chart-card figure"><h4>Monthly recruiter compliance rate<span class="sim">SIMULATED</span></h4><p class="sub">Share of requisitions passing the monthly audit. The scorecard and appeals process launch at the dashed line.</p><div id="f-comp" class="chart"></div></div>
     <div class="tags"><span class="tag">Tableau</span><span class="tag">Alteryx</span><span class="tag">Oracle FDI</span><span class="tag">Process audit</span></div>
 
-    <h2 id="leadership">Leadership success profiles & interview bank</h2>
+    <h2 id="data-trust">Making the numbers trustworthy</h2>
+    <h3>Problem</h3>
+    <p>A validity finding is only as good as the data pipeline behind it. Several dashboards and readouts had grown fragile: slow to refresh, hard to hand off, and in places quietly wrong.</p>
+    <h3>Approach</h3>
+    <ul>
+      <li><b>Independent tie-out:</b> a second calculation in Python that has to reproduce the main Alteryx workflow's numbers before anything reaches a deck.</li>
+      <li><b>Pipeline rebuilds</b> in R and Tableau Prep, fixing classic failure modes: records dropped on import, monthly snapshots stacking on top of each other, a join on a non-unique key that duplicated rows, and ratios dividing by zero. Rates are now built from pooled totals instead of averages of monthly rates.</li>
+      <li><b>Speed and upkeep:</b> consolidated many monthly exports into yearly files, made date parsing lighter, and replaced hardcoded lists with data-driven logic.</li>
+      <li><b>Team standards:</b> helped write the data-integrity process (lineage, row counts at every step, cleaning-rule logs, peer-review checklists), plus refresh SOPs and handoff documents.</li>
+    </ul>
+    <div class="card figure" style="padding:18px"><h4 style="margin:0 0 10px">Where the quality checks happen</h4>
+      <div class="flow"><span>Raw extracts</span><i>✓</i><span>Workflow</span><i>✓</i><span>Independent tie-out</span><i>✓</i><span>Dashboard</span><i>✓</i><span>Executive deck</span></div>
+      <p class="sub" style="margin:10px 0 0">Each ✓ is a checkpoint: row counts, definitions and a reviewer spot-check before the hand-off.</p></div>
+    <h3>Outcome</h3>
+    <p>Numbers that can be reproduced, peer reviewed and maintained by someone other than their author, and honest notes on how far small samples can be trusted.</p>
+    <div class="tags"><span class="tag">Data QA</span><span class="tag">Reproducibility</span><span class="tag">Python</span><span class="tag">R</span><span class="tag">Tableau Prep</span><span class="tag">Alteryx</span></div>
+
+    <h2 id="leadership">Leadership profiles, interviews & assessment design</h2>
     <p>Built success profiles, talent maps and interview guides for about 290 store, market and area leaders, isolating the competencies that predict store performance. Rebuilt the enterprise interview-question bank from 425 items to 236 validated, competency-mapped questions, then wrote 180 new behavioral questions for retail, field sales and call-center leadership.</p>
     <div class="card chart-card figure"><h4>Rebuilding the interview question bank</h4><p class="sub">Real counts from the project. Hover a bar.</p><div id="f-bank" class="chart"></div></div>
-    <div class="tags"><span class="tag">Competency modeling</span><span class="tag">Structured interviewing</span></div>
+    <p>The same thinking carries into the rest of the hiring process:</p>
+    <ul>
+      <li><b>Interviewer training</b> for sales leaders making same-day hiring decisions: ask, probe past the polished answer, then evaluate behavior, not the résumé.</li>
+      <li><b>Custom skills tests:</b> a request process and catalog guide so every job-specific work sample or off-the-shelf test comes with documented job-relatedness.</li>
+      <li><b>A spoken-language video screen</b> for a bilingual service role, with a rating scale and rater calibration that score clarity, not accent.</li>
+      <li><b>Recruiter job aids</b> describing each job-simulation assessment, kept in one consistent template.</li>
+    </ul>
+    <div class="tags"><span class="tag">Competency modeling</span><span class="tag">Structured interviewing</span><span class="tag">Interviewer training</span><span class="tag">Work samples</span></div>
 
     <h2 id="agility">GAF · Agility scorecard & org health</h2>
     <h3>Problem</h3>

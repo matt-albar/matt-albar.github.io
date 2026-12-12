@@ -242,3 +242,6 @@ body.personal .tag { background: var(--p-gold-soft); color: var(--ink-2); }
 figure.shot { margin: 0; padding: 12px; }
 figure.shot img { display: block; width: 100%; height: auto; border-radius: 8px; }
 figure.shot figcaption { font-size: 13px; color: var(--ink2); margin-top: 10px; }
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.flow span{background:var(--bg-alt);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:14px;font-weight:600}
+.flow i{font-style:normal;color:var(--green);font-weight:700}
