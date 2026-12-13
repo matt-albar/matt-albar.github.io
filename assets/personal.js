@@ -355,4 +355,63 @@ function fantasy(F) {
   });
 }
 
-fantasy(DATA.wmffb); cribguessr(DATA.cribguessr_stats, DATA.cribguessr_rounds); valorant(DATA.valorant); watch(DATA.watch); basketball(DATA.basketball);
+fantasy(DATA.wmffb); cribguessr(DATA.cribguessr_stats, DATA.cribguessr_rounds); valorant(DATA.valorant); watch(DATA.watch); reading(DATA.reading); basketball(DATA.basketball);
+
+/* ---------- Reading log (Goodreads export) ---------- */
+function reading(R) {
+  const B = R.books, rated = B.filter(d => d.rating), overall = d3.mean(rated, d => d.rating);
+  const y26 = R.years.find(d => d.year === 2026);
+  kv("r-kv", [[num(B.length), "books shelved as read"], [`${y26.books} / ${R.goal_2026}`, "2026 books vs. goal"],
+    [num(y26.pages), "pages read in 2026"], [overall.toFixed(2) + "★", "average rating"], [R.to_read, "still on the to-read pile"]]);
+  const fmtD = d3.timeFormat("%b %-d"), parse = d3.utcParse("%Y-%m-%d");
+  const runs = B.filter(d => d.start && d.end && d.start >= "2026").map(d => ({ ...d, s: parse(d.start), e: parse(d.end) }))
+    .map(d => ({ ...d, days: Math.max(1, Math.round((d.e - d.s) / 864e5)) })).sort((a, b) => a.s - b.s);
+  const longest = runs.reduce((a, b) => b.days > a.days ? b : a);
+  setFoot("r-tl-foot", `Median book took ${d3.median(runs, d => d.days)} days. Longest: ${longest.title} (${longest.days} days). One 2026 read was logged without dates and isn't shown.`);
+  const byGenre = d3.rollups(rated, v => ({ n: v.length, rating: d3.mean(v, d => d.rating), best: v.slice().sort((a, b) => b.rating - a.rating)[0].title }), d => d.genre)
+    .map(([k, v]) => ({ key: k, ...v })).filter(d => d.n >= 5);
+  const drawG = () => {
+    const k = document.getElementById("r-metric").value;
+    const data = byGenre.map(d => ({ ...d, val: k === "rating" ? d.rating : d.n })).sort((a, b) => b.val - a.val);
+    const fmt = k === "rating" ? d3.format(".2f") : num, top = data.slice(0, 3).map(d => d.key);
+    hbars("#r-genre", data, { fmt, labelW: 160, ref: k === "rating" ? overall : null, max: k === "rating" ? 5 : undefined,
+      hi: d => k === "rating" ? d.val >= overall : top.includes(d.key), note: d => k === "rating" ? `${fmt(d.val)}★` : fmt(d.val),
+      tip: d => `<b>${d.key}</b><br>${d.n} books · avg ${d.rating.toFixed(2)}★<br>Top pick: ${d.best}` });
+  };
+  document.getElementById("r-metric").addEventListener("change", drawG);
+  onTheme(drawG);
+  const old = rated.filter(d => d.added < "2024"), recent = rated.filter(d => d.added >= "2024");
+  const stars = [1, 2, 3, 4, 4.5, 5];
+  const dist = stars.map(r => ({ r, old: old.filter(d => d.rating === r).length / old.length, rec: recent.filter(d => d.rating === r).length / recent.length,
+    no: old.filter(d => d.rating === r).length, nr: recent.filter(d => d.rating === r).length }));
+  setFoot("r-dist-foot", `Logged from memory: ${old.length} books, avg ${d3.mean(old, d => d.rating).toFixed(2)}★. Read since 2024: ${recent.length} books, avg ${d3.mean(recent, d => d.rating).toFixed(2)}★.`);
+  onTheme(() => {
+    const P = colors();
+    { // 2026 timeline
+      legend("r-tl-lg", [[P.s1, "Nonfiction"], [P.s2, "Fiction"]]);
+      const W = 880, row = 22, m = { t: 22, r: 12, b: 8, l: 8 }, H = m.t + row * runs.length + m.b, svg = fresh("#r-timeline", W, H);
+      const x = d3.scaleUtc().domain([parse("2026-01-01"), parse("2026-12-31")]).range([m.l, W - m.r]);
+      const months = d3.utcMonth.range(parse("2026-01-01"), parse("2026-12-31"));
+      svg.append("g").attr("class", "grid").selectAll("line").data(months).join("line").attr("x1", x).attr("x2", x).attr("y1", m.t - 4).attr("y2", H - m.b);
+      svg.append("g").selectAll("text").data(months).join("text").attr("x", d => x(d) + 4).attr("y", 12).text(d3.utcFormat("%b"));
+      const g = svg.append("g").selectAll("g").data(runs).join("g").attr("transform", (d, i) => `translate(0,${m.t + i * row})`);
+      g.append("path").attr("d", d => hBarPath(x(d.s), 3, Math.max(4, x(d.e) - x(d.s)), row - 6)).attr("fill", d => d.fiction ? P.s2 : P.s1)
+        .on("mouseenter", (e, d) => showTip(e, `<b>${d.title}</b><br>${d.genre}<br>${fmtD(d.s)} – ${fmtD(d.e)} · ${d.days} days<br>My rating: ${d.rating}★`)).on("mousemove", moveTip).on("mouseleave", hideTip);
+      g.append("text").attr("class", "halo").attr("y", row / 2 + 4)
+        .attr("x", d => x(d.e) > W * .78 ? x(d.s) - 6 : Math.max(x(d.e), x(d.s) + 4) + 6).attr("text-anchor", d => x(d.e) > W * .78 ? "end" : "start")
+        .text(d => `${d.title} · ${d.rating}★`);
+    }
+    { // rating distribution, memory vs recent
+      legend("r-dist-lg", [[P.muted, "Logged from memory (school & childhood reads)"], [P.s1, "Read since 2024"]]);
+      const W = 560, H = 260, m = { t: 12, r: 8, b: 30, l: 40 }, svg = fresh("#r-dist", W, H);
+      const x = d3.scaleBand().domain(stars).range([m.l, W - m.r]).padding(.2), xi = d3.scaleBand().domain(["old", "rec"]).range([0, x.bandwidth()]).padding(.1);
+      const y = d3.scaleLinear().domain([0, d3.max(dist, d => Math.max(d.old, d.rec))]).nice().range([H - m.b, m.t]);
+      axisY(svg, y, m, W, y.ticks(4), pct);
+      svg.append("g").selectAll("text").data(stars).join("text").attr("x", d => x(d) + x.bandwidth() / 2).attr("y", H - 10).attr("text-anchor", "middle").text(d => d + "★");
+      const g = svg.append("g").selectAll("g").data(dist).join("g").attr("transform", d => `translate(${x(d.r)},0)`);
+      [["old", "no", P.muted, "Logged from memory"], ["rec", "nr", P.s1, "Read since 2024"]].forEach(([k, n, c, t]) => g.append("path")
+        .attr("d", d => barPath(xi(k), y(d[k]), xi.bandwidth(), y(0) - y(d[k]), 3)).attr("fill", c)
+        .on("mouseenter", (e, d) => showTip(e, `<b>${d.r}★</b><br>${t}: ${d[n]} books (${pct(d[k])})`)).on("mousemove", moveTip).on("mouseleave", hideTip));
+    }
+  });
+}

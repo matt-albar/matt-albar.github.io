@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Personal projects · Matt Albar</title>
-<meta name="description" content="Personal data projects by Matt Albar: a fantasy football analytics site, an AI traffic camera, house-price guessing, Valorant, a three-year watch log and NJ high school basketball.">
+<meta name="description" content="Personal data projects by Matt Albar: a fantasy football analytics site, an AI traffic camera, house-price guessing, Valorant, a three-year watch log, a Goodreads reading log and NJ high school basketball.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
@@ -14,14 +14,14 @@
 <nav class="nav"><div class="wrap">
   <a class="brand" href="index.html">Matt Albar<span>.</span></a>
   <div class="nav-r"><ul>
-    <li><a href="#fantasy">Fantasy football</a></li><li><a href="#intersection">Traffic cam</a></li><li><a href="#cribguessr">CribGuessr</a></li><li><a href="#valorant">Valorant</a></li><li><a href="#watch">Watch log</a></li><li><a href="#basketball">Basketball</a></li><li><a href="index.html">← Professional site</a></li>
+    <li><a href="#fantasy">Fantasy football</a></li><li><a href="#intersection">Traffic cam</a></li><li><a href="#cribguessr">CribGuessr</a></li><li><a href="#valorant">Valorant</a></li><li><a href="#watch">Watch log</a></li><li><a href="#reading">Reading</a></li><li><a href="#basketball">Basketball</a></li><li><a href="index.html">← Professional site</a></li>
   </ul><button class="theme-btn" id="theme-btn" type="button"></button></div>
 </div></nav>
 
 <header class="page-hero"><div class="wrap">
   <div class="eyebrow">Personal projects</div>
   <h1>Curiosity, quantified</h1>
-  <p class="lede">The same habits I use at work (log it, clean it, test the hunch) pointed at fantasy football, a traffic camera, games, TV and a YouTube series.</p>
+  <p class="lede">The same habits I use at work (log it, clean it, test the hunch) pointed at fantasy football, a traffic camera, games, TV, books and a YouTube series.</p>
 </div></header>
 
 <!-- Fantasy football (featured) -->
@@ -197,6 +197,37 @@
   <div class="tags" style="margin-top:16px"><span class="tag">Google Sheets</span><span class="tag">Personal data</span><span class="tag">D3</span></div>
 </div></section>
 
+<!-- Reading log -->
+<section class="proj" id="reading"><div class="wrap">
+  <div class="section-head"><div>
+    <div class="eyebrow">Personal data · Goodreads export</div>
+    <h2>A reading log, rebuilt from my Goodreads data</h2>
+    <p>I requested my full Goodreads data export and kept only the book-level pieces: titles, my ratings, shelves and read dates. Two years of logging every book shows how I read now, and how differently I rate books I chose than books I was assigned.</p>
+  </div></div>
+  <div class="kv" id="r-kv" style="grid-template-columns:repeat(5,1fr)"></div>
+  <div class="card chart-card" style="margin-top:20px">
+    <h3>2026, book by book</h3>
+    <p class="sub">Each bar runs from the day I started a book to the day I finished it. Hover a bar for the genre, dates and my rating.</p><div class="legend" id="r-tl-lg"></div>
+    <div id="r-timeline" class="chart"></div>
+    <p class="foot" id="r-tl-foot"></p>
+  </div>
+  <div class="chart-row">
+    <div class="card chart-card">
+      <div class="ctrl"><label for="r-metric">Show</label>
+        <select id="r-metric"><option value="rating">Average rating by genre</option><option value="count">Books by genre</option></select></div>
+      <div id="r-genre" class="chart"></div>
+      <p class="foot">Genres are my own tags. Genres with fewer than 5 rated books are left out. Dashed line = my overall average.</p>
+    </div>
+    <div class="card chart-card">
+      <h3>Chosen vs. assigned</h3>
+      <p class="sub">Share of ratings at each star level. Books I logged from memory are mostly school and childhood reads.</p><div class="legend" id="r-dist-lg"></div>
+      <div id="r-dist" class="chart"></div>
+      <p class="foot" id="r-dist-foot"></p>
+    </div>
+  </div>
+  <div class="tags" style="margin-top:16px"><span class="tag">Python</span><span class="tag">Goodreads data export</span><span class="tag">JSON</span><span class="tag">D3</span></div>
+</div></section>
+
 <!-- Basketball -->
 <section class="proj" id="basketball"><div class="wrap">
   <div class="section-head"><div>
@@ -238,6 +269,7 @@
 <script src="data/cribguessr_rounds.js"></script>
 <script src="data/valorant.js"></script>
 <script src="data/watch.js"></script>
+<script src="data/reading.js"></script>
 <script src="data/basketball.js"></script>
 <script src="data/wmffb.js"></script>
 <script src="assets/personal.js"></script>
