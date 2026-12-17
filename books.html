@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bookshelf · Matt Albar</title>
+<meta name="description" content="What Matt Albar has read, is reading and wants to read next: a bookshelf, ratings against Goodreads, reading pace and the to-read pile.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/theme.js"></script>
+<style>
+/* Category slots: reference dataviz palette, slots 1-6 in fixed order, validated light + dark. */
+body.books {
+  --cat-1: #257de0; --cat-2: #f47230; --cat-3: #00b894; --cat-4: #f2a600; --cat-5: #ee7fac; --cat-6: #008a17;
+  --spine-ink: #10151a; --wood: #b98a5a; --wood-dark: #8a6239;
+}
+[data-theme="dark"] body.books {
+  --cat-1: #338ced; --cat-2: #e76624; --cat-3: #00a888; --cat-4: #d28e05; --cat-5: #e24d8b; --cat-6: #0aac23;
+  --wood: #7a5a3a; --wood-dark: #5a3f26;
+}
+.books .page-hero { padding-bottom: 8px; }
+.hero-books { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: center; }
+.now { display: grid; grid-template-columns: 96px 1fr; gap: 18px; align-items: center; border-top: 3px solid var(--p-sienna); }
+.now .eyebrow { color: var(--p-sienna); }
+.now h3 { font-size: 20px; margin: 4px 0; }
+.now p { margin: 0; font-size: 14px; color: var(--ink-2); }
+.meter { height: 8px; border-radius: 99px; background: var(--grid); margin-top: 10px; overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--p-teal); border-radius: 99px; }
+.cover { position: relative; aspect-ratio: 2 / 3; border-radius: 4px 8px 8px 4px; overflow: hidden; background: var(--bg-alt);
+  box-shadow: inset 4px 0 0 rgba(0,0,0,.18), 0 2px 6px rgba(10,30,60,.18); }
+.cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cover .fb { position: absolute; inset: 0; padding: 10px 8px 8px 12px; display: flex; flex-direction: column; justify-content: space-between;
+  color: var(--spine-ink); font: 600 12px/1.25 var(--serif); }
+.cover .fb small { font: 500 10px/1.2 var(--sans); opacity: .8; }
+.covers { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 22px 18px; }
+.covers a { color: inherit; display: flex; flex-direction: column; gap: 6px; }
+.covers a:hover { text-decoration: none; }
+.covers a:hover .cover { transform: translateY(-3px); }
+.covers .cover { transition: transform .15s ease; }
+.covers .cap { font-size: 12px; line-height: 1.3; color: var(--ink-2); }
+.covers .cap b { display: block; color: var(--ink); font-weight: 600; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.stars { color: var(--gold-ink); letter-spacing: 1px; font-size: 12px; }
+.badge-r { position: absolute; right: 6px; bottom: 6px; background: var(--ink); color: var(--bg); font: 700 11px/1 var(--sans); padding: 4px 6px; border-radius: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.chip { border: 1px solid var(--line); background: var(--surface); padding: 6px 12px; border-radius: 999px; font: 600 13px var(--sans); color: var(--ink-2); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.chip i { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.tbl-wrap { overflow-x: auto; }
+table.list { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.list th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--line); cursor: pointer; white-space: nowrap; }
+table.list td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.list td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.list .t { font-weight: 600; }
+table.list .sub2 { color: var(--ink-3); font-size: 12px; }
+.catdot { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 6px; vertical-align: 0; }
+.search { font: inherit; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); min-width: 240px; }
+.shelf-chart text.spine { font: 600 11px var(--sans); fill: var(--spine-ink); pointer-events: none; }
+@media (max-width: 880px) { .hero-books { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="personal books">
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="index.html">Matt Albar<span>.</span></a>
+  <div class="nav-r"><ul>
+    <li><a href="#shelf">Shelf</a></li><li><a href="#ratings">Ratings</a></li><li><a href="#pace">Pace</a></li><li><a href="#next">Up next</a></li><li><a href="#backlog">Backlog</a></li><li><a href="personal.html#reading">← Personal projects</a></li>
+  </ul><button class="theme-btn" id="theme-btn" type="button"></button></div>
+</div></nav>
+
+<header class="page-hero"><div class="wrap hero-books">
+  <div>
+    <div class="eyebrow">Personal data · Reading tracker</div>
+    <h1>The bookshelf</h1>
+    <p class="lede">Everything I've read since I started tracking in a spreadsheet, how I rated it against Goodreads, and the pile I'm working through next. Fed by my "Matt - Books" Google Sheet.</p>
+  </div>
+  <div class="card now" id="now"></div>
+</div></header>
+
+<section class="proj" id="shelf" style="border-top:0;padding-top:24px"><div class="wrap">
+  <div class="kv" id="kv" style="grid-template-columns:repeat(6,1fr)"></div>
+  <div class="card chart-card shelf-chart" style="margin-top:20px">
+    <div class="ctrl"><h3 style="margin-right:auto">Every book since 2025, on one shelf</h3>
+      <label for="shelf-sort">Arrange by</label>
+      <select id="shelf-sort"><option value="date">Date finished</option><option value="cat">Category</option><option value="rating">My rating</option><option value="pages">Length</option></select></div>
+    <p class="sub">Taller spine, longer book; color is category. The open spine at the end is the book I'm reading now. Hover a spine for details, click to open it on Goodreads.</p>
+    <div class="legend" id="shelf-lg"></div>
+    <div id="shelf-svg" class="chart"></div>
+    <details class="sr-table"><summary>Show as a table</summary><div class="tbl-wrap"><table class="list" id="read-tbl"></table></div></details>
+  </div>
+</div></section>
+
+<section class="proj" id="covers"><div class="wrap">
+  <div class="section-head"><div>
+    <div class="eyebrow">2026 in covers</div>
+    <h2>This year's reads</h2>
+    <p id="covers-sub"></p>
+  </div></div>
+  <div class="covers" id="covers-2026"></div>
+</div></section>
+
+<section class="proj" id="ratings"><div class="wrap">
+  <div class="section-head"><div>
+    <div class="eyebrow">Ratings</div>
+    <h2>Me vs. the Goodreads crowd</h2>
+    <p>Goodreads averages bunch up between 3.8 and 4.4, so the interesting part is where my rating lands above or below the crowd.</p>
+  </div></div>
+  <div class="chart-row">
+    <div class="card chart-card">
+      <h3>My rating vs. Goodreads average</h3>
+      <p class="sub">Each dot is a book. Above the dashed line, I liked it more than Goodreads readers did.</p>
+      <div class="legend" id="sc-lg"></div>
+      <div id="scatter" class="chart"></div>
+      <p class="foot" id="sc-foot"></p>
+    </div>
+    <div class="card chart-card">
+      <h3>How I rate, by category</h3>
+      <p class="sub">Average of my ratings for books finished since 2025. Dashed line = my overall average.</p>
+      <div id="cat-rating" class="chart"></div>
+      <p class="foot" id="cr-foot"></p>
+    </div>
+  </div>
+</div></section>
+
+<section class="proj" id="pace"><div class="wrap">
+  <div class="section-head"><div>
+    <div class="eyebrow">Pace</div>
+    <h2>Pages, year over year</h2>
+  </div></div>
+  <div class="chart-row">
+    <div class="card chart-card">
+      <h3>Cumulative pages finished</h3>
+      <p class="sub">Pages count toward the day I finished the book. Hover a step for the book.</p>
+      <div class="legend" id="cum-lg"></div>
+      <div id="cum" class="chart"></div>
+      <p class="foot" id="cum-foot"></p>
+    </div>
+    <div class="card chart-card">
+      <h3>What I read vs. what's queued</h3>
+      <p class="sub">Share of books in each category. The 2027 list and backlog only count books I've tagged.</p>
+      <div class="legend" id="mix-lg"></div>
+      <div id="mix" class="chart"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="proj" id="next"><div class="wrap">
+  <div class="section-head"><div>
+    <div class="eyebrow">Up next · 2027 reading list</div>
+    <h2>The 2027 stack</h2>
+    <p id="next-sub"></p>
+  </div></div>
+  <div class="chips" id="next-chips"></div>
+  <div class="covers" id="covers-next"></div>
+</div></section>
+
+<section class="proj" id="backlog"><div class="wrap">
+  <div class="section-head"><div>
+    <div class="eyebrow">Someday</div>
+    <h2>The backlog</h2>
+    <p id="bl-sub"></p>
+  </div><input class="search" id="bl-q" type="search" placeholder="Search title or author" aria-label="Search the backlog"></div>
+  <div class="card"><div class="tbl-wrap"><table class="list" id="bl-tbl"></table></div></div>
+  <p class="foot" style="font-size:12px;color:var(--ink-3);margin-top:12px" id="updated"></p>
+</div></section>
+
+<footer><div class="wrap">
+  <div>© 2026 Matt Albar · <a href="personal.html" style="margin:0">Personal projects</a> · <a href="index.html">Professional site</a></div>
+  <div><a href="https://www.linkedin.com/in/mattalbar/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/matt-albar" target="_blank" rel="noopener">GitHub</a></div>
+</div></footer>
+
+<div class="tooltip" id="tt"></div>
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="data/books.js"></script>
+<script src="assets/books.js"></script>
+</body>
+</html>
