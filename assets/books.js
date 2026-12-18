@@ -1,0 +1,311 @@
+/* Bookshelf page. Data: data/books.js (snapshot of the "Matt - Books" Google Sheet).
+   Category colors are the validated reference slots 1-6 (CSS --cat-1..6), assigned in a fixed order. */
+const D = DATA.books;
+const CATS = ["Topic of interest", "Literary classic", "Biography", "Historical fiction", "Book club", "Pop non-fiction"];
+const FICTION = new Set(["Literary classic", "Historical fiction", "Book club"]);
+const parse = d3.utcParse("%Y-%m-%d"), fmtD = d3.utcFormat("%b %-d, %Y"), fmtShort = d3.utcFormat("%b %-d");
+const num = d3.format(","), pct = d3.format(".0%");
+const TODAY = parse(D.updated);
+const short = t => t.split(/: | \(/)[0];
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const gr = b => b.gid ? `https://www.goodreads.com/book/show/${b.gid}` : `https://www.goodreads.com/search?q=${encodeURIComponent(b.t + " " + (b.a || ""))}`;
+const starStr = r => r == null ? "" : "★".repeat(Math.floor(r)) + (r % 1 ? "½" : "");
+function catColor(c) {
+  const i = CATS.indexOf(c);
+  return i < 0 ? "var(--muted-mark)" : getComputedStyle(document.body).getPropertyValue(`--cat-${i + 1}`).trim();
+}
+const kv = (id, rows) => document.getElementById(id).innerHTML = rows.map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("");
+const legend = (id, items) => document.getElementById(id).innerHTML = items.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join("");
+const catLegend = (id, cats = CATS) => legend(id, cats.map(c => [catColor(c), c]));
+
+/* ---------- derived data ---------- */
+const read = D.read.map(b => ({ ...b, sd: b.s && parse(b.s), ed: b.e && parse(b.e), fiction: FICTION.has(b.c) }));
+const done = read.filter(b => b.ed).map(b => ({ ...b, yr: b.ed.getUTCFullYear(), days: Math.max(1, Math.round((b.ed - b.sd) / 864e5) + 1) }));
+const current = read.find(b => !b.ed);
+const y26 = done.filter(b => b.yr === 2026), y25 = done.filter(b => b.yr === 2025);
+const medPages = d3.median(done.filter(b => b.p), b => b.p);
+const avgMine = d3.mean(done, b => b.r);
+
+/* ---------- covers (Open Library by ISBN, typographic fallback) ---------- */
+function cover(b, { badge } = {}) {
+  const fb = `<div class="fb" style="background:${catColor(b.c)}"><span>${esc(short(b.t))}</span><small>${esc((b.a || "").split(",")[0])}</small></div>`;
+  const img = b.isbn ? `<img loading="lazy" alt="" src="https://covers.openlibrary.org/b/isbn/${b.isbn}-M.jpg?default=false" onerror="this.remove()">` : "";
+  return `<div class="cover">${fb}${img}${badge ? `<span class="badge-r">${badge}</span>` : ""}</div>`;
+}
+
+/* ---------- hero: currently reading + KPIs ---------- */
+(function hero() {
+  const el = document.getElementById("now");
+  if (current) {
+    const days = Math.round((TODAY - current.sd) / 864e5) + 1;
+    const typical = d3.median(y26, b => b.days);
+    el.innerHTML = `<a href="${gr(current)}" target="_blank" rel="noopener">${cover(current)}</a><div>
+      <div class="eyebrow">Currently reading</div><h3>${esc(short(current.t))}</h3>
+      <p>${esc(current.a)} · ${current.p} pages</p>
+      <p style="margin-top:6px">Started ${fmtShort(current.sd)}, day ${days}. My 2026 median is ${typical} days a book.</p>
+      <div class="meter" title="Day ${days} of a typical ${typical}"><i style="width:${Math.min(100, days / typical * 100)}%"></i></div></div>`;
+  } else {
+    const last = done.slice().sort((a, b) => b.ed - a.ed)[0];
+    el.innerHTML = `<a href="${gr(last)}" target="_blank" rel="noopener">${cover(last, { badge: last.r + "★" })}</a><div>
+      <div class="eyebrow">Just finished</div><h3>${esc(short(last.t))}</h3>
+      <p>${esc(last.a)} · ${last.p} pages</p>
+      <p style="margin-top:6px">Finished ${fmtShort(last.ed)} after ${last.days} days. My rating: ${starStr(last.r)} (${last.r}).</p></div>`;
+  }
+  const pages26 = d3.sum(y26, b => b.p || medPages);
+  kv("kv", [
+    [`${y26.length}`, `books finished in 2026 (goal ${D.goal_2026})`],
+    [num(Math.round(pages26)), "pages in 2026"],
+    [avgMine.toFixed(2) + "★", "my average rating since 2025"],
+    [d3.median(y26, b => b.days), "median days per book, 2026"],
+    [D.next.length, "on the 2027 list"],
+    [D.backlog.length, "more in the backlog"]
+  ]);
+  document.getElementById("updated").textContent = `Data from my "Matt - Books" Google Sheet as of ${fmtD(TODAY)}. Before 2025 my reading lived on Goodreads only (${D.lifetime_goodreads} books shelved as read); that history is on the personal projects page.`;
+})();
+
+/* ---------- shelf ---------- */
+function drawShelf() {
+  const mode = document.getElementById("shelf-sort").value;
+  const books = done.slice();
+  const order = {
+    date: (a, b) => a.ed - b.ed,
+    cat: (a, b) => CATS.indexOf(a.c) - CATS.indexOf(b.c) || a.ed - b.ed,
+    rating: (a, b) => b.r - a.r || a.ed - b.ed,
+    pages: (a, b) => (b.p || medPages) - (a.p || medPages)
+  }[mode];
+  books.sort(order);
+  if (current) books.push({ ...current, open: true });
+  const sw = 24, gap = 3, yearGap = 26, m = { t: 26, r: 10, b: 30, l: 10 };
+  let x = m.l, prevYr = null;
+  const placed = books.map(b => {
+    if (mode === "date" && prevYr != null && b.yr !== prevYr) x += yearGap;
+    const o = { ...b, x }; x += sw + gap; prevYr = b.yr; return o;
+  });
+  const W = Math.max(x + m.r, 600), maxP = 1200;
+  const h = d3.scaleSqrt().domain([0, maxP]).range([0, 250]);
+  const hOf = b => Math.max(90, h(b.p || medPages));
+  const H = m.t + 250 + m.b, base = m.t + 250;
+  const el = d3.select("#shelf-svg"); el.selectAll("*").remove();
+  const svg = el.append("svg").attr("viewBox", `0 0 ${W} ${H}`);
+  // shelf plank
+  svg.append("rect").attr("x", 0).attr("y", base).attr("width", W).attr("height", 10).attr("rx", 2).attr("fill", "var(--wood)");
+  svg.append("rect").attr("x", 0).attr("y", base + 10).attr("width", W).attr("height", 4).attr("fill", "var(--wood-dark)");
+  if (mode === "date") {
+    [2025, 2026].forEach(yr => {
+      const xs = placed.filter(b => b.yr === yr).map(b => b.x);
+      if (!xs.length) return;
+      svg.append("text").attr("class", "lbl-strong").attr("x", d3.min(xs)).attr("y", 14).text(yr);
+      svg.append("text").attr("x", d3.max(xs) + sw).attr("y", 14).attr("text-anchor", "end")
+        .text(`${xs.length} books`);
+    });
+  }
+  const g = svg.append("g").selectAll("a").data(placed).join("a").attr("href", gr).attr("target", "_blank").attr("rel", "noopener")
+    .on("mouseenter", (e, b) => showTip(e, `<b>${esc(short(b.t))}</b><br>${esc(b.a)}<br>${b.c} · ${b.p ? num(b.p) + " pages" : "page count missing"}<br>` +
+      (b.open ? `Reading now, started ${fmtShort(b.sd)}` : `${fmtShort(b.sd)} – ${fmtD(b.ed)} · ${b.days} days<br>My rating: ${b.r}★` + (b.gr ? ` · Goodreads ${b.gr.toFixed(2)}` : ""))))
+    .on("mousemove", moveTip).on("mouseleave", hideTip);
+  g.append("rect").attr("x", b => b.x).attr("y", b => base - hOf(b)).attr("width", sw).attr("height", b => hOf(b)).attr("rx", 3)
+    .attr("fill", b => b.open ? "var(--surface)" : catColor(b.c)).attr("stroke", b => b.open ? catColor(b.c) : "none")
+    .attr("stroke-width", 2).attr("stroke-dasharray", b => b.open ? "4 3" : null);
+  // spine bands
+  g.filter(b => !b.open).append("rect").attr("x", b => b.x).attr("y", b => base - hOf(b) + 8).attr("width", sw).attr("height", 3).attr("fill", "rgba(0,0,0,.18)");
+  g.filter(b => !b.open).append("rect").attr("x", b => b.x).attr("y", base - 14).attr("width", sw).attr("height", 3).attr("fill", "rgba(0,0,0,.18)");
+  // spine titles, clipped to spine height
+  g.append("text").attr("class", "spine").style("fill", b => b.open ? "var(--ink)" : null)
+    .attr("transform", b => `translate(${b.x + sw / 2 + 4},${base - 20}) rotate(-90)`)
+    .text(b => { const max = Math.floor((hOf(b) - 30) / 6.2), s = short(b.t); return s.length > max ? s.slice(0, Math.max(1, max - 1)) + "…" : s; });
+  catLegend("shelf-lg");
+}
+document.getElementById("shelf-sort").addEventListener("change", drawShelf);
+onTheme(drawShelf);
+
+(function readTable() {
+  const rows = done.slice().sort((a, b) => b.ed - a.ed);
+  document.getElementById("read-tbl").innerHTML = `<thead><tr><th>Finished</th><th>Title</th><th>Category</th><th>Pages</th><th>Days</th><th>Mine</th><th>Goodreads</th></tr></thead><tbody>` +
+    rows.map(b => `<tr><td>${fmtShort(b.ed)} ${b.yr}</td><td><a href="${gr(b)}" target="_blank" rel="noopener">${esc(short(b.t))}</a></td><td>${b.c}</td><td class="num">${b.p ? num(b.p) : "–"}</td><td class="num">${b.days}</td><td class="num">${b.r}</td><td class="num">${b.gr ? b.gr.toFixed(2) : "–"}</td></tr>`).join("") + "</tbody>";
+})();
+
+/* ---------- 2026 covers ---------- */
+(function covers26() {
+  const fives = y26.filter(b => b.r === 5).map(b => short(b.t));
+  document.getElementById("covers-sub").textContent = `${y26.length} finished so far, ${y26.length >= D.goal_2026 ? `past my goal of ${D.goal_2026}` : `goal is ${D.goal_2026}`}. Five stars went to ${fives.slice(0, -1).join(", ")} and ${fives.slice(-1)}.`;
+  document.getElementById("covers-2026").innerHTML = y26.map(b => `<a href="${gr(b)}" target="_blank" rel="noopener" title="${esc(b.t)}">${cover(b, { badge: b.r + "★" })}
+    <div class="cap"><b>${esc(short(b.t))}</b>${esc((b.a || "").split(",")[0])} · ${fmtShort(b.ed)}</div></a>`).join("");
+})();
+
+/* ---------- ratings: scatter ---------- */
+const both = done.filter(b => b.gr);
+function drawScatter() {
+  const P = colors();
+  legend("sc-lg", [[P.s1, "Non-fiction"], [P.s2, "Fiction"]]);
+  const W = 560, H = 360, m = { t: 14, r: 16, b: 40, l: 58 };
+  const svg = fresh("#scatter", W, H);
+  const x = d3.scaleLinear().domain([Math.min(3.7, Math.floor(d3.min(both, b => b.gr) * 10) / 10), Math.max(4.5, Math.ceil(d3.max(both, b => b.gr) * 10) / 10)]).range([m.l, W - m.r]);
+  const y = d3.scaleLinear().domain([2.25, 5.25]).range([H - m.b, m.t]);
+  const yt = [2.5, 3, 3.5, 4, 4.5, 5];
+  svg.append("g").attr("class", "grid").selectAll("line").data(yt).join("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y).attr("y2", y);
+  svg.append("g").selectAll("text").data(yt).join("text").attr("x", m.l - 6).attr("y", d => y(d) + 4).attr("text-anchor", "end").text(d => d + "★");
+  const xt = x.ticks(5);
+  svg.append("g").attr("class", "grid").selectAll("line").data(xt).join("line").attr("x1", x).attr("x2", x).attr("y1", m.t).attr("y2", H - m.b);
+  svg.append("g").selectAll("text").data(xt).join("text").attr("x", x).attr("y", H - m.b + 16).attr("text-anchor", "middle").text(d3.format(".1f"));
+  svg.append("text").attr("x", (m.l + W - m.r) / 2).attr("y", H - 4).attr("text-anchor", "middle").text("Goodreads average");
+  svg.append("text").attr("transform", `translate(11,${(m.t + H - m.b) / 2}) rotate(-90)`).attr("text-anchor", "middle").text("My rating");
+  const [x0, x1] = x.domain();
+  svg.append("line").attr("x1", x(x0)).attr("y1", y(x0)).attr("x2", x(x1)).attr("y2", y(x1)).attr("stroke", P.ink3).attr("stroke-dasharray", "4 4").attr("stroke-width", 1.5);
+  svg.append("text").attr("class", "halo").attr("x", x(x1) - 4).attr("y", y(x1) + 16).attr("text-anchor", "end").text("same as Goodreads");
+  // nudge books that share my rating and a near-identical Goodreads score so they don't overlap
+  const pts = both.map(b => ({ ...b, cx: x(b.gr), cy: y(b.r) }));
+  d3.groups(pts, b => b.r).forEach(([, arr]) => { arr.sort((a, b) => a.cx - b.cx); arr.forEach((b, i) => { if (i && b.cx - arr[i - 1].cx < 9 && arr[i - 1].cy === y(b.r)) b.cy -= 9; }); });
+  svg.append("g").selectAll("circle").data(pts).join("circle").attr("cx", b => b.cx).attr("cy", b => b.cy).attr("r", 6)
+    .attr("fill", b => b.fiction ? P.s2 : P.s1).attr("stroke", P.surface).attr("stroke-width", 2)
+    .on("mouseenter", (e, b) => showTip(e, `<b>${esc(short(b.t))}</b><br>Me ${b.r}★ · Goodreads ${b.gr.toFixed(2)}<br>${b.r > b.gr ? "+" : ""}${(b.r - b.gr).toFixed(2)} vs. the crowd`))
+    .on("mousemove", moveTip).on("mouseleave", hideTip);
+  const diff = pts.map(b => ({ ...b, d: b.r - b.gr })).sort((a, b) => a.d - b.d);
+  const lab = [diff[0], diff[diff.length - 1], diff[diff.length - 2]];
+  svg.append("g").selectAll("text").data(lab).join("text").attr("class", "halo lbl-strong")
+    .attr("x", b => b.cx + (b.cx > W * .5 ? -10 : 10)).attr("y", b => b.cy + 4).attr("text-anchor", b => b.cx > W * .5 ? "end" : "start").text(b => short(b.t));
+  const above = diff.filter(b => b.d > 0).length;
+  document.getElementById("sc-foot").textContent = `I rated ${above} of ${diff.length} books above their Goodreads average. Biggest gap below the crowd: ${short(diff[0].t)} (${diff[0].r}★ vs. ${diff[0].gr.toFixed(2)}). Books with no Goodreads score in the sheet are left out.`;
+}
+onTheme(drawScatter);
+
+/* ---------- ratings by category ---------- */
+function drawCatRating() {
+  const P = colors();
+  const data = d3.rollups(done, v => ({ n: v.length, val: d3.mean(v, b => b.r), best: v.slice().sort((a, b) => b.r - a.r)[0] }), b => b.c)
+    .map(([key, v]) => ({ key, ...v })).sort((a, b) => b.val - a.val);
+  const W = 560, H = 40 * data.length + 30, m = { t: 6, r: 90, b: 24, l: 140 };
+  const svg = fresh("#cat-rating", W, H);
+  const y = d3.scaleBand().domain(data.map(d => d.key)).range([m.t, H - m.b]).padding(.3);
+  const x = d3.scaleLinear().domain([0, 5]).range([m.l, W - m.r]);
+  svg.append("g").attr("class", "grid").selectAll("line").data([0, 1, 2, 3, 4, 5]).join("line").attr("x1", x).attr("x2", x).attr("y1", m.t).attr("y2", H - m.b);
+  svg.append("g").selectAll("text").data([0, 1, 2, 3, 4, 5]).join("text").attr("x", x).attr("y", H - 6).attr("text-anchor", "middle").text(d => d + "★");
+  svg.append("line").attr("x1", x(avgMine)).attr("x2", x(avgMine)).attr("y1", m.t - 2).attr("y2", H - m.b).attr("stroke", P.ink).attr("stroke-dasharray", "4 4").attr("stroke-width", 1.5);
+  const g = svg.append("g").selectAll("g").data(data).join("g")
+    .on("mouseenter", (e, d) => showTip(e, `<b>${d.key}</b><br>${d.n} books · avg ${d.val.toFixed(2)}★<br>Top: ${esc(short(d.best.t))} (${d.best.r}★)`)).on("mousemove", moveTip).on("mouseleave", hideTip);
+  g.append("rect").attr("x", m.l).attr("y", d => y(d.key) - 3).attr("width", W - m.r - m.l).attr("height", y.bandwidth() + 6).attr("fill", "transparent");
+  g.append("path").attr("d", d => hBarPath(x(0), y(d.key), x(d.val) - x(0), y.bandwidth())).attr("fill", d => catColor(d.key));
+  g.append("text").attr("class", "lbl-strong").attr("x", m.l - 8).attr("y", d => y(d.key) + y.bandwidth() / 2 + 4).attr("text-anchor", "end").text(d => d.key);
+  g.append("text").attr("class", "halo").attr("x", d => x(d.val) + 6).attr("y", d => y(d.key) + y.bandwidth() / 2 + 4).text(d => `${d.val.toFixed(2)}★ · ${d.n} books`);
+  const fic = done.filter(b => b.fiction), non = done.filter(b => !b.fiction);
+  document.getElementById("cr-foot").textContent = `Fiction averages ${d3.mean(fic, b => b.r).toFixed(2)}★ across ${fic.length} books; non-fiction ${d3.mean(non, b => b.r).toFixed(2)}★ across ${non.length}. Categories are my own tags from the sheet.`;
+}
+onTheme(drawCatRating);
+
+/* ---------- cumulative pages ---------- */
+function drawCum() {
+  const P = colors();
+  const years = [2025, 2026];
+  const series = years.map(yr => {
+    let c = 0;
+    const pts = done.filter(b => b.yr === yr).sort((a, b) => a.ed - b.ed).map(b => {
+      c += b.p || medPages;
+      return { b, doy: (b.ed - Date.UTC(yr, 0, 1)) / 864e5, c };
+    });
+    return { yr, pts: [{ doy: 0, c: 0 }, ...pts] };
+  });
+  const W = 560, H = 320, m = { t: 14, r: 64, b: 28, l: 48 };
+  const svg = fresh("#cum", W, H);
+  const x = d3.scaleLinear().domain([0, 365]).range([m.l, W - m.r]);
+  const y = d3.scaleLinear().domain([0, d3.max(series, s => s.pts.at(-1).c)]).nice().range([H - m.b, m.t]);
+  svg.append("g").attr("class", "grid").selectAll("line").data(y.ticks(5)).join("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y).attr("y2", y);
+  svg.append("g").selectAll("text").data(y.ticks(5)).join("text").attr("x", m.l - 6).attr("y", d => y(d) + 4).attr("text-anchor", "end").text(d3.format("~s"));
+  const months = d3.range(12).map(i => ({ i, doy: (Date.UTC(2026, i, 1) - Date.UTC(2026, 0, 1)) / 864e5 }));
+  svg.append("g").selectAll("text").data(months.filter(d => d.i % 2 === 0)).join("text").attr("x", d => x(d.doy)).attr("y", H - 8).text(d => d3.utcFormat("%b")(new Date(Date.UTC(2026, d.i, 1))));
+  const col = { 2025: P.muted, 2026: P.s1 };
+  const line = d3.line().x(d => x(d.doy)).y(d => y(d.c)).curve(d3.curveStepAfter);
+  series.forEach(s => {
+    const last = s.pts.at(-1);
+    const ext = s.yr === 2025 ? [...s.pts, { doy: 365, c: last.c }] : s.pts;
+    svg.append("path").attr("d", line(ext)).attr("fill", "none").attr("stroke", col[s.yr]).attr("stroke-width", 2.5);
+    const ex = s.yr === 2025 ? 365 : last.doy;
+    svg.append("text").attr("class", "lbl-strong halo").attr("x", x(ex) + 6).attr("y", y(last.c) + 4).text(s.yr);
+    svg.append("text").attr("class", "halo").attr("x", x(ex) + 6).attr("y", y(last.c) + 18).text(num(Math.round(last.c)));
+    svg.append("g").selectAll("circle").data(s.pts.slice(1)).join("circle").attr("cx", d => x(d.doy)).attr("cy", d => y(d.c)).attr("r", 4)
+      .attr("fill", col[s.yr]).attr("stroke", P.surface).attr("stroke-width", 2);
+    svg.append("g").selectAll("circle").data(s.pts.slice(1)).join("circle").attr("cx", d => x(d.doy)).attr("cy", d => y(d.c)).attr("r", 11).attr("fill", "transparent")
+      .on("mouseenter", (e, d) => showTip(e, `<b>${esc(short(d.b.t))}</b><br>Finished ${fmtD(d.b.ed)}<br>${d.b.p ? num(d.b.p) + " pages" : "page count missing"} · ${num(Math.round(d.c))} for ${s.yr}`))
+      .on("mousemove", moveTip).on("mouseleave", hideTip);
+  });
+  legend("cum-lg", [[P.muted, "2025"], [P.s1, "2026"]]);
+  const todayDoy = (TODAY - Date.UTC(2026, 0, 1)) / 864e5;
+  const atSame25 = d3.max(series[0].pts.filter(p => p.doy <= todayDoy), p => p.c);
+  const c26 = series[1].pts.at(-1).c;
+  document.getElementById("cum-foot").textContent = `By ${fmtShort(TODAY)}, 2026 is at ${num(Math.round(c26))} pages vs. ${num(Math.round(atSame25))} at the same point in 2025 (${c26 >= atSame25 ? "+" : ""}${pct(c26 / atSame25 - 1)}).` +
+    (done.some(b => !b.p) ? " One book with no page count in the sheet is counted at the median length." : "");
+}
+onTheme(drawCum);
+
+/* ---------- category mix (100% stacked) ---------- */
+function drawMix() {
+  const P = colors();
+  const groups = [["Read in 2025", y25], ["Read in 2026", y26], ["2027 list", D.next], ["Backlog", D.backlog]].map(([k, arr]) => {
+    const tagged = arr.filter(b => CATS.includes(b.c));
+    return { key: k, n: tagged.length, total: arr.length, segs: CATS.map(c => ({ c, n: tagged.filter(b => b.c === c).length })).filter(s => s.n) };
+  });
+  const W = 560, H = 4 * 52 + 20, m = { t: 6, r: 12, b: 20, l: 110 };
+  const svg = fresh("#mix", W, H);
+  const y = d3.scaleBand().domain(groups.map(g => g.key)).range([m.t, H - m.b]).padding(.32);
+  const x = d3.scaleLinear().domain([0, 1]).range([m.l, W - m.r]);
+  svg.append("g").selectAll("text").data([0, .25, .5, .75, 1]).join("text").attr("x", x).attr("y", H - 4).attr("text-anchor", "middle").text(pct);
+  groups.forEach(gp => {
+    let acc = 0;
+    const g = svg.append("g");
+    g.append("text").attr("class", "lbl-strong").attr("x", m.l - 8).attr("y", y(gp.key) + y.bandwidth() / 2 + 4).attr("text-anchor", "end").text(gp.key);
+    gp.segs.forEach((s, i) => {
+      const x0 = x(acc / gp.n), x1 = x((acc + s.n) / gp.n); acc += s.n;
+      const last = i === gp.segs.length - 1, first = i === 0;
+      const w = Math.max(0, x1 - x0 - (last ? 0 : 2));
+      g.append("rect").attr("x", x0).attr("y", y(gp.key)).attr("width", w).attr("height", y.bandwidth()).attr("rx", first || last ? 4 : 0)
+        .attr("fill", catColor(s.c))
+        .on("mouseenter", e => showTip(e, `<b>${gp.key}</b><br>${s.c}: ${s.n} of ${gp.n} tagged books (${pct(s.n / gp.n)})`)).on("mousemove", moveTip).on("mouseleave", hideTip);
+      if (w > 34) g.append("text").attr("class", "spine").style("fill", "var(--spine-ink)").style("font", "600 11px var(--sans)").style("pointer-events", "none")
+        .attr("x", x0 + w / 2).attr("y", y(gp.key) + y.bandwidth() / 2 + 4).attr("text-anchor", "middle").text(pct(s.n / gp.n));
+    });
+  });
+  catLegend("mix-lg");
+}
+onTheme(drawMix);
+
+/* ---------- 2027 list ---------- */
+let nextFilter = null;
+function drawNext() {
+  const cats = CATS.filter(c => D.next.some(b => b.c === c));
+  document.getElementById("next-chips").innerHTML = [`<button class="chip" data-c="" aria-pressed="${!nextFilter}">All ${D.next.length}</button>`,
+    ...cats.map(c => `<button class="chip" data-c="${c}" aria-pressed="${nextFilter === c}"><i style="background:${catColor(c)}"></i>${c} · ${D.next.filter(b => b.c === c).length}</button>`)].join("");
+  const list = D.next.filter(b => !nextFilter || b.c === nextFilter);
+  document.getElementById("covers-next").innerHTML = list.map(b => `<a href="${gr(b)}" target="_blank" rel="noopener" title="${esc(b.t)}">${cover(b, { badge: b.pri === "High" ? "Priority" : null })}
+    <div class="cap"><b>${esc(short(b.t))}</b>${esc((b.a || "").split(",")[0])}${b.p ? ` · ${b.p} pp` : ""}</div></a>`).join("");
+}
+document.getElementById("next-chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  nextFilter = b.dataset.c || null; drawNext();
+});
+onTheme(drawNext);
+(function nextSub() {
+  const owned = D.next.filter(b => b.have).length, pages = d3.sum(D.next, b => b.p || 0), withP = D.next.filter(b => b.p).length;
+  const rate = d3.sum(y26, b => b.p || medPages) / ((TODAY - Date.UTC(2026, 0, 1)) / 864e5 + 1);
+  const est = pages / withP * D.next.length;
+  document.getElementById("next-sub").textContent = `${D.next.length} books, ${owned} already on my shelf. At my 2026 pace of about ${Math.round(rate)} pages a day, the list is roughly ${Math.round(est / rate / 30.4)} months of reading.`;
+})();
+
+/* ---------- backlog table ---------- */
+let blSort = { k: "c", dir: 1 };
+function drawBacklog() {
+  const q = document.getElementById("bl-q").value.trim().toLowerCase();
+  const key = { t: b => b.t, a: b => b.a || "~", c: b => (CATS.indexOf(b.c) + 1 || 99) + b.t, p: b => b.p ?? -1, gr: b => b.gr ?? -1 }[blSort.k];
+  const rows = D.backlog.filter(b => !q || (b.t + " " + (b.a || "")).toLowerCase().includes(q))
+    .sort((a, b) => d3.ascending(key(a), key(b)) * blSort.dir);
+  const th = (k, l, cls = "") => `<th data-k="${k}" class="${cls}">${l}${blSort.k === k ? (blSort.dir > 0 ? " ↑" : " ↓") : ""}</th>`;
+  document.getElementById("bl-tbl").innerHTML = `<thead><tr>${th("t", "Title")}${th("a", "Author")}${th("c", "Category")}${th("p", "Pages", "num")}${th("gr", "Goodreads", "num")}</tr></thead><tbody>` +
+    rows.map(b => `<tr><td class="t"><a href="${gr(b)}" target="_blank" rel="noopener">${esc(short(b.t))}</a>${b.pri === "High" ? ' <span class="badge">Priority</span>' : ""}${b.have ? ' <span class="tag">On my shelf</span>' : ""}</td>
+      <td>${esc(b.a || "–")}</td><td>${b.c ? `<span class="catdot" style="background:${catColor(b.c)}"></span>${b.c}` : '<span class="sub2">Untagged</span>'}</td>
+      <td class="num">${b.p ? num(b.p) : "–"}</td><td class="num">${b.gr ? b.gr.toFixed(2) : "–"}</td></tr>`).join("") +
+    (rows.length ? "" : `<tr><td colspan="5" class="sub2">No matches.</td></tr>`) + "</tbody>";
+}
+document.getElementById("bl-tbl").addEventListener("click", e => {
+  const th = e.target.closest("th"); if (!th) return;
+  blSort = { k: th.dataset.k, dir: blSort.k === th.dataset.k ? -blSort.dir : 1 }; drawBacklog();
+});
+document.getElementById("bl-q").addEventListener("input", drawBacklog);
+onTheme(drawBacklog);
+document.getElementById("bl-sub").textContent = `${D.backlog.length} books I want to get to eventually, not yet on a yearly list. Click a column to sort.`;

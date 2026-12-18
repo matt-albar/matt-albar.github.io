@@ -9,6 +9,7 @@ Personal portfolio for Matt Albar: I-O psychology, talent selection research and
 |---|---|
 | `index.html` | Home: hero chart, featured work project (Fit Finder), case-study cards, tools, about, personal-project teasers |
 | `personal.html` | Personal projects: CribGuessr, Valorant, watch log, NJ basketball |
+| `books.html` | Bookshelf: books read since 2025, ratings vs. Goodreads, pace, 2027 list and backlog (data: `data/books.js`, from the "Matt - Books" Google Sheet) |
 | `work.html` | Long-form work case studies (narrative only, no proprietary data) |
 | `tools/adverse-impact.html` | Interactive 4/5ths-rule, Z-test and Fisher's exact calculator |
 | `tools/survival.html` | Kaplan–Meier tenure demo on simulated data |
