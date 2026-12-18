@@ -96,79 +96,6 @@ function cribguessr(s, rounds) {
   });
 }
 
-/* ---------- Valorant ---------- */
-function valorant(M) {
-  const dec = M.filter(m => m.result !== "Draw"), wr = v => v.filter(m => m.result === "Win").length / v.length;
-  const kd = d3.sum(M, m => m.k) / d3.sum(M, m => m.d);
-  kv("val-kv", [[M.length, "matches logged"], [pct(wr(dec)), "win rate (excl. draws)"], [kd.toFixed(2), "overall K/D"],
-    [Math.round(d3.mean(M, m => m.acs)), "avg. combat score"], [d3.mode(M, m => m.agent), "most-played agent"]]);
-  const block = h => h >= 5 && h < 17 ? "Daytime (5am–5pm)" : h >= 17 && h < 21 ? "Evening (5–9pm)" : h >= 21 ? "Night (9pm–12am)" : "Late night (12–5am)";
-  const roll = (key, n = 0) => d3.rollups(dec, v => ({ n: v.length, val: wr(v), kd: d3.sum(v, m => m.k) / d3.sum(v, m => m.d) }), key)
-    .map(([k, v]) => ({ key: k, ...v })).filter(d => d.n >= n).sort((a, b) => b.val - a.val);
-  const views = {
-    map: { data: roll(m => m.map), foot: "Dashed line: 50%. Number in parentheses = matches." },
-    role: { data: roll(m => m.role), foot: "Controllers (smokes) are my most-played role: 98 of 260 matches." },
-    party: { data: roll(m => m.party), foot: "Almost no difference: queueing with a friend didn't change my win rate. Teammates aren't named here." },
-    time: { data: roll(m => block(m.hour), 5), foot: "Match start time, local. Blocks with fewer than 5 matches are left out." },
-    agent: { data: d3.rollups(M, v => ({ n: v.length, val: d3.median(v, m => m.kd) }), m => m.agent).map(([k, v]) => ({ key: k, ...v })).filter(d => d.n >= 8).sort((a, b) => b.val - a.val), foot: "Dashed line: 1.0 K/D (as many kills as deaths)." }
-  };
-  const draw = () => {
-    const k = document.getElementById("val-metric").value, v = views[k], isKd = k === "agent";
-    const fmt = isKd ? d3.format(".2f") : pct, ref = isKd ? 1 : .5;
-    hbars("#val-chart", v.data, { fmt, ref, max: isKd ? undefined : .8, labelW: 150, hi: d => d.val >= ref, note: d => `${fmt(d.val)}  (${d.n})`,
-      tip: d => `<b>${d.key}</b><br>${isKd ? "Median K/D" : "Win rate"}: ${fmt(d.val)}<br>${d.n} matches${d.kd && !isKd ? `<br>K/D: ${d.kd.toFixed(2)}` : ""}` });
-    setFoot("val-foot", v.foot);
-  };
-  document.getElementById("val-metric").addEventListener("change", draw);
-  onTheme(draw);
-  const N = 20, pts = dec.map((m, i) => i >= N - 1 ? { i: i + 1, date: m.date, v: wr(dec.slice(i - N + 1, i + 1)) } : null).filter(Boolean);
-  onTheme(() => {
-    const P = colors();
-    { // form
-      const W = 560, H = 260, m = { t: 12, r: 16, b: 26, l: 40 }, svg = fresh("#val-form", W, H);
-      const x = d3.scaleLinear().domain([1, dec.length]).range([m.l, W - m.r]), y = d3.scaleLinear().domain([.2, .8]).range([H - m.b, m.t]);
-      axisY(svg, y, m, W, [.3, .4, .5, .6, .7], pct);
-      svg.append("g").selectAll("text").data([50, 100, 150, 200, 250].filter(t => t <= dec.length)).join("text").attr("x", x).attr("y", H - 6).attr("text-anchor", "middle").text(d => `#${d}`);
-      svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(.5)).attr("y2", y(.5)).attr("stroke", P.ink).attr("stroke-dasharray", "4 4").attr("stroke-width", 1.5);
-      svg.append("path").attr("d", d3.line().x(d => x(d.i)).y(d => y(d.v))(pts)).attr("fill", "none").attr("stroke", P.s1).attr("stroke-width", 2);
-      const cross = svg.append("line").attr("y1", m.t).attr("y2", H - m.b).attr("stroke", P.ink3).style("opacity", 0);
-      const dot = svg.append("circle").attr("r", 5).attr("fill", P.s1).attr("stroke", P.surface).attr("stroke-width", 2).style("opacity", 0);
-      svg.append("rect").attr("x", m.l).attr("y", m.t).attr("width", W - m.l - m.r).attr("height", H - m.t - m.b).attr("fill", "transparent")
-        .on("mousemove", e => {
-          const [mx] = d3.pointer(e), i = Math.round(x.invert(mx)), d = pts.reduce((a, b) => Math.abs(b.i - i) < Math.abs(a.i - i) ? b : a);
-          cross.attr("x1", x(d.i)).attr("x2", x(d.i)).style("opacity", 1); dot.attr("cx", x(d.i)).attr("cy", y(d.v)).style("opacity", 1);
-          showTip(e, `<b>Match #${d.i}</b> · ${d3.timeFormat("%b %d, %Y")(new Date(d.date + "T12:00"))}<br>Last 20 matches: ${pct(d.v)} wins`);
-        }).on("mouseleave", () => { cross.style("opacity", 0); dot.style("opacity", 0); hideTip(); });
-    }
-    { // kills vs deaths
-      legend("val-scatter-lg", [[P.s1, "Win"], [P.s2, "Loss"], [P.muted, "Draw"]]);
-      const W = 560, H = 300, m = { t: 10, r: 14, b: 34, l: 40 }, svg = fresh("#val-scatter", W, H), jit = d3.randomLcg(3);
-      const mx = d3.max(M, d => Math.max(d.k, d.d)) + 2, x = d3.scaleLinear().domain([0, mx]).range([m.l, W - m.r]), y = d3.scaleLinear().domain([0, mx]).range([H - m.b, m.t]);
-      axisY(svg, y, m, W, y.ticks(5), d => d);
-      svg.append("g").selectAll("text").data(x.ticks(6)).join("text").attr("x", x).attr("y", H - 18).attr("text-anchor", "middle").text(d => d);
-      svg.append("text").attr("x", (m.l + W - m.r) / 2).attr("y", H - 2).attr("text-anchor", "middle").text("Kills");
-      svg.append("text").attr("transform", `translate(10,${(m.t + H - m.b) / 2}) rotate(-90)`).attr("text-anchor", "middle").text("Deaths");
-      svg.append("line").attr("x1", x(0)).attr("y1", y(0)).attr("x2", x(mx)).attr("y2", y(mx)).attr("stroke", P.ink3).attr("stroke-dasharray", "4 4").attr("stroke-width", 1.5);
-      svg.append("g").selectAll("circle").data(M).join("circle").attr("cx", d => x(d.k + (jit() - .5) * .6)).attr("cy", d => y(d.d + (jit() - .5) * .6)).attr("r", 4.5)
-        .attr("fill", d => d.result === "Win" ? P.s1 : d.result === "Loss" ? P.s2 : P.muted).attr("fill-opacity", .75).attr("stroke", P.surface).attr("stroke-width", 1)
-        .on("mouseenter", (e, d) => showTip(e, `<b>${d.result}</b> ${d.us}–${d.them} on ${d.map}<br>${d.agent}: ${d.k}/${d.d}/${d.a} · ACS ${d.acs}`)).on("mousemove", moveTip).on("mouseleave", hideTip);
-      svg.append("text").attr("class", "halo").attr("x", x(mx) - 4).attr("y", y(mx) + 14).attr("text-anchor", "end").text("K/D = 1");
-    }
-    { // margins
-      const marg = M.map(d => d.us - d.them), bins = d3.range(-13, 14).map(v => ({ v, n: marg.filter(q => q === v).length }));
-      const W = 560, H = 300, m = { t: 16, r: 10, b: 34, l: 36 }, svg = fresh("#val-margin", W, H);
-      const x = d3.scaleBand().domain(bins.map(b => b.v)).range([m.l, W - m.r]).padding(.15), y = d3.scaleLinear().domain([0, d3.max(bins, b => b.n)]).nice().range([H - m.b, m.t]);
-      axisY(svg, y, m, W, y.ticks(4), d => d);
-      svg.append("g").selectAll("text").data([-12, -8, -4, 0, 4, 8, 12]).join("text").attr("x", d => x(d) + x.bandwidth() / 2).attr("y", H - 18).attr("text-anchor", "middle").text(d => d > 0 ? `+${d}` : d);
-      svg.append("text").attr("x", (m.l + W - m.r) / 2).attr("y", H - 2).attr("text-anchor", "middle").text("Round margin");
-      svg.append("g").selectAll("path").data(bins).join("path").attr("d", b => barPath(x(b.v), y(b.n), x.bandwidth(), y(0) - y(b.n), 2)).attr("fill", b => b.v > 0 ? P.s1 : b.v < 0 ? P.s2 : P.muted)
-        .on("mouseenter", (e, b) => showTip(e, `<b>${b.v > 0 ? "Won" : b.v < 0 ? "Lost" : "Drew"} by ${Math.abs(b.v)}</b><br>${b.n} matches`)).on("mousemove", moveTip).on("mouseleave", hideTip);
-      const close = marg.filter(v => Math.abs(v) <= 3).length / marg.length;
-      svg.append("text").attr("class", "lbl-strong halo").attr("x", m.l + 4).attr("y", m.t + 6).text(`${pct(close)} decided by 3 rounds or fewer`);
-    }
-  });
-}
-
 /* ---------- Watch log ---------- */
 function watch(W0) {
   const rated = W0.filter(d => d.rating > 0), hours = d3.sum(W0, d => d.hours);
@@ -355,7 +282,7 @@ function fantasy(F) {
   });
 }
 
-fantasy(DATA.wmffb); cribguessr(DATA.cribguessr_stats, DATA.cribguessr_rounds); valorant(DATA.valorant); watch(DATA.watch); reading(DATA.reading); basketball(DATA.basketball);
+fantasy(DATA.wmffb); cribguessr(DATA.cribguessr_stats, DATA.cribguessr_rounds); watch(DATA.watch); reading(DATA.reading); basketball(DATA.basketball);
 
 /* ---------- Reading log (Goodreads export) ---------- */
 function reading(R) {

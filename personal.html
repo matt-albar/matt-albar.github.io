@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Personal projects · Matt Albar</title>
-<meta name="description" content="Personal data projects by Matt Albar: a fantasy football analytics site, an AI traffic camera, house-price guessing, Valorant, a three-year watch log, a Goodreads reading log and NJ high school basketball.">
+<meta name="description" content="Personal data projects by Matt Albar: a fantasy football analytics site, an AI traffic camera, house-price guessing, a three-year watch log, a Goodreads reading log and NJ high school basketball.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
@@ -14,14 +14,14 @@
 <nav class="nav"><div class="wrap">
   <a class="brand" href="index.html">Matt Albar<span>.</span></a>
   <div class="nav-r"><ul>
-    <li><a href="#fantasy">Fantasy football</a></li><li><a href="#intersection">Traffic cam</a></li><li><a href="#cribguessr">CribGuessr</a></li><li><a href="#valorant">Valorant</a></li><li><a href="#watch">Watch log</a></li><li><a href="#reading">Reading</a></li><li><a href="#basketball">Basketball</a></li><li><a href="index.html">← Professional site</a></li>
+    <li><a href="#fantasy">Fantasy football</a></li><li><a href="#intersection">Traffic cam</a></li><li><a href="#cribguessr">CribGuessr</a></li><li><a href="#watch">Watch log</a></li><li><a href="#reading">Reading</a></li><li><a href="#basketball">Basketball</a></li><li><a href="index.html">← Professional site</a></li>
   </ul><button class="theme-btn" id="theme-btn" type="button"></button></div>
 </div></nav>
 
 <header class="page-hero"><div class="wrap">
   <div class="eyebrow">Personal projects</div>
   <h1>Curiosity, quantified</h1>
-  <p class="lede">The same habits I use at work (log it, clean it, test the hunch) pointed at fantasy football, a traffic camera, games, TV, books and a YouTube series.</p>
+  <p class="lede">The same habits I use at work (log it, clean it, test the hunch) pointed at fantasy football, a traffic camera, TV, books and a YouTube series.</p>
 </div></header>
 
 <!-- Fantasy football (featured) -->
@@ -117,56 +117,13 @@
   <div class="tags" style="margin-top:16px"><span class="tag">R</span><span class="tag">Log–log regression</span><span class="tag">Kruskal–Wallis</span><a class="tag" href="https://github.com/matt-albar/hatfilms-cribguessr" target="_blank" rel="noopener">Code ↗</a></div>
 </div></section>
 
-<!-- Valorant -->
-<section class="proj" id="valorant"><div class="wrap">
-  <div class="section-head"><div>
-    <div class="eyebrow">Game analytics</div>
-    <h2>260 Valorant matches, tracked by hand</h2>
-    <p>From fall 2021 to spring 2022 I logged every competitive match: map, agent, score, kills, deaths, assists and combat score. The question: where do I actually win, as opposed to where I <em>feel</em> good?</p>
-  </div></div>
-  <div class="kv" id="val-kv" style="grid-template-columns:repeat(5,1fr)"></div>
-  <div class="chart-row">
-    <div class="card chart-card">
-      <div class="ctrl"><label for="val-metric">Show</label>
-        <select id="val-metric">
-          <option value="map">Win rate by map</option>
-          <option value="role">Win rate by role</option>
-          <option value="party">Win rate: solo vs. with a friend</option>
-          <option value="time">Win rate by time of day</option>
-          <option value="agent">Median K/D by agent (8+ games)</option>
-        </select></div>
-      <div id="val-chart" class="chart"></div>
-      <p class="foot" id="val-foot"></p>
-    </div>
-    <div class="card chart-card">
-      <h3>Form over time</h3>
-      <p class="sub">Rolling 20-match win rate. Hover for the date.</p>
-      <div id="val-form" class="chart"></div>
-      <p class="foot">Dashed line: 50%. Streaks are mostly noise at this sample size.</p>
-    </div>
-  </div>
-  <div class="chart-row">
-    <div class="card chart-card">
-      <h3>Kills vs. deaths, every match</h3>
-      <p class="sub">Above the diagonal = more kills than deaths. Hover a dot for the map, agent and score.</p><div class="legend" id="val-scatter-lg"></div>
-      <div id="val-scatter" class="chart"></div>
-    </div>
-    <div class="card chart-card">
-      <h3>How close were the games?</h3>
-      <p class="sub">Final round margin (my team minus theirs). Wins to the right, losses to the left.</p>
-      <div id="val-margin" class="chart"></div><p class="foot">Valorant matches end at 13 rounds, so a 13–11 is as close as it gets.</p>
-    </div>
-  </div>
-  <div class="tags" style="margin-top:16px"><span class="tag">R</span><span class="tag">Personal data</span><span class="tag">Rolling averages</span></div>
-</div></section>
-
 <!-- Watch log -->
 <section class="proj" id="watch"><div class="wrap">
   <div class="section-head"><div>
     <div class="eyebrow">Personal data</div>
     <h2>Everything I've watched since 2024</h2>
     <p>I log every movie and TV season with a rating out of 5. Three years in, the log answers a few questions: what I watch the most, what I actually rate highly, and when I binge.</p>
-  </div></div>
+  </div><a class="btn primary" href="movies.html">Open the screening room →</a></div>
   <div class="kv" id="w-kv" style="grid-template-columns:repeat(4,1fr)"></div>
   <div class="chart-row">
     <div class="card chart-card">
@@ -267,7 +224,6 @@
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
 <script src="data/cribguessr_stats.js"></script>
 <script src="data/cribguessr_rounds.js"></script>
-<script src="data/valorant.js"></script>
 <script src="data/watch.js"></script>
 <script src="data/reading.js"></script>
 <script src="data/basketball.js"></script>
