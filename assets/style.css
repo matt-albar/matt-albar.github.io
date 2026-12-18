@@ -235,6 +235,7 @@ body.personal .tag { background: var(--p-gold-soft); color: var(--ink-2); }
 
 /* featured personal project */
 .pcard.pfeat { grid-column: span 2; }
+@media (min-width: 881px) { .grid-4 > .pcard.pfeat { grid-column: span 3; } }
 .pcard.pfeat { background: var(--p-soft); border-color: var(--p-teal); }
 .pcard.pfeat h3 { font-size: 22px; }
 .proj.featured-proj { background: linear-gradient(180deg, var(--p-soft), transparent 420px); border-top: 4px solid var(--p-gold); }

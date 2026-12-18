@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screening room · Matt Albar</title>
+<meta name="description" content="Every movie and TV season Matt Albar has watched since 2024: a month-by-month marquee, posters, ratings by genre, binges, sequels and the watchlist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/theme.js"></script>
+<style>
+/* Genre slots: reference dataviz palette, slots 1-6 in fixed order (same validated set as the bookshelf).
+   Rating scale: one hue (teal), light to dark in light mode, dark to bright in dark mode. */
+body.movies {
+  --cat-1: #257de0; --cat-2: #f47230; --cat-3: #00b894; --cat-4: #f2a600; --cat-5: #ee7fac; --cat-6: #008a17;
+  --seq-lo: #dcefec; --seq-hi: #0e5a52; --poster-ink: #10151a; --screen: #11161c;
+}
+[data-theme="dark"] body.movies {
+  --cat-1: #338ced; --cat-2: #e76624; --cat-3: #00a888; --cat-4: #d28e05; --cat-5: #e24d8b; --cat-6: #0aac23;
+  --seq-lo: #1d3431; --seq-hi: #7fe0d2; --screen: #0a0d11;
+}
+.movies .page-hero { padding-bottom: 8px; }
+.hero-mv { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: center; }
+.now { display: grid; grid-template-columns: 100px 1fr; gap: 18px; align-items: center; border-top: 3px solid var(--p-sienna); }
+.now .eyebrow { color: var(--p-sienna); }
+.now h3 { font-size: 20px; margin: 4px 0; }
+.now p { margin: 0; font-size: 14px; color: var(--ink-2); }
+.poster { position: relative; aspect-ratio: 2 / 3; border-radius: 6px; overflow: hidden; background: var(--bg-alt);
+  box-shadow: 0 2px 8px rgba(10,30,60,.22); }
+.poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.poster .fb { position: absolute; inset: 0; padding: 10px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px;
+  color: var(--poster-ink); font: 600 13px/1.2 var(--serif); }
+.poster .fb::before { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(16,21,26,.35); border-radius: 3px; pointer-events: none; }
+.poster .fb small { font: 600 10px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
+.badge-r { position: absolute; right: 6px; top: 6px; background: var(--ink); color: var(--bg); font: 700 11px/1 var(--sans); padding: 4px 6px; border-radius: 6px; z-index: 1; }
+.badge-m { position: absolute; left: 6px; top: 6px; background: rgba(0,0,0,.62); color: #fff; font: 700 9px/1 var(--sans); letter-spacing: .08em; padding: 4px 5px; border-radius: 4px; z-index: 1; }
+.posters { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 22px 18px; }
+.posters a { color: inherit; display: flex; flex-direction: column; gap: 6px; }
+.posters a:hover { text-decoration: none; }
+.posters .poster { transition: transform .15s ease; }
+.posters a:hover .poster { transform: translateY(-3px); }
+.posters .cap { font-size: 12px; line-height: 1.3; color: var(--ink-2); }
+.posters .cap b { color: var(--ink); font-weight: 600; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.posters.small { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 16px 14px; }
+.stars { color: var(--gold-ink); letter-spacing: 1px; font-size: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; align-items: center; }
+.chip { border: 1px solid var(--line); background: var(--surface); padding: 6px 12px; border-radius: 999px; font: 600 13px var(--sans); color: var(--ink-2); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.chips select { font: inherit; font-size: 13px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); margin-left: auto; }
+.tbl-wrap { overflow-x: auto; max-height: 520px; overflow-y: auto; }
+table.list { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.list th { position: sticky; top: 0; background: var(--surface); text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3); font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--line); cursor: pointer; white-space: nowrap; }
+table.list td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.list td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.list .t { font-weight: 600; }
+.catdot { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 6px; vertical-align: 0; }
+.search { font: inherit; font-size: 14px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); min-width: 220px; margin: 8px 0; }
+/* marquee: the signature chart sits on a dark "screen" in both modes */
+.marquee-card { background: var(--screen); border-color: var(--screen); color: #e8ecf1; }
+.marquee-card h3 { color: #fff; }
+.marquee-card .sub, .marquee-card .foot, .marquee-card .ctrl, .marquee-card .legend { color: #aab4bf; }
+.marquee-card .chart text { fill: #aab4bf; }
+.marquee-card .chart .lbl-strong { fill: #fff; }
+.marquee-card .ctrl select { background: #1b222a; color: #e8ecf1; border-color: #2e3742; }
+.marquee-card .sr-table summary { color: #aab4bf; }
+.marquee-card .sr-table { color: var(--ink); }
+.bulbs { height: 10px; margin: -4px 0 14px; background: radial-gradient(circle, #f2c95c 0 2.2px, transparent 2.8px) 0 0 / 16px 10px repeat-x; opacity: .85; }
+.scale-key { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; }
+.scale-key i { width: 120px; height: 10px; border-radius: 3px; display: inline-block; }
+.fav-list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 28px; font-size: 14px; margin: 0; padding: 0; list-style: none; }
+.fav-list li { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding: 6px 0; }
+.fav-list li span { color: var(--gold-ink); white-space: nowrap; }
+.fav-list li em { color: var(--ink-3); font-style: normal; font-size: 12px; margin-left: 6px; }
+@media (max-width: 880px) { .hero-mv { grid-template-columns: 1fr; } .fav-list { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="personal movies">
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="index.html">Matt Albar<span>.</span></a>
+  <div class="nav-r"><ul>
+    <li><a href="#marquee">Marquee</a></li><li><a href="#posters">Posters</a></li><li><a href="#ratings">Ratings</a></li><li><a href="#habits">Habits</a></li><li><a href="#next">Up next</a></li><li><a href="personal.html#watch">← Personal projects</a></li>
+  </ul><button class="theme-btn" id="theme-btn" type="button"></button></div>
+</div></nav>
+
+<header class="page-hero"><div class="wrap hero-mv">
+  <div>
+    <div class="eyebrow">Personal data · Watch tracker</div>
+    <h1>The screening room</h1>
+    <p class="lede">Every movie and TV season I've watched since February 2024, rated out of five in a spreadsheet: what I watch, what I actually like, when I binge and what's queued next.</p>
+  </div>
+  <div class="card now" id="now"></div>
+</div></header>
+
+<section class="proj" id="marquee" style="border-top:0;padding-top:24px"><div class="wrap">
+  <div class="kv" id="kv" style="grid-template-columns:repeat(6,1fr)"></div>
+  <div class="card chart-card marquee-card" style="margin-top:20px">
+    <div class="bulbs" aria-hidden="true"></div>
+    <div class="ctrl"><h3 style="margin-right:auto">Three years on one marquee</h3>
+      <label for="mq-color">Color by</label>
+      <select id="mq-color"><option value="rating">My rating</option><option value="genre">Genre</option><option value="media">Movie vs. TV</option></select></div>
+    <p class="sub">One tile per movie or TV season, stacked by the month I finished it. Hover a tile for details, click to look it up.</p>
+    <div class="legend" id="mq-lg"></div>
+    <div id="mq" class="chart"></div>
+    <p class="foot" id="mq-foot"></p>
+    <details class="sr-table"><summary>Show the full log as a table</summary>
+      <div class="card" style="padding:12px;margin-top:8px"><input class="search" id="log-q" type="search" placeholder="Search titles or genres" aria-label="Search the watch log">
+      <div class="tbl-wrap"><table class="list" id="log-tbl"></table></div></div></details>
+  </div>
+</div></section>
+
+<section class="proj" id="posters"><div class="wrap">
+  <div class="section-head"><div>
+    <div class="eyebrow">Poster wall</div>
+    <h2 id="pw-title">What I watched</h2>
+    <p id="pw-sub"></p>
+  </div></div>
+  <div class="chips" id="pw-chips"></div>
+  <div class="posters" id="pw"></div>
+</div></section>
+
+<section class="proj" id="fame"><div class="wrap">
+  <div class="section-head"><div>
+    <div class="eyebrow">Hall of fame · hall of shame</div>
+    <h2>The 5-star club</h2>
+    <p id="fame-sub"></p>
+  </div></div>
+  <div class="posters small" id="fame-5"></div>
+  <h3 style="margin:40px 0 6px;font-size:20px">And the ones I'd take back</h3>
+  <p style="margin:0 0 18px;color:var(--ink-2);font-size:15px" id="shame-sub"></p>
+  <div class="posters small" id="shame"></div>
+</div></section>
+
+<section class="proj" id="ratings"><div class="wrap">
+  <div class="section-head"><div>
+    <div class="eyebrow">Ratings</div>
+    <h2>What I actually like</h2>
+    <p>Most of my ratings land between 3 and 4, so the useful signal is the spread inside each genre and the titles that break away from it.</p>
+  </div></div>
+  <div class="card chart-card">
+    <h3>Genre report card</h3>
+    <p class="sub">Each dot is one title, jittered within its half-star. The bar marks the genre average; the dashed line is my overall average.</p>
+    <div class="legend" id="gr-lg"></div>
+    <div id="genre-strip" class="chart"></div>
+    <p class="foot" id="gr-foot"></p>
+  </div>
+  <div class="chart-row" style="margin-top:20px">
+    <div class="card chart-card">
+      <h3>Do shows get better or worse?</h3>
+      <p class="sub">My rating for each season, for every show where I logged three or more seasons. Hover a line to trace one show.</p>
+      <div id="arcs" class="chart"></div>
+      <p class="foot" id="arcs-foot"></p>
+    </div>
+    <div class="card chart-card">
+      <h3>Sequels: diminishing returns?</h3>
+      <p class="sub">Movie franchises I watched as a run, rated in series order. Hover a dot for the title.</p>
+      <div id="sequels" class="chart"></div>
+      <p class="foot" id="seq-foot"></p>
+    </div>
+  </div>
+  <div class="card chart-card" style="margin-top:20px">
+    <h3>New releases vs. the catalog</h3>
+    <p class="sub">Movies only: release year against my rating. The line is the average rating for each decade of release.</p>
+    <div class="legend" id="era-lg"></div>
+    <div id="era" class="chart"></div>
+    <p class="foot" id="era-foot"></p>
+  </div>
+</div></section>
+
+<section class="proj" id="habits"><div class="wrap">
+  <div class="section-head"><div>
+    <div class="eyebrow">Habits</div>
+    <h2>When and how I watch</h2>
+  </div></div>
+  <div class="chart-row">
+    <div class="card chart-card">
+      <h3>Cumulative hours, year over year</h3>
+      <p class="sub">Hours count toward the month I finished a title. Hover a line for the running total.</p>
+      <div class="legend" id="cum-lg"></div>
+      <div id="cum" class="chart"></div>
+      <p class="foot" id="cum-foot"></p>
+    </div>
+    <div class="card chart-card">
+      <h3>Spooky season is real</h3>
+      <p class="sub">Genre mix by calendar month, all years pooled. Share of titles finished.</p>
+      <div class="legend" id="season-lg"></div>
+      <div id="season" class="chart"></div>
+      <p class="foot" id="season-foot"></p>
+    </div>
+  </div>
+  <div class="card chart-card" style="margin-top:20px">
+    <h3>The biggest binges</h3>
+    <p class="sub">Most hours spent on a single show in one calendar month. Hover for the seasons.</p>
+    <div class="legend" id="binge-lg"></div>
+    <div id="binges" class="chart"></div>
+  </div>
+</div></section>
+
+<section class="proj" id="next"><div class="wrap">
+  <div class="section-head"><div>
+    <div class="eyebrow">Up next · the watchlist</div>
+    <h2>The queue</h2>
+    <p id="next-sub"></p>
+  </div></div>
+  <div class="chips" id="next-chips"></div>
+  <div class="posters small" id="next-grid"></div>
+  <div class="card" style="margin-top:36px">
+    <h3 style="font-size:18px;margin-bottom:4px">All-time favorites</h3>
+    <p style="font-size:13px;color:var(--ink-3);margin:0 0 12px">From before the log started, ranked in three tiers: ★★★ masterpiece, ★★ great, ★ good.</p>
+    <ul class="fav-list" id="favs"></ul>
+  </div>
+  <p class="foot" style="font-size:12px;color:var(--ink-3);margin-top:28px" id="updated"></p>
+</div></section>
+
+<footer><div class="wrap">
+  <div>© 2026 Matt Albar · <a href="personal.html" style="margin:0">Personal projects</a> · <a href="books.html">Bookshelf</a> · <a href="index.html">Professional site</a></div>
+  <div><a href="https://www.linkedin.com/in/mattalbar/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/matt-albar" target="_blank" rel="noopener">GitHub</a></div>
+</div></footer>
+
+<div class="tooltip" id="tt"></div>
+<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+<script src="data/watch.js"></script>
+<script src="data/watchlist.js"></script>
+<script src="assets/movies.js"></script>
+</body>
+</html>
