@@ -26,11 +26,48 @@ const y26 = done.filter(b => b.yr === 2026), y25 = done.filter(b => b.yr === 202
 const medPages = d3.median(done.filter(b => b.p), b => b.p);
 const avgMine = d3.mean(done, b => b.r);
 
-/* ---------- covers (Open Library by ISBN, typographic fallback) ---------- */
+/* ---------- covers ----------
+   1. Open Library by ISBN  2. Open Library title/author search  3. Google Books search
+   4. typographic tile in the category color. Lookups are cached in localStorage. */
 function cover(b, { badge } = {}) {
   const fb = `<div class="fb" style="background:${catColor(b.c)}"><span>${esc(short(b.t))}</span><small>${esc((b.a || "").split(",")[0])}</small></div>`;
-  const img = b.isbn ? `<img loading="lazy" alt="" src="https://covers.openlibrary.org/b/isbn/${b.isbn}-M.jpg?default=false" onerror="this.remove()">` : "";
+  const img = `<img loading="lazy" alt="" hidden data-t="${esc(short(b.t))}" data-a="${esc((b.a || "").split(",")[0])}" data-isbn="${b.isbn || ""}">`;
   return `<div class="cover">${fb}${img}${badge ? `<span class="badge-r">${badge}</span>` : ""}</div>`;
+}
+const COVER_KEY = "bookCovers.v1";
+const coverCache = (() => { try { return JSON.parse(localStorage.getItem(COVER_KEY)) || {}; } catch { return {}; } })();
+const saveCovers = () => { try { localStorage.setItem(COVER_KEY, JSON.stringify(coverCache)); } catch {} };
+async function searchCover(t, a) {
+  const key = (t + "|" + a).toLowerCase();
+  if (key in coverCache) return coverCache[key];
+  let url = null;
+  try {
+    const r = await fetch(`https://openlibrary.org/search.json?title=${encodeURIComponent(t)}&author=${encodeURIComponent(a)}&limit=3&fields=cover_i`);
+    const hit = (await r.json()).docs?.find(d => d.cover_i);
+    if (hit) url = `https://covers.openlibrary.org/b/id/${hit.cover_i}-M.jpg`;
+  } catch {}
+  if (!url) try {
+    const q = `intitle:${t}` + (a ? ` inauthor:${a}` : "");
+    const r = await fetch(`https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(q)}&maxResults=3&fields=items/volumeInfo/imageLinks`);
+    const hit = (await r.json()).items?.find(i => i.volumeInfo?.imageLinks?.thumbnail);
+    if (hit) url = hit.volumeInfo.imageLinks.thumbnail.replace(/^http:/, "https:").replace("&edge=curl", "");
+  } catch { return null; } // network error: don't cache, try again next visit
+  coverCache[key] = url; saveCovers();
+  return url;
+}
+function hydrateCovers(root) {
+  root.querySelectorAll(".cover img[data-t]:not([data-done])").forEach(img => {
+    img.dataset.done = 1;
+    const show = () => { img.hidden = false; };
+    const fallback = async () => {
+      img.onerror = () => img.remove();
+      const url = await searchCover(img.dataset.t, img.dataset.a);
+      if (url) img.src = url; else img.remove();
+    };
+    img.onload = () => (img.naturalWidth > 10 ? show() : fallback());
+    if (img.dataset.isbn) { img.onerror = fallback; img.src = `https://covers.openlibrary.org/b/isbn/${img.dataset.isbn}-M.jpg?default=false`; }
+    else fallback();
+  });
 }
 
 /* ---------- hero: currently reading + KPIs ---------- */
@@ -51,6 +88,7 @@ function cover(b, { badge } = {}) {
       <p>${esc(last.a)} · ${last.p} pages</p>
       <p style="margin-top:6px">Finished ${fmtShort(last.ed)} after ${last.days} days. My rating: ${starStr(last.r)} (${last.r}).</p></div>`;
   }
+  hydrateCovers(el);
   const pages26 = d3.sum(y26, b => b.p || medPages);
   kv("kv", [
     [`${y26.length}`, `books finished in 2026 (goal ${D.goal_2026})`],
@@ -58,12 +96,37 @@ function cover(b, { badge } = {}) {
     [avgMine.toFixed(2) + "★", "my average rating since 2025"],
     [d3.median(y26, b => b.days), "median days per book, 2026"],
     [D.next.length, "on the 2027 list"],
-    [D.backlog.length, "more in the backlog"]
+    [y26.filter(b => b.r === 5).length, "five-star reads in 2026"]
   ]);
-  document.getElementById("updated").textContent = `Data from my "Matt - Books" Google Sheet as of ${fmtD(TODAY)}. Before 2025 my reading lived on Goodreads only (${D.lifetime_goodreads} books shelved as read); that history is on the personal projects page.`;
+  document.getElementById("updated").textContent = `Data as of ${fmtD(TODAY)}. Before 2025 my reading lived on Goodreads only (${D.lifetime_goodreads} books shelved as read); that history is on the personal projects page.`;
 })();
 
 /* ---------- shelf ---------- */
+function fitSpine(text, title, avail) {
+  const MAX = 11, MIN1 = 8, MIN2 = 6.5;
+  const measure = (str, size) => { text.text(str).style("font-size", size + "px"); return text.node().getComputedTextLength(); };
+  const one = MAX * avail / measure(title, MAX);
+  if (one >= MIN1) { text.text(title).style("font-size", Math.min(MAX, one) + "px").attr("dy", "0.35em"); return; }
+  // two lines, split at the word break closest to the middle
+  const words = title.split(" ");
+  let best = null;
+  for (let i = 1; i < words.length; i++) {
+    const a = words.slice(0, i).join(" "), z = words.slice(i).join(" ");
+    const w = Math.max(measure(a, MAX), measure(z, MAX));
+    if (!best || w < best.w) best = { a, z, w };
+  }
+  let size = best ? Math.min(10, MAX * avail / best.w) : 0;
+  if (best && size >= MIN2) {
+    text.text(null).style("font-size", size + "px");
+    text.append("tspan").attr("x", 0).attr("y", -size * 0.15).text(best.a);
+    text.append("tspan").attr("x", 0).attr("y", size * 0.95).text(best.z);
+    return;
+  }
+  // last resort: smallest size on one line, truncated
+  let str = title;
+  while (str.length > 1 && measure(str + "…", MIN2) > avail) str = str.slice(0, -1);
+  text.text(str + (str === title ? "" : "…")).style("font-size", MIN2 + "px").attr("dy", "0.35em");
+}
 function drawShelf() {
   const mode = document.getElementById("shelf-sort").value;
   const books = done.slice();
@@ -75,16 +138,16 @@ function drawShelf() {
   }[mode];
   books.sort(order);
   if (current) books.push({ ...current, open: true });
-  const sw = 24, gap = 3, yearGap = 26, m = { t: 26, r: 10, b: 30, l: 10 };
+  const sw = 26, gap = 3, yearGap = 26, m = { t: 26, r: 10, b: 30, l: 10 };
   let x = m.l, prevYr = null;
   const placed = books.map(b => {
     if (mode === "date" && prevYr != null && b.yr !== prevYr) x += yearGap;
     const o = { ...b, x }; x += sw + gap; prevYr = b.yr; return o;
   });
   const W = Math.max(x + m.r, 600), maxP = 1200;
-  const h = d3.scaleSqrt().domain([0, maxP]).range([0, 250]);
+  const h = d3.scaleSqrt().domain([0, maxP]).range([0, 290]);
   const hOf = b => Math.max(90, h(b.p || medPages));
-  const H = m.t + 250 + m.b, base = m.t + 250;
+  const H = m.t + 290 + m.b, base = m.t + 290;
   const el = d3.select("#shelf-svg"); el.selectAll("*").remove();
   const svg = el.append("svg").attr("viewBox", `0 0 ${W} ${H}`);
   // shelf plank
@@ -109,10 +172,10 @@ function drawShelf() {
   // spine bands
   g.filter(b => !b.open).append("rect").attr("x", b => b.x).attr("y", b => base - hOf(b) + 8).attr("width", sw).attr("height", 3).attr("fill", "rgba(0,0,0,.18)");
   g.filter(b => !b.open).append("rect").attr("x", b => b.x).attr("y", base - 14).attr("width", sw).attr("height", 3).attr("fill", "rgba(0,0,0,.18)");
-  // spine titles, clipped to spine height
+  // spine titles: shrink to fit, wrap onto two lines if one line would be too small
   g.append("text").attr("class", "spine").style("fill", b => b.open ? "var(--ink)" : null)
-    .attr("transform", b => `translate(${b.x + sw / 2 + 4},${base - 20}) rotate(-90)`)
-    .text(b => { const max = Math.floor((hOf(b) - 30) / 6.2), s = short(b.t); return s.length > max ? s.slice(0, Math.max(1, max - 1)) + "…" : s; });
+    .attr("transform", b => `translate(${b.x + sw / 2},${base - 18}) rotate(-90)`)
+    .each(function (b) { fitSpine(d3.select(this), short(b.t), hOf(b) - 30); });
   catLegend("shelf-lg");
 }
 document.getElementById("shelf-sort").addEventListener("change", drawShelf);
@@ -130,6 +193,7 @@ onTheme(drawShelf);
   document.getElementById("covers-sub").textContent = `${y26.length} finished so far, ${y26.length >= D.goal_2026 ? `past my goal of ${D.goal_2026}` : `goal is ${D.goal_2026}`}. Five stars went to ${fives.slice(0, -1).join(", ")} and ${fives.slice(-1)}.`;
   document.getElementById("covers-2026").innerHTML = y26.map(b => `<a href="${gr(b)}" target="_blank" rel="noopener" title="${esc(b.t)}">${cover(b, { badge: b.r + "★" })}
     <div class="cap"><b>${esc(short(b.t))}</b>${esc((b.a || "").split(",")[0])} · ${fmtShort(b.ed)}</div></a>`).join("");
+  hydrateCovers(document.getElementById("covers-2026"));
 })();
 
 /* ---------- ratings: scatter ---------- */
@@ -238,11 +302,11 @@ onTheme(drawCum);
 /* ---------- category mix (100% stacked) ---------- */
 function drawMix() {
   const P = colors();
-  const groups = [["Read in 2025", y25], ["Read in 2026", y26], ["2027 list", D.next], ["Backlog", D.backlog]].map(([k, arr]) => {
+  const groups = [["Read in 2025", y25], ["Read in 2026", y26], ["2027 list", D.next]].map(([k, arr]) => {
     const tagged = arr.filter(b => CATS.includes(b.c));
     return { key: k, n: tagged.length, total: arr.length, segs: CATS.map(c => ({ c, n: tagged.filter(b => b.c === c).length })).filter(s => s.n) };
   });
-  const W = 560, H = 4 * 52 + 20, m = { t: 6, r: 12, b: 20, l: 110 };
+  const W = 560, H = 3 * 56 + 20, m = { t: 6, r: 12, b: 20, l: 110 };
   const svg = fresh("#mix", W, H);
   const y = d3.scaleBand().domain(groups.map(g => g.key)).range([m.t, H - m.b]).padding(.32);
   const x = d3.scaleLinear().domain([0, 1]).range([m.l, W - m.r]);
@@ -275,6 +339,7 @@ function drawNext() {
   const list = D.next.filter(b => !nextFilter || b.c === nextFilter);
   document.getElementById("covers-next").innerHTML = list.map(b => `<a href="${gr(b)}" target="_blank" rel="noopener" title="${esc(b.t)}">${cover(b, { badge: b.pri === "High" ? "Priority" : null })}
     <div class="cap"><b>${esc(short(b.t))}</b>${esc((b.a || "").split(",")[0])}${b.p ? ` · ${b.p} pp` : ""}</div></a>`).join("");
+  hydrateCovers(document.getElementById("covers-next"));
 }
 document.getElementById("next-chips").addEventListener("click", e => {
   const b = e.target.closest(".chip"); if (!b) return;
@@ -287,25 +352,3 @@ onTheme(drawNext);
   const est = pages / withP * D.next.length;
   document.getElementById("next-sub").textContent = `${D.next.length} books, ${owned} already on my shelf. At my 2026 pace of about ${Math.round(rate)} pages a day, the list is roughly ${Math.round(est / rate / 30.4)} months of reading.`;
 })();
-
-/* ---------- backlog table ---------- */
-let blSort = { k: "c", dir: 1 };
-function drawBacklog() {
-  const q = document.getElementById("bl-q").value.trim().toLowerCase();
-  const key = { t: b => b.t, a: b => b.a || "~", c: b => (CATS.indexOf(b.c) + 1 || 99) + b.t, p: b => b.p ?? -1, gr: b => b.gr ?? -1 }[blSort.k];
-  const rows = D.backlog.filter(b => !q || (b.t + " " + (b.a || "")).toLowerCase().includes(q))
-    .sort((a, b) => d3.ascending(key(a), key(b)) * blSort.dir);
-  const th = (k, l, cls = "") => `<th data-k="${k}" class="${cls}">${l}${blSort.k === k ? (blSort.dir > 0 ? " ↑" : " ↓") : ""}</th>`;
-  document.getElementById("bl-tbl").innerHTML = `<thead><tr>${th("t", "Title")}${th("a", "Author")}${th("c", "Category")}${th("p", "Pages", "num")}${th("gr", "Goodreads", "num")}</tr></thead><tbody>` +
-    rows.map(b => `<tr><td class="t"><a href="${gr(b)}" target="_blank" rel="noopener">${esc(short(b.t))}</a>${b.pri === "High" ? ' <span class="badge">Priority</span>' : ""}${b.have ? ' <span class="tag">On my shelf</span>' : ""}</td>
-      <td>${esc(b.a || "–")}</td><td>${b.c ? `<span class="catdot" style="background:${catColor(b.c)}"></span>${b.c}` : '<span class="sub2">Untagged</span>'}</td>
-      <td class="num">${b.p ? num(b.p) : "–"}</td><td class="num">${b.gr ? b.gr.toFixed(2) : "–"}</td></tr>`).join("") +
-    (rows.length ? "" : `<tr><td colspan="5" class="sub2">No matches.</td></tr>`) + "</tbody>";
-}
-document.getElementById("bl-tbl").addEventListener("click", e => {
-  const th = e.target.closest("th"); if (!th) return;
-  blSort = { k: th.dataset.k, dir: blSort.k === th.dataset.k ? -blSort.dir : 1 }; drawBacklog();
-});
-document.getElementById("bl-q").addEventListener("input", drawBacklog);
-onTheme(drawBacklog);
-document.getElementById("bl-sub").textContent = `${D.backlog.length} books I want to get to eventually, not yet on a yearly list. Click a column to sort.`;

@@ -1,5 +1,5 @@
 /* Bookshelf data, snapshot of the "Matt - Books" Google Sheet (2025 + 2026 reading lists,
-   2027 reading list, Backlog). Book-level fields only.
+   2027 reading list). Book-level fields only.
    Fields: t title · a author · c category · p pages · gr Goodreads avg · rv Goodreads ratings count
            s started · e finished · r my rating · isbn · gid Goodreads book id · pri priority · have on my shelf */
 window.DATA = window.DATA || {};
@@ -66,7 +66,7 @@ DATA.books = {
     { t: "The Witch of Lime Street: Séance, Seduction, and Houdini in the Spirit World", a: "David Jaher", c: "Topic of interest", p: 436, gr: 3.44, isbn: "9780307451064", gid: "24724228", have: true },
     { t: "The Poisonwood Bible", a: "Barbara Kingsolver", c: "Book club", p: 546, gr: 4.12, isbn: "9780060786502", gid: "7244", have: true },
     { t: "The Numbers Game: Why Everything You Know About Soccer Is Wrong", a: "Chris Anderson, David Sally", c: "Topic of interest", p: 401, gr: 3.72, isbn: "9780143124566", gid: "17465493", have: true },
-    { t: "The Great Agnostic: Robert Ingersoll and American Freethought", a: "Susan Jacoby", c: "Topic of interest", p: 256, gr: 4.04, isbn: "9780300137255", gid: "13593960", have: true },
+    { t: "The Great Agnostic: Robert Ingersoll and American Freethought", a: "Susan Jacoby", c: "Biography", p: 256, gr: 4.04, isbn: "9780300137255", gid: "13593960", have: true },
     { t: "Washington: A Life", a: "Ron Chernow", c: "Biography", p: 904, gr: 4.18, isbn: "9781594202667", gid: "8255917", have: true, pri: "High" },
     { t: "The Amazing Adventures of Kavalier & Clay", a: "Michael Chabon", c: "Book club", p: 639, gr: 4.19, isbn: "9780312282998", gid: "3985", have: true },
     { t: "The Feast of the Goat", a: "Mario Vargas Llosa", c: "Historical fiction", p: 475, gr: 4.36, isbn: "9780571207763", gid: "53969", have: true },
@@ -86,40 +86,5 @@ DATA.books = {
     { t: "The Lifecycle of Software Objects", a: "Ted Chiang", c: "Book club", p: 150, gr: 3.90, isbn: "9781596063174", gid: "7886338" },
     { t: "The Telephone: A New History", a: "James Gleick", c: "Topic of interest", p: 544, gr: 3.93, isbn: "9780374618940", gid: "245670954" },
     { t: "Time Travel: A History", a: "James Gleick", c: "Topic of interest", p: 313, gr: 3.58, isbn: "9780307908797", gid: "28587950" }
-  ],
-  backlog: [ // Backlog tab, minus books already on the 2027 list
-    { t: "Daily Rituals: How Artists Work", c: "Topic of interest", gid: "15799151" },
-    { t: "Empire of Care: Nursing and Migration in Filipino American History", c: "Topic of interest", gr: 4.02, gid: "599856" },
-    { t: "James A. Bailey: The Genius Behind the Barnum & Bailey Circus", c: "Biography" },
-    { t: "Riding the Rails: Teenagers on the Move During the Great Depression", a: "Errol Lincoln Uys", c: "Topic of interest", gr: 3.97, gid: "23520651" },
-    { t: "Strange Gods: A Secular History of Conversion", a: "Susan Jacoby", c: "Topic of interest" },
-    { t: "The Luminaries", a: "Eleanor Catton", p: 848, gr: 3.75, isbn: "9780316074315", gid: "17333230", pri: "Low" },
-    { t: "Pinocchio", c: "Literary classic" },
-    { t: "On Hallowed Ground: The Story of Arlington National Cemetery", a: "Robert M. Poole" },
-    { t: "The Wonders: Lifting the Curtain on the Freak Show, Circus and Victorian Age", a: "John Woolf", p: 384, gr: 3.80, isbn: "9781782439936", gid: "45416790", pri: "Low" },
-    { t: "The Life and Adventures of Nat Love", a: "Nat Love", gid: "466449", pri: "Low" },
-    { t: "Ulysses", a: "James Joyce", c: "Literary classic" },
-    { t: "Jules, Penny, and the Rooster", a: "Daniel Pinkwater" },
-    { t: "Persians: The Age of the Great Kings", a: "Lloyd Llewellyn-Jones" },
-    { t: "Mere Christianity", a: "C. S. Lewis" },
-    { t: "The Secret History", a: "Donna Tartt", p: 576 },
-    { t: "The Beginning of Infinity: Explanations That Transform the World", a: "David Deutsch", c: "Topic of interest", p: 487, isbn: "9780670022755", gid: "10483171" },
-    { t: "The Scottish Enlightenment: The Scots' Invention of the Modern World", a: "Arthur Herman", c: "Topic of interest", p: 480, isbn: "9781841152769", gid: "700937" },
-    { t: "Maintenance of Everything: Part One", a: "Stewart Brand", c: "Topic of interest", p: 308, isbn: "9781953953490", gid: "215581569" },
-    { t: "Humanist Manifestos I and II", a: "Paul Kurtz", c: "Topic of interest", p: 31, gr: 3.29, isbn: "9780879750312", gid: "978806" },
-    { t: "What Is Secular Humanism?", a: "Paul Kurtz", c: "Topic of interest", p: 42, gr: 3.69, isbn: "9781591024996", gid: "605894" },
-    { t: "As I Knew Him: My Dad, Rod Serling", a: "Anne Serling", c: "Biography", p: 296, gr: 4.39, isbn: "9780806536156", gid: "15815000", have: true },
-    { t: "Book of Mercy", a: "Leonard Cohen" },
-    { t: "The Buffalo Hunter Hunter", a: "Stephen Graham Jones", c: "Historical fiction", p: 448, gr: 4.01, isbn: "9781668075081", gid: "214565614", pri: "Low" },
-    { t: "Lab Girl", a: "Hope Jahren", c: "Topic of interest", p: 290, gr: 4.00, isbn: "9781101874936", gid: "25733983" },
-    { t: "\"Surely You're Joking, Mr. Feynman!\": Adventures of a Curious Character", a: "Richard P. Feynman", c: "Topic of interest", p: 400, gr: 4.27, isbn: "9780393355628", gid: "35167685", pri: "Low" },
-    { t: "Making a New Deal: Industrial Workers in Chicago, 1919-1939", a: "Lizabeth Cohen" },
-    { t: "The Mysterious Stranger", a: "Mark Twain" },
-    { t: "Revolutionary Backlash: Women and Politics in the Early American Republic", a: "Rosemarie Zagarri", p: 248, gr: 3.86, isbn: "9780812220735", gid: "6172992" },
-    { t: "Never Done: A History of American Housework", a: "Susan Strasser", p: 384, gr: 3.81, isbn: "9780805067743", gid: "398458" },
-    { t: "More Work for Mother: The Ironies of Household Technology from the Open Hearth to the Microwave", a: "Ruth Schwartz Cowan", p: 288, gr: 4.08, isbn: "9780465047321", gid: "698373" },
-    { t: "The Better Angels of Our Nature: Why Violence Has Declined", a: "Steven Pinker", p: 806, gr: 4.15, isbn: "9780143122012", gid: "13543093", have: true },
-    { t: "The Darker Angels of Our Nature: Refuting the Pinker Theory of History & Violence", a: "Philip Dwyer, Mark Micale (eds.)", p: 410, gr: 3.84, isbn: "9781350140608", gid: "54968256", pri: "High" },
-    { t: "Friends Divided: John Adams and Thomas Jefferson", a: "Gordon S. Wood", p: 512, gr: 4.14, isbn: "9780735224711", gid: "34347432" }
   ]
 };
