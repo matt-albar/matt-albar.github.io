@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bookshelf · Matt Albar</title>
-<meta name="description" content="What Matt Albar has read, is reading and wants to read next: a bookshelf, ratings against Goodreads, reading pace and the to-read pile.">
+<meta name="description" content="What Matt Albar has read, is reading and wants to read next: a bookshelf, ratings against Goodreads, reading pace and the 2027 reading list.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
@@ -55,7 +55,7 @@ table.list .t { font-weight: 600; }
 table.list .sub2 { color: var(--ink-3); font-size: 12px; }
 .catdot { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 6px; vertical-align: 0; }
 .search { font: inherit; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); min-width: 240px; }
-.shelf-chart text.spine { font: 600 11px var(--sans); fill: var(--spine-ink); pointer-events: none; }
+.shelf-chart text.spine { font-family: var(--sans); font-weight: 600; fill: var(--spine-ink); pointer-events: none; }
 @media (max-width: 880px) { .hero-books { grid-template-columns: 1fr; } }
 </style>
 </head>
@@ -63,7 +63,7 @@ table.list .sub2 { color: var(--ink-3); font-size: 12px; }
 <nav class="nav"><div class="wrap">
   <a class="brand" href="index.html">Matt Albar<span>.</span></a>
   <div class="nav-r"><ul>
-    <li><a href="#shelf">Shelf</a></li><li><a href="#ratings">Ratings</a></li><li><a href="#pace">Pace</a></li><li><a href="#next">Up next</a></li><li><a href="#backlog">Backlog</a></li><li><a href="personal.html#reading">← Personal projects</a></li>
+    <li><a href="#shelf">Shelf</a></li><li><a href="#ratings">Ratings</a></li><li><a href="#pace">Pace</a></li><li><a href="#next">Up next</a></li><li><a href="personal.html#reading">← Personal projects</a></li>
   </ul><button class="theme-btn" id="theme-btn" type="button"></button></div>
 </div></nav>
 
@@ -71,7 +71,7 @@ table.list .sub2 { color: var(--ink-3); font-size: 12px; }
   <div>
     <div class="eyebrow">Personal data · Reading tracker</div>
     <h1>The bookshelf</h1>
-    <p class="lede">Everything I've read since I started tracking in a spreadsheet, how I rated it against Goodreads, and the pile I'm working through next. Fed by my "Matt - Books" Google Sheet.</p>
+    <p class="lede">Everything I've read since I started tracking in a spreadsheet, how I rated it against Goodreads, and the stack I'm working through next.</p>
   </div>
   <div class="card now" id="now"></div>
 </div></header>
@@ -136,7 +136,7 @@ table.list .sub2 { color: var(--ink-3); font-size: 12px; }
     </div>
     <div class="card chart-card">
       <h3>What I read vs. what's queued</h3>
-      <p class="sub">Share of books in each category. The 2027 list and backlog only count books I've tagged.</p>
+      <p class="sub">Share of books in each category. The 2027 list counts books I've tagged.</p>
       <div class="legend" id="mix-lg"></div>
       <div id="mix" class="chart"></div>
     </div>
@@ -151,16 +151,7 @@ table.list .sub2 { color: var(--ink-3); font-size: 12px; }
   </div></div>
   <div class="chips" id="next-chips"></div>
   <div class="covers" id="covers-next"></div>
-</div></section>
-
-<section class="proj" id="backlog"><div class="wrap">
-  <div class="section-head"><div>
-    <div class="eyebrow">Someday</div>
-    <h2>The backlog</h2>
-    <p id="bl-sub"></p>
-  </div><input class="search" id="bl-q" type="search" placeholder="Search title or author" aria-label="Search the backlog"></div>
-  <div class="card"><div class="tbl-wrap"><table class="list" id="bl-tbl"></table></div></div>
-  <p class="foot" style="font-size:12px;color:var(--ink-3);margin-top:12px" id="updated"></p>
+  <p class="foot" style="font-size:12px;color:var(--ink-3);margin-top:28px" id="updated"></p>
 </div></section>
 
 <footer><div class="wrap">
