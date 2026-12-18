@@ -44,7 +44,13 @@ function cover(b, { badge } = {}) {
       <p>${esc(current.a)} · ${current.p} pages</p>
       <p style="margin-top:6px">Started ${fmtShort(current.sd)}, day ${days}. My 2026 median is ${typical} days a book.</p>
       <div class="meter" title="Day ${days} of a typical ${typical}"><i style="width:${Math.min(100, days / typical * 100)}%"></i></div></div>`;
-  } else el.remove();
+  } else {
+    const last = done.slice().sort((a, b) => b.ed - a.ed)[0];
+    el.innerHTML = `<a href="${gr(last)}" target="_blank" rel="noopener">${cover(last, { badge: last.r + "★" })}</a><div>
+      <div class="eyebrow">Just finished</div><h3>${esc(short(last.t))}</h3>
+      <p>${esc(last.a)} · ${last.p} pages</p>
+      <p style="margin-top:6px">Finished ${fmtShort(last.ed)} after ${last.days} days. My rating: ${starStr(last.r)} (${last.r}).</p></div>`;
+  }
   const pages26 = d3.sum(y26, b => b.p || medPages);
   kv("kv", [
     [`${y26.length}`, `books finished in 2026 (goal ${D.goal_2026})`],
