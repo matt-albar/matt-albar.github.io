@@ -117,7 +117,7 @@ function watch(W0) {
   const months = d3.rollups(W0, v => ({ h: d3.sum(v, d => d.hours), tv: d3.sum(v.filter(d => d.media === "TV"), d => d.hours), n: v.length,
       top: v.slice().sort((a, b) => b.rating - a.rating || b.hours - a.hours)[0].name }), d => d.month).map(([k, v]) => ({ key: k, ...v })).sort((a, b) => d3.ascending(a.key, b.key));
   const peak = months.reduce((a, b) => b.h > a.h ? b : a), fm = k => d3.timeFormat("%b %Y")(new Date(k + "-15"));
-  setFoot("w-foot", `Peak month: ${fm(peak.key)} with ${Math.round(peak.h)} hours. December 2026 is partial.`);
+  setFoot("w-foot", `Peak month: ${fm(peak.key)} with ${Math.round(peak.h)} hours. ${d3.timeFormat("%B %Y")(new Date(months.at(-1).key + "-15"))} is the latest month logged and may be partial.`);
   const halves = d3.range(1, 5.5, .5);
   const dist = halves.map(r => ({ r, tv: rated.filter(d => d.media === "TV" && d.rating === r).length, mv: rated.filter(d => d.media === "Movie" && d.rating === r).length }));
   const decades = d3.rollups(rated.filter(d => d.year > 1900), v => ({ n: v.length, avg: d3.mean(v, d => d.rating), best: v.slice().sort((a, b) => b.rating - a.rating)[0].name }), d => Math.floor(d.year / 10) * 10)

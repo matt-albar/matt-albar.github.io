@@ -1,19 +1,16 @@
-/* Watchlist + all-time favorites, snapshot of the "Matt - Movies & TV Shows" Google Sheet
-   (Watchlist and Favorites tabs). Watch history itself lives in data/watch.js.
+/* Watchlist + all-time favorites from the "Matt - Movies & TV Shows" Google Sheet (Watchlist and Favorites tabs).
+   The queue is written by scripts/refresh-data.mjs; favorites are edited here by hand. Watch history lives in data/watch.js.
    Fields: t title · m media · y release year · g genre · i interest (0-2 stars, where set) · tier favorite tier */
 window.DATA = window.DATA || {};
 DATA.watchlist = {
-  updated: "2026-12-17",
+  updated: "2026-12-23",
   queue: [
     { t: "The Furious", m: "Movie", y: 2026, g: "Action" },
     { t: "The Talented Mr. Ripley", m: "Movie", y: 1999, g: "Drama" },
     { t: "Jay Kelly", m: "Movie", y: 2025, g: "Drama" },
     { t: "The Edge of All We Know", m: "Movie", y: 2020, g: "Documentary" },
+    { t: "Curious George", m: "Movie", y: 2006, g: "Animated" },
     { t: "The Pacific", m: "TV", y: 2010, g: "Drama", i: 1 },
-    { t: "Deadwood", m: "TV", y: 2004, g: "Western", i: 2 },
-    { t: "Godless", m: "TV", y: 2017, g: "Western", i: 1 },
-    { t: "Yellowstone", m: "TV", y: 2018, g: "Drama", i: 1 },
-    { t: "Friday Night Lights", m: "TV", y: 2006, g: "Drama" },
     { t: "My Old Ass", m: "Movie", y: 2024, g: "Comedy" },
     { t: "Full Metal Jacket", m: "Movie", y: 1987, g: "War", i: 1 },
     { t: "Apocalypse Now", m: "Movie", y: 1979, g: "War", i: 1 },
@@ -26,9 +23,11 @@ DATA.watchlist = {
     { t: "Jacob's Ladder", m: "Movie", y: 1990, g: "Horror" },
     { t: "Funny Games", m: "Movie", y: 1997, g: "Horror" },
     { t: "Final Destination 2", m: "Movie", y: 2003, g: "Horror" },
+    { t: "Deadwood", m: "TV", y: 2004, g: "Western", i: 2 },
     { t: "Die Hard with a Vengeance", m: "Movie", y: 1995, g: "Action" },
     { t: "Footloose", m: "Movie", y: 1984, g: "Drama" },
-    { t: "Curious George", m: "Movie", y: 2006, g: "Animated" },
+    { t: "Godless", m: "TV", y: 2017, g: "Western", i: 1 },
+    { t: "Yellowstone", m: "TV", y: 2018, g: "Drama", i: 1 },
     { t: "Boogie Nights", m: "Movie", y: 1997, g: "Drama", i: 1 },
     { t: "Brazil", m: "Movie", y: 1985, g: "Sci-fi", i: 1 },
     { t: "Cinema Paradiso", m: "Movie", y: 1988, g: "Drama", i: 1 },
@@ -42,7 +41,8 @@ DATA.watchlist = {
     { t: "American Beauty", m: "Movie", y: 1999, g: "Drama", i: 1 },
     { t: "Dr. Strangelove", m: "Movie", y: 1964, g: "Comedy", i: 1 },
     { t: "The Usual Suspects", m: "Movie", y: 1995, g: "Mystery", i: 1 },
-    { t: "Metropolis", m: "Movie", y: 1927, g: "Sci-fi", i: 1 }
+    { t: "Metropolis", m: "Movie", y: 1927, g: "Sci-fi", i: 1 },
+    { t: "Friday Night Lights", m: "TV", y: 2006, g: "Drama" }
   ],
   favorites: [
     { t: "Interstellar", m: "Movie", y: 2014, tier: 3 },

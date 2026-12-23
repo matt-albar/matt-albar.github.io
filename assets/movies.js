@@ -1,5 +1,5 @@
 /* Screening room page. Data: data/watch.js (watch history) + data/watchlist.js (queue, favorites),
-   both snapshots of the "Matt - Movies & TV Shows" Google Sheet.
+   both from the "Matt - Movies & TV Shows" Google Sheet (see scripts/README.md).
    Genre colors are the validated reference slots 1-6 (CSS --cat-1..6) in a fixed order; everything else is "Other" (muted).
    Ratings use one hue (teal), light to dark; 5★ tiles on the marquee are lit in gold. */
 const WL = DATA.watchlist;
@@ -216,7 +216,7 @@ onTheme(drawMarquee);
     const mv = yrItems.filter(d => d.media === "Movie"), t = yrItems.filter(d => d.media === "TV");
     setText("pw-title", `${st.yr} in posters`);
     setText("pw-sub", `${mv.length} movies and ${t.length} TV seasons from ${new Set(t.map(d => d.show)).size} shows, ${num(Math.round(d3.sum(yrItems, d => d.hours)))} hours, averaging ${d3.mean(yrItems, d => d.rating).toFixed(2)}★.`
-      + (st.yr === YEARS[0] ? " The log starts in February 2024." : st.yr === YEARS[YEARS.length - 1] ? " The year isn't over yet." : "") + " Seasons of the same show share one poster with their average rating.");
+      + (st.yr === YEARS[0] ? " The log starts in February 2024." : st.yr === TODAY.getUTCFullYear() ? " The year isn't over yet." : "") + " Seasons of the same show share one poster with their average rating.");
   };
   render();
 })();
@@ -337,14 +337,14 @@ function drawEra() {
   const P = colors();
   const mv = movies.filter(d => d.year && d.rating && !d.rewatch).map(d => ({ ...d, fresh: d.year >= d.yr - 1 }));
   legend("era-lg", [[P.s1, "New release (out within a year of watching)"], [P.s2, "Catalog (older)"]]);
-  const W = 1072, H = 300, m = { t: 14, r: 16, b: 30, l: 40 }, svg = fresh("#era", W, H);
-  const x = d3.scaleLinear().domain([1950, 2027]).range([m.l, W - m.r]), y = d3.scaleLinear().domain([0.75, 5.25]).range([H - m.b, m.t]);
+  const W = 1072, H = 300, m = { t: 14, r: 16, b: 30, l: 40 }, svg = fresh("#era", W, H), END = TODAY.getUTCFullYear() + 1;
+  const x = d3.scaleLinear().domain([1950, END]).range([m.l, W - m.r]), y = d3.scaleLinear().domain([0.75, 5.25]).range([H - m.b, m.t]);
   axisY(svg, y, m, W, [1, 2, 3, 4, 5], d => d + "★");
-  svg.append("g").selectAll("text").data(d3.range(1950, 2030, 10)).join("text").attr("x", x).attr("y", H - 8).attr("text-anchor", "middle").text(d => d);
+  svg.append("g").selectAll("text").data(d3.range(1950, END + 1, 10)).join("text").attr("x", x).attr("y", H - 8).attr("text-anchor", "middle").text(d => d);
   // decade averages only where there are at least 4 movies, so one film can't make a decade
   const dec = d3.rollups(mv, v => [d3.mean(v, d => d.rating), v.length], d => Math.floor(d.year / 10) * 10).filter(d => d[1][1] >= 4)
     .map(([k, [a, n]]) => [k, a, n]).sort((a, b) => a[0] - b[0]);
-  svg.append("path").attr("d", d3.line().curve(d3.curveStepAfter).x(d => x(Math.max(1950, d[0]))).y(d => y(d[1]))([...dec, [2027, dec[dec.length - 1][1]]]))
+  svg.append("path").attr("d", d3.line().curve(d3.curveStepAfter).x(d => x(Math.max(1950, d[0]))).y(d => y(d[1]))([...dec, [END, dec[dec.length - 1][1]]]))
     .attr("fill", "none").attr("stroke", P.ink).attr("stroke-width", 2).attr("stroke-opacity", .7);
   const jit = d3.randomLcg(11);
   svg.append("g").selectAll("circle").data(mv.map(d => ({ d, jx: (jit() - .5) * .8, jy: (jit() - .5) * .3 }))).join("circle")
@@ -367,7 +367,7 @@ function drawCum() {
     for (let mo = firstMo; mo <= lastMo; mo++) { c += d3.sum(items.filter(d => d.yr === yr && d.mo === mo), d => d.hours); pts.push({ mo, c }); }
     return { yr, pts };
   });
-  legend("cum-lg", series.slice().reverse().map(s => [colOf(s.yr), s.yr + (s.yr === TODAY.getUTCFullYear() ? " (through mid-Dec)" : s.yr === YEARS[0] ? " (from Feb)" : "")]));
+  legend("cum-lg", series.slice().reverse().map(s => [colOf(s.yr), s.yr + (s.yr === TODAY.getUTCFullYear() ? ` (through ${d3.utcFormat("%b %-d")(TODAY)})` : s.yr === YEARS[0] ? " (from Feb)" : "")]));
   const W = 560, H = 280, m = { t: 14, r: 50, b: 28, l: 44 }, svg = fresh("#cum", W, H);
   const x = d3.scaleLinear().domain([0, 11]).range([m.l, W - m.r]), y = d3.scaleLinear().domain([0, d3.max(series, s => s.pts[s.pts.length - 1].c)]).nice().range([H - m.b, m.t]);
   axisY(svg, y, m, W, y.ticks(5), d => num(d));
@@ -389,7 +389,7 @@ function drawCum() {
     }).on("mouseleave", () => { cross.style("opacity", 0); hideTip(); });
   const cur = series[2], prev = series[1], pPrev = prev.pts.find(p => p.mo === cur.pts[cur.pts.length - 1].mo);
   const curH = cur.pts[cur.pts.length - 1].c, prevAll = prev.pts[prev.pts.length - 1].c;
-  setText("cum-foot", `${cur.yr}: ${num(Math.round(curH))} hours so far` + (pPrev.mo < 11 ? `, against ${num(Math.round(pPrev.c))} at the same point in ${prev.yr}` : "")
+  setText("cum-foot", `${cur.yr}: ${num(Math.round(curH))} hours${cur.yr === TODAY.getUTCFullYear() ? " so far" : ""}` + (pPrev.mo < 11 ? `, against ${num(Math.round(pPrev.c))} at the same point in ${prev.yr}` : "")
     + ` and ${num(Math.round(prevAll))} for all of ${prev.yr}. ` + (() => { const big = series.reduce((a, b) => b.pts[b.pts.length - 1].c > a.pts[a.pts.length - 1].c ? b : a);
       return `${big.yr} is the heaviest year so far at ${num(Math.round(big.pts[big.pts.length - 1].c))} hours${big.yr === YEARS[0] ? ", in only eleven months" : ""}.`; })());
 }

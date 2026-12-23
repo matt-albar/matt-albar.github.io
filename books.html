@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bookshelf · Matt Albar</title>
-<meta name="description" content="What Matt Albar has read, is reading and wants to read next: a bookshelf, ratings against Goodreads, reading pace and the 2027 reading list.">
+<meta name="description" content="What Matt Albar has read, is reading and wants to read next: a bookshelf, ratings against Goodreads, reading pace and the reading list.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
@@ -91,11 +91,11 @@ table.list .sub2 { color: var(--ink-3); font-size: 12px; }
 
 <section class="proj" id="covers"><div class="wrap">
   <div class="section-head"><div>
-    <div class="eyebrow">2026 in covers</div>
-    <h2>This year's reads</h2>
+    <div class="eyebrow" id="covers-eyebrow">The year in covers</div>
+    <h2 id="covers-title">This year's reads</h2>
     <p id="covers-sub"></p>
   </div></div>
-  <div class="covers" id="covers-2026"></div>
+  <div class="covers" id="covers-year"></div>
 </div></section>
 
 <section class="proj" id="ratings"><div class="wrap">
@@ -136,7 +136,7 @@ table.list .sub2 { color: var(--ink-3); font-size: 12px; }
     </div>
     <div class="card chart-card">
       <h3>What I read vs. what's queued</h3>
-      <p class="sub">Share of books in each category. The 2027 list counts books I've tagged.</p>
+      <p class="sub">Share of books in each category. The up-next list counts books I've tagged.</p>
       <div class="legend" id="mix-lg"></div>
       <div id="mix" class="chart"></div>
     </div>
@@ -145,8 +145,8 @@ table.list .sub2 { color: var(--ink-3); font-size: 12px; }
 
 <section class="proj" id="next"><div class="wrap">
   <div class="section-head"><div>
-    <div class="eyebrow">Up next · 2027 reading list</div>
-    <h2>The 2027 stack</h2>
+    <div class="eyebrow" id="next-eyebrow">Up next</div>
+    <h2 id="next-title">The reading stack</h2>
     <p id="next-sub"></p>
   </div></div>
   <div class="chips" id="next-chips"></div>
