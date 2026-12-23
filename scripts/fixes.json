@@ -1,15 +1,30 @@
 {
   "goals": { "2026": 20, "2027": 24 },
   "books": {
-    "Salt Fat Acid Heat": { "isbn": null }
+    "Salt Fat Acid Heat": { "isbn": null },
+    "The Sabbath": { "fill": { "p": 118, "gr": 4.36, "rv": 1005, "isbn": "9780374529758" } }
   },
   "watch": {
+    "Zombieland": { "fill": { "h": 1.5 } },
+    "Frankenstein": { "fill": { "h": 2.5 } },
+    "History of the World: Part 1": { "n": "History of the World: Part I" },
+    "The Assessment": { "y": 2024 },
+    "Pluribus": { "n": "Pluribus S1" },
+    "Preadator: Badlands": { "n": "Predator: Badlands" },
+    "If I Had Legs I'd Kick You": { "g": ["Drama"] },
+    "Sean Combs: The Reckoning": { "noSeason": true },
     "Jury Duty Presents: Company Retreat": { "noSeason": true },
     "Star Wars: The Mandalorian and Grogu": { "n": "The Mandalorian and Grogu" },
     "Scary Movie": { "n": "Scary Movie (2026)" },
     "The Hadron Collider: In Search of the Peace Particle": { "n": "The Hadron Collider" },
     "Once Upon a Time in Hollywood": { "y": 2019 },
-    "Planes, Trains, & Automobiles": { "n": "Planes, Trains & Automobiles" }
+    "Planes, Trains, & Automobiles": { "n": "Planes, Trains & Automobiles" },
+    "Batman Knightfall Part 2": { "n": "Batman: Knightfall - Part 2", "fill": { "m": "Movie" } },
+    "Clayface": { "fill": { "m": "Movie" } },
+    "Friends": { "fill": { "m": "TV", "y": 1994, "g": ["Sitcom"] } },
+    "Bobby Lee: Finally": { "fill": { "m": "Movie", "g": ["Comedy"] } },
+    "A Course Called Ireland": { "fill": { "m": "TV", "g": ["Documentary"] } },
+    "I Play Rocky": { "fill": { "m": "Movie" } }
   },
   "watchlist": {
     "1914": { "skip": true },

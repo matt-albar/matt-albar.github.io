@@ -16,7 +16,7 @@
 
 ## What it checks
 - Nothing is written if a column is missing, a value can't be read, a date is in the future, or a published book or watched title would disappear.
-- A title missing a year or genre stops the run. Add it to `fixes.json`, which also holds title clean-ups. Values there win over the sheet.
+- A title missing a year or genre stops the run. Add it to `fixes.json`, which also holds title clean-ups. Values there win over the sheet, except those under `fill`, which are used only where the sheet is blank (`m` media, `y` year, `g` genres, `h` hours).
 - Books appear once they have a start date. Watched titles appear once they have a rating.
 - Watch history older than the rows supplied is left as it is, so a late edit to an old row needs those rows included.
 - All-time favorites, the 2025 reading list and `goals` (in `fixes.json`) change rarely and are edited by hand.

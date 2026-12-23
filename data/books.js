@@ -44,7 +44,8 @@ DATA.books = {
     { t: "Blockers", a: "Michael Lewis", c: "Topic of interest", p: 256, gr: 4.16, rv: 508, s: "2026-11-18", e: "2026-11-23", r: 4.5, isbn: "9781324131656", gid: "250243861", l: 2026 },
     { t: "Bad Blood: Secrets and Lies in a Silicon Valley Startup", a: "John Carreyrou", c: "Topic of interest", p: 339, gr: 4.4, rv: 25748, s: "2026-11-28", e: "2026-12-04", r: 4.5, gid: "37976541", l: 2026 },
     { t: "The Killer Angels", a: "Michael Shaara", c: "Historical fiction", p: 345, gr: 4.34, rv: 6302, s: "2026-12-06", e: "2026-12-12", r: 4, isbn: "9780345348104", gid: "682804", l: 2026 },
-    { t: "Stoner", a: "John Edward Williams", c: "Literary classic", p: 278, gr: 4.36, rv: 45133, s: "2026-12-13", e: "2026-12-17", r: 5, isbn: "9781590171998", gid: "166997", l: 2026 }
+    { t: "Stoner", a: "John Edward Williams", c: "Literary classic", p: 278, gr: 4.36, rv: 45362, s: "2026-12-13", e: "2026-12-17", r: 5, isbn: "9781590171998", gid: "166997", l: 2026 },
+    { t: "The Sabbath", a: "Abraham Joshua Heschel", c: "Topic of interest", p: 118, gr: 4.36, rv: 1005, s: "2026-12-21", e: "2026-12-22", isbn: "9780374529758", gid: "345500", l: 2026 }
   ],
   next: [ // 2027 reading list, in sheet order
     { t: "Exoplanet", a: "Andy Weir", c: "", have: true },

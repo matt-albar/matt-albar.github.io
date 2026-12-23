@@ -72,7 +72,8 @@ const CATEGORY = { "topic of interest": "Topic of interest", "literary classic":
   "historical fiction": "Historical fiction", "book club": "Book club", pop: "Pop non-fiction" };
 function book(r, what) {
   const link = r["LINK (GOODREADS)"], gid = link.match(/\/show\/(\d+)/)?.[1];
-  const known = [...OLD.books.read, ...OLD.books.next].find(b => (gid && b.gid === gid) || norm(b.t) === norm(r.TITLE)) || {};
+  const { fill = {}, ...fix } = FIX.books[r.TITLE] || {};
+  const known = { ...fill, ...[...OLD.books.read, ...OLD.books.next].find(b => (gid && b.gid === gid) || norm(b.t) === norm(r.TITLE)) };
   const rawCat = r.CATEGORY.replace(/^(Non-)?Fiction - /i, "");
   const c = rawCat ? CATEGORY[rawCat.toLowerCase()] : known.c ?? "";
   if (c === undefined) errors.push(`${what}: unknown category "${r.CATEGORY}"`);
@@ -83,7 +84,7 @@ function book(r, what) {
     s: date(r["DATE STARTED"], what), e: date(r["DATE COMPLETED"], what), r: rating(r["MY RATING"], what),
     isbn: r["ISBN-13"] || known.isbn, gid: gid || known.gid,
     pri: /^(High|Low)$/.test(r.PRIORITY) ? r.PRIORITY : undefined, have: r["HAVE?"].toUpperCase() === "TRUE" || undefined,
-    ...Object.fromEntries(Object.entries(FIX.books[r.TITLE] || {}).map(([k, v]) => [k, v ?? undefined])) };
+    ...Object.fromEntries(Object.entries(fix).map(([k, v]) => [k, v ?? undefined])) };
 }
 function refreshBooks() {
   const years = fs.readdirSync(dir).map(f => f.match(/^books-(\d{4})\.json$/)?.[1]).filter(Boolean).map(Number).sort();
@@ -128,15 +129,16 @@ function refreshWatch() {
     if (!m) { errors.push(`${what}: can't read month "${r["LAST WATCHED"]}"`); continue; }
     const month = `${m[2]}-${m[1].padStart(2, "0")}`;
     if (month > today.slice(0, 7)) errors.push(`${what}: month ${month} is in the future`);
-    if (!["Movie", "TV"].includes(r.MEDIA)) errors.push(`${what}: unknown media "${r.MEDIA}"`);
-    const fix = FIX.watch[r.NAME] || {}, base = fix.n || r.NAME;
-    const name = r.MEDIA === "TV" && r.SEASON && !fix.noSeason ? `${base} S${r.SEASON}` : base;
-    const known = OLD.watch.find(d => d.media === r.MEDIA && showOf(d.name) === base);
-    const genres = fix.g || (r.GENRE ? genreList(r.GENRE) : known?.genres);
-    const year = fix.y || number(r.YEAR, what) || known?.year;
+    const fix = FIX.watch[r.NAME] || {}, fill = fix.fill || {}, base = fix.n || r.NAME;
+    const media = r.MEDIA || fill.m;
+    if (!["Movie", "TV"].includes(media)) { errors.push(`${what}: media is "${r.MEDIA}"; it needs to be Movie or TV`); continue; }
+    const name = media === "TV" && r.SEASON && !fix.noSeason ? `${base} S${r.SEASON}` : base;
+    const known = [...OLD.watch, ...fresh].find(d => d.media === media && showOf(d.name) === base);
+    const genres = fix.g || (r.GENRE ? genreList(r.GENRE) : fill.g || known?.genres);
+    const year = fix.y || number(r.YEAR, what) || fill.y || known?.year;
     if (!genres || !year) { errors.push(`${what}: needs a ${[!genres && "genre", !year && "year"].filter(Boolean).join(" and ")}; add it to "watch" in scripts/fixes.json`); continue; }
-    fresh.push({ month, media: r.MEDIA, name, year, genre: mainGenre(genres[0]), genres,
-      hours: number(r["TOTAL LENGTH (HOURS)"], what) || 0, done: r["COMPLETED?"].toUpperCase() === "TRUE", rating: mine });
+    fresh.push({ month, media, name, year, genre: mainGenre(genres[0]), genres,
+      hours: number(r["TOTAL LENGTH (HOURS)"], what) || fill.h || 0, done: r["COMPLETED?"].toUpperCase() === "TRUE", rating: mine });
   }
   // line the rows up with what is already published; everything older is kept as it is
   const same = (a, b) => a && b && a.month === b.month && a.media === b.media && a.name.replace(/ \(rewatch\)$/, "") === b.name;
@@ -144,7 +146,7 @@ function refreshWatch() {
   for (let i = OLD.watch.length - 3; i >= 0 && at < 0; i--) if ([0, 1, 2].every(k => same(OLD.watch[i + k], fresh[k]))) at = i;
   if (at < 0) { errors.push("watch.json: its first three rated rows don't match three published entries in a row. Start from an earlier row of the sheet."); return null; }
   const out = OLD.watch.slice(0, at);
-  for (const d of fresh) out.push({ ...d, name: d.name + (out.some(o => o.media === d.media && o.name === d.name && (d.media === "TV" || o.year === d.year)) ? " (rewatch)" : "") });
+  for (const d of fresh) out.push({ ...d, name: d.name + (out.some(o => o.done && o.media === d.media && o.name === d.name && (d.media === "TV" || o.year === d.year)) ? " (rewatch)" : "") });
   guard("watch history", OLD.watch, out, d => `${d.month} ${d.media} ${d.name}`);
   return out;
 }
