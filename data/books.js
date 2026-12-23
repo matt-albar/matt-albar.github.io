@@ -4,7 +4,7 @@
 window.DATA = window.DATA || {};
 DATA.books = {
   updated: "2026-12-23",
-  goals: { 2026: 20 },
+  goals: { 2026: 20, 2027: 24 },
   lifetime_goodreads: 108,
   next_year: 2027,
   read: [
