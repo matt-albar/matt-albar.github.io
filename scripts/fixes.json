@@ -6,7 +6,6 @@
   },
   "watch": {
     "History of the World: Part 1": { "n": "History of the World: Part I" },
-    "The Assessment": { "y": 2024 },
     "Preadator: Badlands": { "n": "Predator: Badlands" },
     "If I Had Legs I'd Kick You": { "g": ["Drama"] },
     "Sean Combs: The Reckoning": { "noSeason": true },
@@ -14,13 +13,11 @@
     "Star Wars: The Mandalorian and Grogu": { "n": "The Mandalorian and Grogu" },
     "Scary Movie": { "n": "Scary Movie (2026)" },
     "The Hadron Collider: In Search of the Peace Particle": { "n": "The Hadron Collider" },
-    "Once Upon a Time in Hollywood": { "y": 2019 },
     "Planes, Trains, & Automobiles": { "n": "Planes, Trains & Automobiles" },
     "Batman Knightfall Part 2": { "n": "Batman: Knightfall - Part 2" },
     "Manhunt: Unabomber": { "noSeason": true }
   },
   "watchlist": {
-    "1914": { "skip": true },
     "Apocolypse Now": { "t": "Apocalypse Now" },
     "Coda": { "t": "CODA" },
     "Final Destination II": { "t": "Final Destination 2" },

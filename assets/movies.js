@@ -134,7 +134,7 @@ function posterLink(p, cap) {
     [rated.filter(d => d.rating === 5).length, "perfect 5★ scores"]
   ]);
   const noRuntime = items.filter(d => !d.hours).length;
-  setText("updated", `Data as of ${d3.utcFormat("%b %-d, %Y")(TODAY)}, from the spreadsheet I log everything in. Hours are episodes × average runtime; ${noRuntime} titles have no runtime logged and count as zero. Posters come from TVmaze and Wikipedia and fall back to a plain card when a lookup misses.`);
+  setText("updated", `Data as of ${d3.utcFormat("%b %-d, %Y")(TODAY)}, from the spreadsheet I log everything in. Hours are episodes × average runtime${noRuntime ? `; ${noRuntime} title${noRuntime === 1 ? " has" : "s have"} no runtime logged and count${noRuntime === 1 ? "s" : ""} as zero` : ""}. Posters come from TVmaze and Wikipedia and fall back to a plain card when a lookup misses.`);
 })();
 
 /* ---------- marquee ---------- */

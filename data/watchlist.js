@@ -27,7 +27,6 @@ DATA.watchlist = {
     { t: "Die Hard with a Vengeance", m: "Movie", y: 1995, g: "Action" },
     { t: "Footloose", m: "Movie", y: 1984, g: "Drama" },
     { t: "Godless", m: "TV", y: 2017, g: "Western", i: 1 },
-    { t: "Yellowstone", m: "TV", y: 2018, g: "Western", i: 1 },
     { t: "Boogie Nights", m: "Movie", y: 1997, g: "Drama", i: 1 },
     { t: "Brazil", m: "Movie", y: 1985, g: "Sci-fi", i: 1 },
     { t: "Cinema Paradiso", m: "Movie", y: 1988, g: "Drama", i: 1 },
