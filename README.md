@@ -8,9 +8,10 @@ Personal portfolio for Matt Albar: I-O psychology, talent selection research and
 | Path | What |
 |---|---|
 | `index.html` | Home: hero chart, featured work project (Fit Finder), case-study cards, tools, about, personal-project teasers |
-| `personal.html` | Personal projects: fantasy football, traffic cam, CribGuessr, watch log, reading log, NJ basketball |
+| `personal.html` | Personal projects: fantasy football, Your Next Hobby, traffic cam, CribGuessr, watch log, reading log, NJ basketball |
 | `books.html` | Bookshelf: books read since 2025, ratings vs. Goodreads, pace, up-next list (data: `data/books.js`, from the "Matt - Books" Google Sheet) |
 | `movies.html` | Screening room: every movie and TV season since 2024 as a marquee, poster wall, ratings by genre, season arcs, sequels, binges and the watchlist (data: `data/watch.js`, `data/watchlist.js`, from the "Matt - Movies & TV Shows" Google Sheet; posters looked up in the browser from TVmaze and Wikipedia) |
+| `your-next-hobby/` | Interest quiz (RIASEC plus leisure motives) that matches people to hobbies. Self-contained page; ratings go to a Google Form |
 | `work.html` | Long-form work case studies (narrative only, no proprietary data) |
 | `tools/adverse-impact.html` | Interactive 4/5ths-rule, Z-test and Fisher's exact calculator |
 | `tools/survival.html` | Kaplan–Meier tenure demo on simulated data |

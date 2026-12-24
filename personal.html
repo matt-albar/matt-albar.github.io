@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Personal projects · Matt Albar</title>
-<meta name="description" content="Personal data projects by Matt Albar: a fantasy football analytics site, an AI traffic camera, house-price guessing, a watch log going back to 2024, a Goodreads reading log and NJ high school basketball.">
+<meta name="description" content="Personal data projects by Matt Albar: a fantasy football analytics site, a hobby-matching quiz, an AI traffic camera, house-price guessing, a watch log going back to 2024, a Goodreads reading log and NJ high school basketball.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
@@ -14,14 +14,14 @@
 <nav class="nav"><div class="wrap">
   <a class="brand" href="index.html">Matt Albar<span>.</span></a>
   <div class="nav-r"><ul>
-    <li><a href="#fantasy">Fantasy football</a></li><li><a href="#intersection">Traffic cam</a></li><li><a href="#cribguessr">CribGuessr</a></li><li><a href="#watch">Watch log</a></li><li><a href="#reading">Reading</a></li><li><a href="#basketball">Basketball</a></li><li><a href="index.html">← Professional site</a></li>
+    <li><a href="#fantasy">Fantasy football</a></li><li><a href="#hobby">Hobby quiz</a></li><li><a href="#intersection">Traffic cam</a></li><li><a href="#cribguessr">CribGuessr</a></li><li><a href="#watch">Watch log</a></li><li><a href="#reading">Reading</a></li><li><a href="#basketball">Basketball</a></li><li><a href="index.html">← Professional site</a></li>
   </ul><button class="theme-btn" id="theme-btn" type="button"></button></div>
 </div></nav>
 
 <header class="page-hero"><div class="wrap">
   <div class="eyebrow">Personal projects</div>
   <h1>Curiosity, quantified</h1>
-  <p class="lede">The same habits I use at work (log it, clean it, test the hunch) pointed at fantasy football, a traffic camera, TV, books and a YouTube series.</p>
+  <p class="lede">The same habits I use at work (log it, clean it, test the hunch) pointed at fantasy football, hobbies, a traffic camera, TV, books and a YouTube series.</p>
 </div></header>
 
 <!-- Fantasy football (featured) -->
@@ -62,6 +62,34 @@
     </div>
   </div>
   <div class="tags" style="margin-top:16px"><span class="tag">Python</span><span class="tag">Sleeper API</span><span class="tag">Data wrangling</span><span class="tag">D3</span><span class="tag">All-play luck index</span><a class="tag" href="https://github.com/matt-albar/wmffb" target="_blank" rel="noopener">Code ↗</a></div>
+</div></section>
+
+<!-- Your Next Hobby -->
+<section class="proj" id="hobby"><div class="wrap">
+  <div class="section-head"><div>
+    <div class="eyebrow">Interest assessment · Interactive quiz</div>
+    <h2>Your Next Hobby</h2>
+    <p>A quiz for friends and family that borrows from my day job. It builds an interest profile on RIASEC, the six-type model behind many career assessments, adds what you want from your free time, and matches both to 177 hobbies. Each match comes with a guide to get started.</p>
+  </div><a class="btn primary" href="https://matt-albar.github.io/your-next-hobby/" target="_blank" rel="noopener">Take the quiz ↗</a></div>
+  <div class="chart-row">
+    <div class="card chart-card">
+      <h3>A sample profile</h3>
+      <p class="sub">Average rating on each interest type, from the quiz's built-in sample answers.</p>
+      <svg viewBox="0 0 380 300" role="img" aria-label="Sample interest profile, highest on Investigative and Realistic"><polygon points="190.0,123.8 212.7,136.9 212.7,163.1 190.0,176.2 167.3,163.1 167.3,136.9" fill="none" stroke="var(--line)"/><polygon points="190.0,97.5 235.5,123.8 235.5,176.2 190.0,202.5 144.5,176.3 144.5,123.8" fill="none" stroke="var(--line)"/><polygon points="190.0,71.2 258.2,110.6 258.2,189.4 190.0,228.8 121.8,189.4 121.8,110.6" fill="none" stroke="var(--line)"/><polygon points="190.0,45.0 280.9,97.5 280.9,202.5 190.0,255.0 99.1,202.5 99.1,97.5" fill="none" stroke="var(--line)"/><polygon points="190.0,71.2 275.2,100.8 212.7,163.1 190.0,195.9 173.0,159.8 127.5,113.9" fill="var(--p-teal)" fill-opacity=".25" stroke="var(--p-teal)" stroke-width="2.5" stroke-linejoin="round"/><text x="190" y="32" text-anchor="middle" font-size="13" fill="var(--ink-2)">Realistic</text><text x="288" y="93" text-anchor="start" font-size="13" fill="var(--ink-2)">Investigative</text><text x="288" y="215" text-anchor="start" font-size="13" fill="var(--ink-2)">Artistic</text><text x="190" y="276" text-anchor="middle" font-size="13" fill="var(--ink-2)">Social</text><text x="92" y="215" text-anchor="end" font-size="13" fill="var(--ink-2)">Enterprising</text><text x="92" y="93" text-anchor="end" font-size="13" fill="var(--ink-2)">Conventional</text></svg>
+    </div>
+    <div class="card chart-card">
+      <h3>What it suggests</h3>
+      <p class="sub">The five best fits for that sample profile. Fit blends interests (70%) and motives (30%).</p>
+      <div style="display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 2.8em;gap:12px;align-items:center;margin:14px 0;font-size:15px"><span>Growing mushrooms</span><span style="height:12px;border-radius:6px;background:var(--grid)"><span style="display:block;height:100%;width:97%;border-radius:6px;background:var(--p-teal)"></span></span><b>97%</b></div><div style="display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 2.8em;gap:12px;align-items:center;margin:14px 0;font-size:15px"><span>Home automation</span><span style="height:12px;border-radius:6px;background:var(--grid)"><span style="display:block;height:100%;width:96%;border-radius:6px;background:var(--p-teal)"></span></span><b>96%</b></div><div style="display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 2.8em;gap:12px;align-items:center;margin:14px 0;font-size:15px"><span>Beekeeping</span><span style="height:12px;border-radius:6px;background:var(--grid)"><span style="display:block;height:100%;width:95%;border-radius:6px;background:var(--p-teal)"></span></span><b>95%</b></div><div style="display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 2.8em;gap:12px;align-items:center;margin:14px 0;font-size:15px"><span>Chemistry</span><span style="height:12px;border-radius:6px;background:var(--grid)"><span style="display:block;height:100%;width:93%;border-radius:6px;background:var(--p-teal)"></span></span><b>93%</b></div><div style="display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 2.8em;gap:12px;align-items:center;margin:14px 0;font-size:15px"><span>Open mapping</span><span style="height:12px;border-radius:6px;background:var(--grid)"><span style="display:block;height:100%;width:92%;border-radius:6px;background:var(--p-teal)"></span></span><b>92%</b></div>
+      <p class="foot">The weights and hobby ratings are my own judgment, not a validated instrument.</p>
+    </div>
+  </div>
+  <div class="grid-3" style="margin-top:16px">
+    <div class="card"><h3>Measure</h3><p>24 activity ratings for interests and 8 for motives. If the interest types come out close together, six this-or-that questions break the tie.</p></div>
+    <div class="card"><h3>Match</h3><p>Distinct profiles are matched on shape. Even profiles lean toward all-round hobbies, and repeats of the same kind lose points, so the list stays varied.</p></div>
+    <div class="card"><h3>Check</h3><p>People can rate ten hobbies with the scores hidden. That shows whether high scorers are really liked more, and whether motives add anything beyond interests.</p></div>
+  </div>
+  <div class="tags" style="margin-top:16px"><span class="tag">RIASEC</span><span class="tag">Leisure motivation</span><span class="tag">JavaScript</span><span class="tag">Built with Claude</span><a class="tag" href="https://github.com/matt-albar/matt-albar.github.io/tree/main/your-next-hobby" target="_blank" rel="noopener">Code ↗</a></div>
 </div></section>
 
 <!-- Intersection Watch -->

@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Next Hobby</title>
+<meta name="description" content="A short quiz that matches you to 177 hobbies by what you like doing and what you want from your free time. Every match comes with a guide to get started.">
+<link rel="canonical" href="https://matt-albar.github.io/your-next-hobby/">
+<meta property="og:title" content="Your Next Hobby">
+<meta property="og:description" content="A short quiz that matches you to 177 hobbies by what you like doing and what you want from your free time. Every match comes with a guide to get started.">
+<meta property="og:url" content="https://matt-albar.github.io/your-next-hobby/">
+<meta property="og:type" content="website">
+<script>/* follow the light/dark choice made on the rest of the site */
+try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1330);--ink:light-dark(#141726,#eef0fb);--mute:light-dark(#555a72,#a9aecb);
+--band:light-dark(#2340d8,#1b2c8f);--bandink:#ffffff;--line:light-dark(#e2e4ef,#262c55);--card:light-dark(#f4f5fb,#161c42);
+--acc:#ff6a2b;--chip:light-dark(#eaedff,#222a63);--chipink:light-dark(#1e34b8,#c9d1ff);
+--R:#e4572e;--I:#2a9df4;--A:#b65bd6;--S:#2fb36d;--E:#f2a516;--C:#6b7a99}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,6vw,52px)}h2{font-size:clamp(26px,3.6vw,36px)}h3{font-size:19px;line-height:1.2}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--band);color:var(--bandink)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{font-size:17px;max-width:60ch;opacity:.92;margin:14px 0 0}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px}
+.stats b{display:block;font:700 30px Rubik,sans-serif}
+.stats span{font-size:14px;opacity:.85}
+#hexbox{position:relative;aspect-ratio:1/0.92;width:100%;max-width:520px;justify-self:center}
+#hex{width:100%;height:100%;display:block}
+#code{font:700 15px Rubik,sans-serif;text-align:center;margin-top:6px;min-height:1.4em}
+main .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.qhead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.prog{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin:6px 0 18px}
+.prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .25s}
+ol.q{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+ol.q li{background:var(--card);border-radius:14px;padding:12px 14px}
+ol.q .t{font-weight:500;margin-bottom:8px;display:flex;gap:8px;align-items:baseline}
+ol.q .dot{width:10px;height:10px;border-radius:50%;flex:none;transform:translateY(1px)}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.scale button{min-height:44px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;font:500 13px Inter,sans-serif;cursor:pointer;padding:4px}
+.scale button[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{min-height:44px;border:0;border-radius:10px;padding:0 16px;font:600 15px Inter,sans-serif;cursor:pointer;background:var(--chip);color:var(--chipink)}
+.btn.pri{background:var(--acc);color:#fff}
+.side{position:sticky;top:16px}
+.note{color:var(--mute);font-size:14px}
+.res{display:grid;gap:12px}
+.hob{border:1.5px solid var(--line);border-radius:14px;padding:14px}
+.hob .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.fit{font:700 22px Rubik,sans-serif;color:var(--acc)}
+.meta{color:var(--mute);font-size:14px;margin:2px 0 8px}
+.bar{height:6px;border-radius:6px;background:var(--line);margin:6px 0 10px}
+.bar i{display:block;height:100%;border-radius:6px;background:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips a{background:var(--chip);color:var(--chipink);text-decoration:none;border-radius:999px;padding:4px 10px;font-size:14px;font-weight:500}
+.chips a:hover{text-decoration:underline}
+.chips a.sug{background:transparent;border:1.5px dashed var(--line);color:var(--mute)}
+.more{background:none;border:0;color:var(--chipink);font:600 14px Inter,sans-serif;cursor:pointer;padding:4px 6px;min-height:32px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:16px}
+.filters label{font-size:14px;font-weight:500;color:var(--mute);display:grid;gap:4px}
+select{font:16px Inter,sans-serif;min-height:44px;width:100%;padding:0 8px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.guide{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 10px;font-weight:600}
+.guide a{color:var(--chipink);padding:8px 0;overflow-wrap:anywhere}
+.res h3.sec{margin-top:14px}
+textarea{font:16px/1.5 Inter,sans-serif;width:100%;min-height:110px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);margin-top:8px}
+textarea:focus-visible{outline:3px solid var(--acc)}
+[hidden]{display:none!important}
+#selfsend{margin-top:22px}#selfsend .note{margin:10px 0 0}
+#why{margin-top:32px}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.lede{max-width:65ch}
+#ties{margin-top:24px}#ties p{margin:6px 0 12px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:stretch;margin-bottom:12px;padding:10px;border-radius:16px;background:var(--card)}
+.pair b{align-self:center;font:700 16px Rubik,sans-serif;color:var(--mute)}
+.pair.done button[aria-pressed=false]{color:var(--mute);border-style:dashed}
+.pair button{min-height:64px;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px/1.35 Inter,sans-serif;cursor:pointer}
+.rate{margin-top:12px}.rate span{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+.rate div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.rate button{min-height:44px;padding:4px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 13px/1.2 Inter,sans-serif;cursor:pointer}
+.pair button[aria-pressed=true],.rate button[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff}
+.blind{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:14px}
+.blind p{margin:4px 0 0}
+#sendbox{margin-top:26px}#sendbox p{margin:6px 0 12px}
+.review{margin-top:26px;border-bottom:1.5px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+#report{padding-bottom:18px}#report h3{margin:18px 0 8px}
+.lik{display:grid;grid-template-columns:7.5em minmax(0,1fr) 8em;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.lik .bar{height:12px;margin:0}
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.types div{border-radius:12px;padding:10px 12px;background:var(--card)}
+.types b{font:700 16px Rubik,sans-serif}
+.types small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
+section.dir{background:var(--card)}
+.dirbar{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+input[type=search]{font:16px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);flex:1 1 260px}
+.dirlist{columns:3 240px;column-gap:28px}
+.dirlist div{break-inside:avoid;margin-bottom:14px}
+details{border-top:1.5px solid var(--line)}
+summary{font:700 18px Rubik,sans-serif;padding:12px 0;cursor:pointer}
+summary:focus-visible{outline:3px solid var(--acc)}
+.dirlist{padding:6px 0 14px}
+.dirlist h3{font-size:16px;margin-bottom:2px}
+.dirlist .guide{font-size:14px;margin-bottom:4px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.how p{margin:8px 0 0;color:var(--mute)}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:860px){.hero,main .grid,.how{grid-template-columns:minmax(0,1fr)}.side{position:static}.types{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.scale button{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap hero">
+  <div>
+   <h1>Your Next Hobby</h1>
+   <p>Rate 24 everyday activities. Your answers build a RIASEC interest profile, the six-type model career psychologists use. Eight more questions cover why you want a hobby. The finder matches both to 177 hobbies. Each one comes with a guide or wiki to start from, and most have a few subreddits to browse.</p>
+   <div class="stats">
+    <div><b>177</b><span>hobbies</span></div>
+    <div><b>177</b><span>starter guides</span></div>
+    <div><b>4</b><span>motives</span></div>
+    <div><b>6</b><span>interest types</span></div>
+   </div>
+  </div>
+  <div>
+   <div id="hexbox"><svg id="hex" role="img" aria-label="Your RIASEC interest hexagon"></svg></div>
+   <div id="code">Answer a few questions to see your shape</div>
+  </div>
+ </div>
+</header>
+
+<main class="band">
+ <div class="wrap grid">
+  <section aria-labelledby="qh">
+   <div class="qhead"><h2 id="qh">How much would you enjoy…</h2><span class="note" id="count">0 of 24</span></div>
+   <div class="prog"><i id="bar"></i></div>
+   <ol class="q" id="qs"></ol>
+   <section id="ties" aria-labelledby="th" hidden>
+    <h3 id="th">Close call: this or that?</h3>
+    <p class="note" id="tnote"></p>
+    <div id="tq"></div>
+   </section>
+   <section id="why" aria-labelledby="wh">
+    <div class="qhead"><h2 id="wh">What do you want from a hobby?</h2><span class="note" id="wcount">0 of 8</span></div>
+    <ol class="q" id="ms"></ol>
+   </section>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+    <button class="btn" id="reset" type="button">Start over</button>
+    <button class="btn" id="sample" type="button">Fill in sample answers</button>
+   </div>
+  </section>
+  <aside class="side" aria-labelledby="rh">
+   <h2 id="rh">Your best fits</h2>
+   <div id="profile"></div>
+   <div class="filters" id="filters">
+    <label for="mode">Variety<select id="mode"><option value="balanced">Balanced mix</option><option value="focused">Closest matches</option><option value="adventurous">Surprise me</option></select></label>
+    <label for="fplace">Where<select id="fplace"><option value="">Anywhere</option><option value="H">At home</option><option value="O">Outdoors</option><option value="V">Out at a venue</option></select></label>
+    <label for="fwho">Company<select id="fwho"><option value="">Either</option><option value="s">Solo</option><option value="g">With people</option></select></label>
+    <label for="fcost">Cost to start<select id="fcost"><option value="">Any</option><option value="1">$ Low</option><option value="2">$$ Medium</option><option value="3">$$$ High</option></select></label>
+    <label for="fpace">Energy<select id="fpace"><option value="">Any</option><option value="c">Relaxed</option><option value="a">Active</option></select></label>
+   </div>
+   <div class="res" id="res" style="margin-top:14px"></div>
+   <div id="extra" style="margin-top:18px"></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+    <button class="btn" id="showall" type="button">Show more matches</button>
+   </div>
+   <div id="selfsend">
+    <h3>Send these to yourself</h3>
+    <div class="row"><a class="btn pri" id="mail" href="mailto:">Email</a><a class="btn" id="sms" href="sms:">Text</a><button class="btn" id="copy" type="button">Copy</button></div>
+    <p class="note">Email and Text open a message that's already filled in. Add your own address or number, then send it.</p>
+    <p class="note" id="copied" role="status"></p>
+    <textarea id="copytext" readonly aria-label="Your results" hidden></textarea>
+   </div>
+  </aside>
+ </div>
+</main>
+
+<section class="band" id="check" aria-labelledby="ch">
+ <div class="wrap">
+  <h2 id="ch">Help check the picks</h2>
+  <p class="lede">Rate ten hobbies without seeing how well they scored. Some should suit you and some shouldn't. Your ratings never change your matches.</p>
+  <button class="btn pri" id="blindgo" type="button">Start the ten ratings</button>
+  <p class="note" id="blindnote" role="status"></p>
+  <div class="blind" id="blind"></div>
+  <div id="sendbox" hidden>
+   <h3>Send your ratings back</h3>
+   <p class="note" id="sendnote"></p>
+   <div class="row"><button class="btn pri" id="send" type="button">Send my ratings</button><a class="btn" id="openform" target="_blank" rel="noopener" hidden>Open the form</a></div>
+   <p class="note" id="sent" role="status"></p>
+   <textarea id="sendtext" readonly aria-label="Your ratings to send" hidden></textarea>
+  </div>
+  <details class="review">
+   <summary>Review everyone's ratings</summary>
+   <p class="note">For whoever is collecting. Copy the "Results code" column from the response sheet and paste it here, all at once. If someone sent more than once, their latest counts. This list is kept only in this browser.</p>
+   <textarea id="paste" aria-label="Paste results codes" placeholder="Paste codes here"></textarea>
+   <div class="row"><button class="btn pri" id="addp" type="button">Add ratings</button><button class="btn" id="tsv" type="button">Copy as spreadsheet rows</button><button class="btn" id="clearp" type="button">Clear list</button></div>
+   <p class="note" id="pnote" role="status"></p>
+   <div id="report"></div>
+  </details>
+ </div>
+</section>
+
+<section class="band dir" aria-labelledby="dh">
+ <div class="wrap">
+  <h2 id="dh">Browse every hobby</h2>
+  <div class="dirbar"><input type="search" id="find" placeholder="Search, e.g. pottery, outdoors, bjj" aria-label="Search hobbies or subreddits"></div>
+  <p class="note" id="dircount"></p>
+  <div id="dir"></div>
+ </div>
+</section>
+
+<section class="band" aria-labelledby="hh">
+ <div class="wrap">
+  <h2 id="hh">How the matching works</h2>
+  <div class="how" style="margin-top:18px">
+   <div><h3>Your profile</h3><p>Holland's RIASEC model sorts interests into six types, with four quiz items each. Every type score is pulled slightly toward your overall average, so a single strong answer can't take over.</p></div>
+   <div><h3>What you want from it</h3><p>RIASEC covers what you like doing, not why. Eight questions add four motives from leisure research (Beard and Ragheb, 1983): learning, people, challenge and unwinding. They make up 30% of the fit.</p></div>
+   <div><h3>The fit score</h3><p>Each hobby has a 0–3 rating on every type and motive, set by hand for this tool. A distinct profile is matched on shape. The more even your profile, the more the score favors all-round hobbies over specialist ones, and the lower the percentages run.</p></div>
+   <div><h3>The mix</h3><p>Each time a kind of hobby or an interest type repeats in your list, the next one like it loses a few points. The Variety setting controls how strongly. The percentages shown are the plain fit, before that adjustment.</p></div>
+   <div><h3>Tiebreakers</h3><p>If your 24 answers leave your types close together, six this-or-that questions appear. Every type shows up in two of them, matched against types you scored about the same. Each choice moves one type up a little and the other down.</p></div>
+   <div><h3>Checking the picks</h3><p>If the matching works, people should like high scorers more often than low scorers. The ten-hobby check covers the full range and hides the scores, because seeing 95% makes anyone more generous.</p></div>
+  </div>
+ </div>
+</section>
+<footer class="band"><div class="wrap">Quiz items are original and written for this tool; neither they nor the hobby ratings are a validated psychometric instrument. Guides are outside sites, picked as starting points. Made by <a href="https://matt-albar.github.io/personal.html">Matt Albar</a>.</div></footer>
+
+<script>
+{
+const D={hobbies:[
+{"name":"3D Modeling","cat":"Tech","r":[1,2,3,0,0,1],"m":[2,0,2,1],"tags":"Hs1c","blurb":"Build objects and worlds in software.","wiki":"3D modeling","guide":["Blender 3D: Noob to Pro","https://en.wikibooks.org/wiki/Blender_3D:_Noob_to_Pro"],"subs":["blender","3Dmodeling"]},
+{"name":"3D Printing","cat":"Tech","r":[3,2,1,0,0,1],"m":[2,0,1,1],"tags":"Hs2c","blurb":"Design, slice, print, tweak, repeat.","wiki":"3D printing","guide":["Prusa Knowledge Base","https://help.prusa3d.com/"],"subs":["3Dprinting","FixMyPrint","functionalprint","PrintedMinis"]},
+{"name":"Animating","cat":"Art","r":[0,1,3,0,0,1],"m":[1,0,2,1],"tags":"Hs1c","blurb":"Bring drawings to life frame by frame.","wiki":"Twelve basic principles of animation","guide":null,"subs":["animation","2DAnimation"]},
+{"name":"Blogging","cat":"Writing","r":[0,0,3,1,2,0],"m":[2,1,1,0],"tags":"Hs1c","blurb":"Write for an audience and grow one.","wiki":"Blog","guide":["Learn WordPress","https://learn.wordpress.org/"],"subs":["Blogging"]},
+{"name":"Cosplay","cat":"Performing","r":[1,0,3,2,1,0],"m":[1,3,1,1],"tags":"Hg2c","blurb":"Build and wear a character.","wiki":"Cosplay","guide":null,"subs":["cosplay","renfaire"]},
+{"name":"Crafts","cat":"Making","r":[2,0,3,0,0,1],"m":[1,0,1,2],"tags":"Hs1c","blurb":"Make things by hand: candles, soap, paper, resin.","wiki":"Handicraft","guide":["Instructables: Craft","https://www.instructables.com/craft/"],"subs":["crafts","papercraft","somethingimade"]},
+{"name":"Drawing","cat":"Art","r":[0,0,3,0,0,1],"m":[1,0,2,2],"tags":"Hs1c","blurb":"Sketch, ink and study fundamentals.","wiki":"Drawing","guide":["Drawabox lessons","https://drawabox.com/"],"subs":["learnart","ArtFundamentals","sketching","ArtistLounge"]},
+{"name":"Fashion","cat":"Art","r":[0,0,3,1,2,0],"m":[1,1,0,1],"tags":"Vs2c","blurb":"Style, clothes and self-presentation.","wiki":"Fashion","guide":["Put This On","https://putthison.com/"],"subs":["malefashionadvice","femalefashionadvice","VintageFashion"]},
+{"name":"Graffiti","cat":"Art","r":[1,0,3,0,0,0],"m":[0,1,2,1],"tags":"Os1c","blurb":"Letters, walls and street art.","wiki":"Glossary of graffiti","guide":null,"subs":["Graffiti","graffhelp"]},
+{"name":"Home improvement","cat":"Making","r":[3,1,1,0,0,2],"m":[2,0,2,0],"tags":"Hs3a","blurb":"Fix, renovate and upgrade your space.","wiki":"Home improvement","guide":["Family Handyman","https://www.familyhandyman.com/"],"subs":["HomeImprovement","DIY","InteriorDesign"]},
+{"name":"Woodworking","cat":"Making","r":[3,1,2,0,0,1],"m":[1,0,2,2],"tags":"Hs3c","blurb":"Turn lumber into furniture and objects.","wiki":"Woodworking","guide":["Woodworking for Mere Mortals","https://woodworkingformeremortals.com/"],"subs":["BeginnerWoodWorking","woodworking","whittling","Carving"]},
+{"name":"Needlework","cat":"Making","r":[2,0,3,0,0,2],"m":[1,1,1,3],"tags":"Hs1c","blurb":"Knit, crochet, sew, embroider.","wiki":"Needlework","guide":["Craft Yarn Council","https://www.craftyarncouncil.com/"],"subs":["knitting","crochet","CrossStitch","Embroidery","sewing","quilting"]},
+{"name":"Painting","cat":"Art","r":[1,0,3,0,0,0],"m":[1,0,1,3],"tags":"Hs2c","blurb":"Oils, acrylics, watercolor and beyond.","wiki":"Painting","guide":["Handprint watercolor guide","https://www.handprint.com/HP/WCL/water.html"],"subs":["Watercolor","oilpainting","acrylicpainting","painting"]},
+{"name":"Photography","cat":"Art","r":[1,1,3,0,0,1],"m":[1,0,2,2],"tags":"Os3c","blurb":"See, frame and edit images.","wiki":"Photography","guide":["Cambridge in Colour tutorials","https://www.cambridgeincolour.com/"],"subs":["AskPhotography","photocritique","photography","analog"]},
+{"name":"Pottery","cat":"Making","r":[3,0,3,0,0,0],"m":[1,1,2,2],"tags":"Vb2c","blurb":"Throw, trim, glaze and fire.","wiki":"Pottery","guide":["Ceramic Arts Network","https://ceramicartsnetwork.org/"],"subs":["Pottery","Ceramics"]},
+{"name":"Scrapbooking","cat":"Making","r":[1,0,3,1,0,2],"m":[0,1,1,3],"tags":"Hs1c","blurb":"Preserve memories on the page.","wiki":"Scrapbooking","guide":null,"subs":["scrapbooking"]},
+{"name":"Tattoos","cat":"Art","r":[1,0,3,1,0,0],"m":[1,2,0,0],"tags":"Vs3c","blurb":"Designs, artists and ink culture.","wiki":"Tattoo","guide":null,"subs":["tattoos","tattooadvice","traditionaltattoos"]},
+{"name":"Thrifting","cat":"Collecting","r":[1,0,2,0,2,2],"m":[1,1,1,1],"tags":"Vb1c","blurb":"Hunt secondhand treasures.","wiki":"Charity shop","guide":["Vintage Fashion Guild","https://vintagefashionguild.org/"],"subs":["ThriftStoreHauls","Antiques","whatsthisworth"]},
+{"name":"Poetry","cat":"Writing","r":[0,1,3,1,0,0],"m":[2,0,1,2],"tags":"Hs1c","blurb":"Compress feeling into lines.","wiki":"Poetry","guide":["Poetry Foundation","https://www.poetryfoundation.org/"],"subs":["OCPoetry","Poetry"]},
+{"name":"Short stories","cat":"Writing","r":[0,1,3,0,0,1],"m":[2,0,2,1],"tags":"Hs1c","blurb":"Write fiction, get critique.","wiki":"Short story","guide":["Reedsy writing guides","https://blog.reedsy.com/"],"subs":["writing","WritingPrompts","KeepWriting","fantasywriters"]},
+{"name":"Pokemon cards","cat":"Collecting","r":[0,1,1,1,1,3],"m":[1,2,1,1],"tags":"Hb2c","blurb":"Collect, trade and grade.","wiki":"Pokémon Trading Card Game","guide":["Bulbapedia","https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9mon_Trading_Card_Game"],"subs":["PokemonTCG","pokemoncards"]},
+{"name":"Sports cards","cat":"Collecting","r":[0,1,0,1,2,3],"m":[2,1,1,1],"tags":"Hb2c","blurb":"Rookies, grading and the hobby market.","wiki":"Sports card","guide":["PSA collecting resources","https://www.psacard.com/"],"subs":["baseballcards","basketballcards","footballcards"]},
+{"name":"Coins","cat":"Collecting","r":[0,2,0,0,1,3],"m":[3,0,0,1],"tags":"Hs2c","blurb":"Numismatics and history in your hand.","wiki":"Coin collecting","guide":["American Numismatic Association","https://www.money.org/"],"subs":["coins","AncientCoins"]},
+{"name":"Records","cat":"Collecting","r":[0,1,2,0,0,3],"m":[2,0,1,2],"tags":"Hs2c","blurb":"Vinyl, pressings and crate digging.","wiki":"Record collecting","guide":["Discogs","https://www.discogs.com/"],"subs":["vinyl","BudgetAudiophile"]},
+{"name":"Guns","cat":"Outdoors","r":[3,1,0,0,1,2],"m":[1,1,2,1],"tags":"Vs3c","blurb":"Firearms, shooting and gunsmithing.","wiki":"Shooting sports","guide":["NSSF safety rules","https://www.nssf.org/safety/rules-firearms-safety/"],"subs":["guns","TrapShooting"]},
+{"name":"Knives","cat":"Collecting","r":[3,0,1,0,0,2],"m":[2,0,1,1],"tags":"Hs2c","blurb":"Edges, steel and knife culture.","wiki":"Knife","guide":["Knife Steel Nerds","https://knifesteelnerds.com/"],"subs":["knives","knifeclub","chefknives"]},
+{"name":"Board games","cat":"Games","r":[0,2,1,3,1,2],"m":[2,3,3,0],"tags":"Hg2c","blurb":"Strategy around a table.","wiki":"Board game","guide":["BoardGameGeek","https://boardgamegeek.com/"],"subs":["boardgames","soloboardgaming"]},
+{"name":"Books","cat":"Learning","r":[0,2,2,1,0,1],"m":[3,0,0,3],"tags":"Hs1c","blurb":"Read widely and talk about it.","wiki":"Reading","guide":["Standard Ebooks (free classics)","https://standardebooks.org/"],"subs":["suggestmeabook","books","52book"]},
+{"name":"Comedy","cat":"Performing","r":[0,0,3,3,2,0],"m":[1,3,3,0],"tags":"Vg1c","blurb":"Stand-up, improv and making people laugh.","wiki":"Stand-up comedy","guide":["Improv Encyclopedia","https://improvencyclopedia.org/"],"subs":["Standup","improv"]},
+{"name":"Magic","cat":"Performing","r":[1,1,3,2,2,0],"m":[1,2,3,0],"tags":"Hb1c","blurb":"Sleight of hand and performance.","wiki":"Magic (illusion)","guide":["Magicpedia","https://geniimagazine.com/wiki/index.php/Main_Page"],"subs":["Magic","cardistry"]},
+{"name":"Movies","cat":"Learning","r":[0,2,3,0,0,0],"m":[2,1,0,3],"tags":"Hs1c","blurb":"Watch, analyze and make films.","wiki":"Film","guide":["StudioBinder film guides","https://www.studiobinder.com/blog/"],"subs":["movies","TrueFilm","criterion"]},
+{"name":"Music","cat":"Performing","r":[1,1,3,2,0,1],"m":[1,2,2,2],"tags":"Hb2c","blurb":"Play, produce or obsess over music.","wiki":"Musical instrument","guide":["musictheory.net lessons","https://www.musictheory.net/lessons"],"subs":["musictheory","guitar","piano","drums","violin","singing"]},
+{"name":"Podcasts","cat":"Performing","r":[0,1,2,2,2,0],"m":[2,2,1,0],"tags":"Hb2c","blurb":"Listen, host and interview.","wiki":"Podcast","guide":["The Podcast Host","https://www.thepodcasthost.com/"],"subs":["podcasting","podcasts"]},
+{"name":"Streaming","cat":"Performing","r":[1,0,2,2,3,0],"m":[0,3,2,0],"tags":"Hb2c","blurb":"Create live content for an audience.","wiki":"Live streaming","guide":["OBS knowledge base","https://obsproject.com/kb"],"subs":["Twitch","NewTubers"]},
+{"name":"Theater","cat":"Performing","r":[0,0,3,3,1,0],"m":[1,3,3,0],"tags":"Vg1a","blurb":"Act, perform and stage stories.","wiki":"Community theatre","guide":["American Assoc. of Community Theatre","https://aact.org/"],"subs":["acting","Theatre","musicals"]},
+{"name":"TV","cat":"Learning","r":[0,1,2,1,0,0],"m":[1,1,0,3],"tags":"Hs1c","blurb":"Shows, recaps and fandoms.","wiki":"Television show","guide":["TV Tropes","https://tvtropes.org/"],"subs":["television","NetflixBestOf"]},
+{"name":"Video games","cat":"Games","r":[0,2,2,1,1,1],"m":[1,1,2,2],"tags":"Hb2c","blurb":"Play, collect and discuss games.","wiki":"Video game","guide":["PCGamingWiki","https://www.pcgamingwiki.com/wiki/Home"],"subs":["gamingsuggestions","truegaming","patientgamers"]},
+{"name":"Airsoft","cat":"Sports","r":[3,0,0,2,2,0],"m":[0,3,2,0],"tags":"Og3a","blurb":"Team tactics with replica gear.","wiki":"Airsoft","guide":null,"subs":["airsoft"]},
+{"name":"Fishing","cat":"Outdoors","r":[3,1,0,0,0,1],"m":[1,1,1,3],"tags":"Ob2c","blurb":"Patience, gear and the water.","wiki":"Recreational fishing","guide":["Take Me Fishing","https://www.takemefishing.org/"],"subs":["Fishing","FishingForBeginners","flyfishing"]},
+{"name":"MMA","cat":"Sports","r":[3,0,0,1,2,0],"m":[1,2,3,0],"tags":"Vg2a","blurb":"Train striking and grappling.","wiki":"Mixed martial arts","guide":["Grapplearts","https://www.grapplearts.com/"],"subs":["bjj","MuayThai","judo","amateur_boxing"]},
+{"name":"Playing sports","cat":"Sports","r":[3,0,0,3,2,0],"m":[0,3,3,0],"tags":"Vg1a","blurb":"Team and racquet sports.","wiki":"Team sport","guide":null,"subs":["tennis","volleyball","bootroom","Softball"]},
+{"name":"Running","cat":"Fitness","r":[3,0,0,1,1,1],"m":[0,1,3,2],"tags":"Ob1a","blurb":"Miles, PRs and race days.","wiki":"Running","guide":["Hal Higdon training plans","https://www.halhigdon.com/"],"subs":["C25K","running","trailrunning"]},
+{"name":"Swimming","cat":"Fitness","r":[3,0,0,1,0,1],"m":[0,0,2,2],"tags":"Vs1a","blurb":"Laps, open water and diving.","wiki":"Swimming (sport)","guide":["U.S. Masters Swimming","https://www.usms.org/"],"subs":["Swimming","OpenWaterSwimming"]},
+{"name":"Weightlifting","cat":"Fitness","r":[3,1,0,1,1,2],"m":[1,0,3,1],"tags":"Vs2a","blurb":"Lift heavy, track progress.","wiki":"Weight training","guide":["The Fitness Wiki","https://thefitness.wiki/getting-started-with-fitness/"],"subs":["Fitness","xxfitness","homegym","bodyweightfitness"]},
+{"name":"Yoga","cat":"Fitness","r":[2,1,1,2,0,1],"m":[1,1,1,3],"tags":"Hb1a","blurb":"Breath, mobility and practice.","wiki":"Yoga as exercise","guide":["Yoga Journal","https://www.yogajournal.com/"],"subs":["yoga","flexibility","pilates"]},
+{"name":"Climbing","cat":"Sports","r":[3,1,0,1,0,0],"m":[1,2,3,0],"tags":"Vg2a","blurb":"Boulder, rope up, solve routes.","wiki":"Rock climbing","guide":["VDiff Climbing","https://www.vdiffclimbing.com/"],"subs":["climbing","bouldering","climbharder"]},
+{"name":"Cycling","cat":"Fitness","r":[3,1,0,1,0,1],"m":[0,1,2,2],"tags":"Ob3a","blurb":"Ride road, gravel or trail.","wiki":"Cycling","guide":["Sheldon Brown","https://www.sheldonbrown.com/"],"subs":["bicycling","gravelcycling","MTB","bikecommuting"]},
+{"name":"Dancing","cat":"Performing","r":[2,0,3,3,0,0],"m":[1,3,2,1],"tags":"Vg1a","blurb":"Move to music, solo or partnered.","wiki":"Dance","guide":null,"subs":["Dance","SwingDancing","Salsa","BALLET"]},
+{"name":"Hiking","cat":"Outdoors","r":[3,1,0,0,0,0],"m":[0,1,1,3],"tags":"Ob1a","blurb":"Trails, peaks and long walks.","wiki":"Hiking","guide":["American Hiking Society","https://americanhiking.org/"],"subs":["hiking","CampingandHiking","Ultralight"]},
+{"name":"Hunting","cat":"Outdoors","r":[3,1,0,0,0,1],"m":[1,1,2,1],"tags":"Ob3a","blurb":"Fieldcraft, tracking and harvest.","wiki":"Hunting","guide":["Hunter Ed","https://www.hunter-ed.com/"],"subs":["Hunting","bowhunting"]},
+{"name":"Baking","cat":"Food","r":[2,1,3,1,0,2],"m":[1,1,1,2],"tags":"Hs1c","blurb":"Bread, pastry and precision.","wiki":"Baking","guide":["King Arthur Baking: Learn","https://www.kingarthurbaking.com/learn"],"subs":["Baking","Breadit","Sourdough"]},
+{"name":"Brewing","cat":"Food","r":[2,3,1,1,0,2],"m":[3,1,1,1],"tags":"Hs2c","blurb":"Beer, wine, kombucha and coffee.","wiki":"Homebrewing","guide":["How to Brew","http://howtobrew.com/"],"subs":["Homebrewing","winemaking","Kombucha"]},
+{"name":"Cooking","cat":"Food","r":[2,1,3,2,0,1],"m":[2,2,1,1],"tags":"Hb1c","blurb":"Feed people well.","wiki":"Cooking","guide":["Serious Eats","https://www.seriouseats.com/"],"subs":["cookingforbeginners","Cooking","AskCulinary"]},
+{"name":"Eating diverse cuisines","cat":"Food","r":[0,1,1,2,1,0],"m":[2,3,0,1],"tags":"Vg2c","blurb":"Explore the world by plate.","wiki":"List of cuisines","guide":["TasteAtlas","https://www.tasteatlas.com/"],"subs":["food","snackexchange"]},
+{"name":"Aquariums & terrariums","cat":"Nature","r":[3,3,1,0,0,2],"m":[2,0,1,3],"tags":"Hs3c","blurb":"Build tiny ecosystems.","wiki":"Fishkeeping","guide":["Aquarium Science","https://aquariumscience.org/"],"subs":["Aquariums","PlantedTank","terrariums","bettafish"]},
+{"name":"Beekeeping","cat":"Nature","r":[3,3,0,0,0,1],"m":[3,0,1,2],"tags":"Os3c","blurb":"Keep a hive and learn its rhythms.","wiki":"Beekeeping","guide":["Honey Bee Suite","https://www.honeybeesuite.com/"],"subs":["Beekeeping"]},
+{"name":"Birdwatching","cat":"Nature","r":[1,3,0,0,0,2],"m":[2,0,1,3],"tags":"Ob1c","blurb":"Spot, identify and log species.","wiki":"Birdwatching","guide":["All About Birds","https://www.allaboutbirds.org/"],"subs":["birding","whatsthisbird"]},
+{"name":"Car modifying","cat":"Making","r":[3,1,1,0,1,0],"m":[2,1,2,0],"tags":"Hb3c","blurb":"Tune and customize your ride.","wiki":"Car tuning","guide":["How a Car Works","https://www.howacarworks.com/"],"subs":["projectcar","MechanicAdvice","AutoDetailing"]},
+{"name":"Car racing","cat":"Sports","r":[3,0,0,1,2,0],"m":[0,2,3,0],"tags":"Vg3a","blurb":"Track days, karting and motorsport.","wiki":"Auto racing","guide":["Sports Car Club of America","https://www.scca.com/"],"subs":["Karting","motorsports"]},
+{"name":"Car restoration","cat":"Making","r":[3,2,1,0,0,2],"m":[2,0,2,1],"tags":"Hs3c","blurb":"Bring classics back to life.","wiki":"Automotive restoration","guide":["How a Car Works","https://www.howacarworks.com/"],"subs":["classiccars","projectcar"]},
+{"name":"Coding","cat":"Tech","r":[1,3,1,0,0,2],"m":[3,0,2,0],"tags":"Hs1c","blurb":"Build software and solve problems.","wiki":"Computer programming","guide":["freeCodeCamp","https://www.freecodecamp.org/"],"subs":["learnprogramming","learnpython"]},
+{"name":"Crypto","cat":"Money","r":[0,2,0,0,3,2],"m":[2,1,1,0],"tags":"Hs3c","blurb":"Blockchains and digital assets.","wiki":"Cryptocurrency","guide":["Learn hub, ethereum.org","https://ethereum.org/en/learn/"],"subs":["CryptoCurrency","Bitcoin"]},
+{"name":"Stocks","cat":"Money","r":[0,2,0,0,3,3],"m":[3,0,1,0],"tags":"Hs3c","blurb":"Markets, analysis and investing.","wiki":"Investment","guide":["Bogleheads wiki","https://www.bogleheads.org/wiki/Getting_started"],"subs":["investing","stocks","Bogleheads"]},
+{"name":"Gardening","cat":"Nature","r":[3,2,1,0,0,1],"m":[1,0,1,3],"tags":"Ob1a","blurb":"Grow food and flowers.","wiki":"Gardening","guide":["Royal Horticultural Society","https://www.rhs.org.uk/"],"subs":["gardening","vegetablegardening","containergardening","NativePlantGardening"]},
+{"name":"Learning a new language","cat":"Learning","r":[0,3,1,2,0,2],"m":[3,2,2,0],"tags":"Hb1c","blurb":"Grammar, vocab and conversation.","wiki":"Language acquisition","guide":["Refold language roadmap","https://refold.la/"],"subs":["languagelearning"]},
+{"name":"LEGO","cat":"Making","r":[2,1,3,0,0,2],"m":[1,0,1,3],"tags":"Hs3c","blurb":"Build big, build small, build technic.","wiki":"Lego","guide":["Rebrickable","https://rebrickable.com/"],"subs":["lego","legotechnic","Gunpla"]},
+{"name":"Politics","cat":"Community","r":[0,2,0,2,3,1],"m":[3,2,1,0],"tags":"Vg1c","blurb":"Debate policy and power.","wiki":"Politics","guide":["Ballotpedia","https://ballotpedia.org/Main_Page"],"subs":["NeutralPolitics","PoliticalDiscussion"]},
+{"name":"Basketball","cat":"Sports","r":[1,0,0,2,2,1],"m":[1,3,1,1],"tags":"Vg1a","blurb":"Follow the league, debate the GOAT.","wiki":"Basketball","guide":["Basketball Reference","https://www.basketball-reference.com/"],"subs":["nba","CollegeBasketball"]},
+{"name":"Football","cat":"Sports","r":[1,0,0,2,2,1],"m":[1,3,1,1],"tags":"Hg1c","blurb":"Fantasy, game days and film study.","wiki":"American football","guide":["NFL Football Operations","https://operations.nfl.com/"],"subs":["nfl","CFB"]},
+{"name":"Puzzles","cat":"Games","r":[0,3,0,0,0,3],"m":[1,0,2,2],"tags":"Hs1c","blurb":"Logic, wordplay and the satisfying click.","wiki":"Puzzle","guide":["Conceptis logic puzzles","https://www.conceptispuzzles.com/"],"subs":["puzzles","crossword","sudoku","Jigsawpuzzles"]},
+{"name":"Religion","cat":"Community","r":[0,2,1,3,0,1],"m":[2,2,0,3],"tags":"Vg1c","blurb":"Faith, spirituality and big questions.","wiki":"Religious studies","guide":["The Pluralism Project","https://pluralism.org/"],"subs":["religion","AcademicBiblical"]},
+{"name":"Space","cat":"Learning","r":[1,3,1,0,0,1],"m":[3,0,0,2],"tags":"Os2c","blurb":"Astronomy, rockets and the cosmos.","wiki":"Amateur astronomy","guide":["Sky & Telescope","https://skyandtelescope.org/"],"subs":["askastronomy","telescopes","astrophotography"]},
+{"name":"Biology","cat":"Learning","r":[1,3,0,1,0,1],"m":[3,0,0,0],"tags":"Hs1c","blurb":"Life sciences, from cells to minds.","wiki":"Biology","guide":["Khan Academy: Biology","https://www.khanacademy.org/science/biology"],"subs":["biology","microscopy","marinebiology"]},
+{"name":"Chemistry","cat":"Learning","r":[1,3,0,0,0,2],"m":[3,0,1,0],"tags":"Hs1c","blurb":"Reactions, labs and molecules.","wiki":"Chemistry","guide":["Chemistry LibreTexts","https://chem.libretexts.org/"],"subs":["chemistry","chemhelp"]},
+{"name":"Engineering","cat":"Tech","r":[3,3,1,0,0,2],"m":[3,0,2,0],"tags":"Hs2c","blurb":"Design systems that work.","wiki":"Engineering","guide":["Practical Engineering","https://practical.engineering/"],"subs":["AskEngineers","engineering"]},
+{"name":"Gadgets","cat":"Tech","r":[2,2,0,0,1,1],"m":[2,0,0,1],"tags":"Hs3c","blurb":"Tech toys, reviews and setups.","wiki":"Gadget","guide":["iFixit repair guides","https://www.ifixit.com/"],"subs":["gadgets"]},
+{"name":"Geology","cat":"Nature","r":[2,3,0,0,0,2],"m":[3,0,0,2],"tags":"Ob1a","blurb":"Rocks, minerals and deep time.","wiki":"Amateur geology","guide":["Mindat","https://www.mindat.org/"],"subs":["rockhounds","whatsthisrock","geology"]},
+{"name":"Hacking","cat":"Tech","r":[1,3,0,0,1,2],"m":[3,0,3,0],"tags":"Hs1c","blurb":"Security, exploits and how things break.","wiki":"Security hacker","guide":["OverTheWire wargames","https://overthewire.org/wargames/"],"subs":["HowToHack","cybersecurity","netsec"]},
+{"name":"Math","cat":"Learning","r":[0,3,0,0,0,3],"m":[3,0,2,0],"tags":"Hs1c","blurb":"Proofs, patterns and problem-solving.","wiki":"Recreational mathematics","guide":["BetterExplained","https://betterexplained.com/"],"subs":["learnmath","math"]},
+{"name":"Volunteering","cat":"Community","r":[1,0,0,3,1,1],"m":[1,3,0,0],"tags":"Vg1c","blurb":"Give time to people and causes.","wiki":"Volunteering","guide":["Idealist","https://www.idealist.org/"],"subs":["volunteer"]},
+{"name":"Camping","cat":"Outdoors","r":[3,1,0,1,0,1],"m":[0,2,0,3],"tags":"Ob2a","blurb":"Sleep under the stars.","wiki":"Camping","guide":["National Park Service: Camping","https://www.nps.gov/subjects/camping/index.htm"],"subs":["camping","hammockcamping","CampingGear"]},
+{"name":"Museums","cat":"Learning","r":[0,3,2,1,0,1],"m":[3,1,0,2],"tags":"Vb1c","blurb":"History, art and curiosities.","wiki":"Museum","guide":["Google Arts & Culture","https://artsandculture.google.com/"],"subs":["ArtHistory","ArtefactPorn"]},
+{"name":"Vacationing","cat":"Travel","r":[0,0,1,2,2,1],"m":[2,2,0,2],"tags":"Vb3c","blurb":"Plan trips and see the world.","wiki":"Tourism","guide":["Wikivoyage","https://en.wikivoyage.org/wiki/Main_Page"],"subs":["solotravel","travel","onebag"]},
+{"name":"Tabletop RPGs","cat":"Games","r":[0,1,3,3,1,1],"m":[1,3,1,1],"tags":"Hg1c","blurb":"Tell a story together with dice.","wiki":"Tabletop role-playing game","guide":["Sly Flourish GM guides","https://slyflourish.com/"],"subs":["DnD","rpg"]},
+{"name":"Trivia nights","cat":"Games","r":[0,2,0,3,2,2],"m":[2,3,2,0],"tags":"Vg1c","blurb":"Useless knowledge, finally useful.","wiki":"Pub quiz","guide":["Sporcle","https://www.sporcle.com/"],"subs":["trivia"]},
+{"name":"Choir singing","cat":"Performing","r":[0,0,3,3,0,1],"m":[1,3,1,2],"tags":"Vg1c","blurb":"Make a big sound with other people.","wiki":"Choir","guide":["Chorus America","https://chorusamerica.org/"],"subs":["singing"]},
+{"name":"Public speaking","cat":"Performing","r":[0,1,1,2,3,0],"m":[2,2,3,0],"tags":"Vg1c","blurb":"Get comfortable owning a room.","wiki":"Public speaking","guide":["Toastmasters International","https://www.toastmasters.org/"],"subs":["PublicSpeaking"]},
+{"name":"Mentoring & tutoring","cat":"Community","r":[0,2,0,3,1,1],"m":[2,3,0,0],"tags":"Vg1c","blurb":"Help someone get unstuck.","wiki":"Mentorship","guide":["MENTOR","https://www.mentoring.org/"],"subs":["Teachers"]},
+{"name":"Hosting dinner parties","cat":"Community","r":[1,0,2,3,2,1],"m":[0,3,1,1],"tags":"Hg2c","blurb":"Good food, good guests, your table.","wiki":"Dinner","guide":["The Kitchn","https://www.thekitchn.com/"],"subs":["Cooking"]},
+{"name":"Reselling & flipping","cat":"Money","r":[2,1,0,0,3,2],"m":[2,0,2,0],"tags":"Vs2c","blurb":"Spot undervalued things and sell them on.","wiki":"Flipping","guide":["eBay Seller Center","https://www.ebay.com/sellercenter"],"subs":["Flipping"]},
+{"name":"Running a club or meetup","cat":"Community","r":[0,0,1,3,3,2],"m":[1,3,1,0],"tags":"Vg1c","blurb":"Be the one who gets people together.","wiki":"Club (organization)","guide":["Meetup","https://www.meetup.com/"],"subs":[]},
+{"name":"Fantasy sports","cat":"Games","r":[0,2,0,1,3,3],"m":[1,2,2,0],"tags":"Hg1c","blurb":"Draft, trade, track, gloat.","wiki":"Fantasy sport","guide":["FantasyPros","https://www.fantasypros.com/"],"subs":["fantasyfootball","fantasybaseball"]},
+{"name":"Poker","cat":"Games","r":[0,3,0,1,3,1],"m":[2,2,3,0],"tags":"Vg2c","blurb":"Probability with a bluff on top.","wiki":"Poker","guide":["Wikibooks: Poker","https://en.wikibooks.org/wiki/Poker"],"subs":["poker"]},
+{"name":"Chess","cat":"Games","r":[0,3,0,1,2,2],"m":[2,1,3,0],"tags":"Hb1c","blurb":"Centuries of theory, one more game.","wiki":"Chess","guide":["Lichess: learn the basics","https://lichess.org/learn"],"subs":["chessbeginners","chess"]},
+{"name":"Go","cat":"Games","r":[0,3,1,1,1,2],"m":[2,1,3,0],"tags":"Hb1c","blurb":"Simple rules, bottomless depth.","wiki":"Go (game)","guide":["Sensei's Library","https://senseis.xmp.net/"],"subs":["baduk"]},
+{"name":"Bridge & card games","cat":"Games","r":[0,2,0,3,2,2],"m":[1,3,2,1],"tags":"Vg1c","blurb":"Partnership, memory and table talk.","wiki":"Contract bridge","guide":["American Contract Bridge League","https://www.acbl.org/"],"subs":["bridge","cribbage"]},
+{"name":"Debate","cat":"Community","r":[0,3,0,2,3,1],"m":[3,2,3,0],"tags":"Vg1c","blurb":"Argue well, on either side.","wiki":"Debate","guide":["National Speech & Debate Assoc.","https://www.speechanddebate.org/"],"subs":["Debate"]},
+{"name":"Genealogy","cat":"Learning","r":[0,3,0,1,0,3],"m":[3,1,0,1],"tags":"Hs1c","blurb":"Detective work on your own family.","wiki":"Genealogy","guide":["FamilySearch Research Wiki","https://www.familysearch.org/en/wiki/Main_Page"],"subs":["Genealogy"]},
+{"name":"Stamp collecting","cat":"Collecting","r":[0,2,1,0,0,3],"m":[2,0,0,3],"tags":"Hs1c","blurb":"Tiny art, sorted and storied.","wiki":"Stamp collecting","guide":["American Philatelic Society","https://stamps.org/"],"subs":["philately"]},
+{"name":"Postcards & pen pals","cat":"Community","r":[0,0,1,3,0,2],"m":[1,3,0,2],"tags":"Hb1c","blurb":"Mail a card, get one from a stranger.","wiki":"Postcrossing","guide":["Postcrossing","https://www.postcrossing.com/"],"subs":["postcrossing","penpals"]},
+{"name":"Bullet journaling","cat":"Writing","r":[0,0,2,0,0,3],"m":[0,0,1,2],"tags":"Hs1c","blurb":"Organize your life on paper, prettily.","wiki":"Bullet journal","guide":["Bullet Journal method","https://bulletjournal.com/"],"subs":["bulletjournal","bujo"]},
+{"name":"Wikipedia editing","cat":"Learning","r":[0,3,0,2,0,3],"m":[3,1,0,0],"tags":"Hs1c","blurb":"Fix, source and improve what everyone reads.","wiki":"Wikipedia community","guide":["Wikipedia editing introduction","https://en.wikipedia.org/wiki/Help:Introduction"],"subs":["wikipedia"]},
+{"name":"Open mapping","cat":"Tech","r":[1,2,0,1,0,3],"m":[2,0,1,1],"tags":"Ob1c","blurb":"Map your town for the whole world.","wiki":"OpenStreetMap","guide":["LearnOSM","https://learnosm.org/"],"subs":["openstreetmap"]},
+{"name":"Citizen science","cat":"Learning","r":[1,3,0,2,0,2],"m":[3,1,0,1],"tags":"Hb1c","blurb":"Do real research from your couch or yard.","wiki":"Citizen science","guide":["Zooniverse","https://www.zooniverse.org/"],"subs":["iNaturalist"]},
+{"name":"Ham radio","cat":"Tech","r":[2,3,0,2,0,2],"m":[3,2,1,0],"tags":"Hb3c","blurb":"Talk to the world without the internet.","wiki":"Amateur radio","guide":["ARRL: What is ham radio?","https://www.arrl.org/what-is-ham-radio"],"subs":["amateurradio"]},
+{"name":"Geocaching","cat":"Outdoors","r":[2,2,0,1,0,2],"m":[1,1,1,1],"tags":"Ob1a","blurb":"A treasure hunt hiding near you.","wiki":"Geocaching","guide":["Geocaching.com","https://www.geocaching.com/"],"subs":["geocaching"]},
+{"name":"Orienteering","cat":"Outdoors","r":[3,2,0,1,1,1],"m":[1,1,3,0],"tags":"Og1a","blurb":"Race with a map and compass.","wiki":"Orienteering","guide":["Orienteering USA","https://orienteeringusa.org/"],"subs":["orienteering"]},
+{"name":"Foraging","cat":"Nature","r":[2,3,0,0,0,1],"m":[3,0,1,2],"tags":"Ob1a","blurb":"Learn what's edible, with an expert to confirm it.","wiki":"Foraging","guide":["Eat the Weeds","https://www.eattheweeds.com/"],"subs":["foraging"]},
+{"name":"Growing mushrooms","cat":"Nature","r":[2,3,0,0,0,2],"m":[3,0,1,1],"tags":"Hs2c","blurb":"Oysters and lion's mane at home.","wiki":"Fungiculture","guide":["GroCycle","https://grocycle.com/"],"subs":["MushroomGrowers"]},
+{"name":"Bonsai","cat":"Nature","r":[2,1,2,0,0,2],"m":[1,0,2,3],"tags":"Hs2c","blurb":"Patience, shaped with wire.","wiki":"Bonsai","guide":["Bonsai Empire","https://www.bonsaiempire.com/"],"subs":["Bonsai"]},
+{"name":"Houseplants","cat":"Nature","r":[2,1,1,0,0,2],"m":[1,0,0,3],"tags":"Hs1c","blurb":"Turn your windowsill into a jungle.","wiki":"Houseplant","guide":["House Plant Journal","https://www.houseplantjournal.com/"],"subs":["houseplants"]},
+{"name":"Flower arranging","cat":"Art","r":[1,0,3,1,0,1],"m":[1,0,1,3],"tags":"Hs2c","blurb":"Compose with color, stems and scent.","wiki":"Floral design","guide":null,"subs":["FloralDesign","flowers"]},
+{"name":"Candle making","cat":"Making","r":[2,1,2,0,1,2],"m":[1,0,1,2],"tags":"Hs1c","blurb":"Wax, wick, scent, repeat.","wiki":"Candle making","guide":["CandleScience learning","https://www.candlescience.com/learning/"],"subs":["candlemaking"]},
+{"name":"Soap making","cat":"Making","r":[2,2,2,0,1,2],"m":[2,0,1,2],"tags":"Hs1c","blurb":"Kitchen chemistry that smells good.","wiki":"Soap","guide":["Soap Queen","https://www.soapqueen.com/"],"subs":["soapmaking"]},
+{"name":"Leathercraft","cat":"Making","r":[3,0,2,0,0,2],"m":[1,0,2,2],"tags":"Hs2c","blurb":"Cut, stitch and burnish things that last.","wiki":"Leather crafting","guide":["Leatherworker.net","https://leatherworker.net/"],"subs":["Leathercraft"]},
+{"name":"Blacksmithing","cat":"Making","r":[3,1,2,0,0,0],"m":[1,0,3,0],"tags":"Vb3a","blurb":"Heat it, hit it, shape it.","wiki":"Blacksmith","guide":["ABANA","https://abana.org/"],"subs":["Blacksmith","Bladesmith"]},
+{"name":"Jewelry making","cat":"Making","r":[2,0,3,0,1,1],"m":[1,0,2,2],"tags":"Hs2c","blurb":"Small metalwork with a big payoff.","wiki":"Jewellery","guide":["Ganoksin","https://www.ganoksin.com/"],"subs":["jewelrymaking"]},
+{"name":"Bookbinding","cat":"Making","r":[2,0,2,0,0,3],"m":[1,0,2,2],"tags":"Hs1c","blurb":"Fold, sew and case your own books.","wiki":"Bookbinding","guide":["Guild of Book Workers","https://guildofbookworkers.org/"],"subs":["bookbinding"]},
+{"name":"Origami","cat":"Art","r":[1,2,2,0,0,3],"m":[1,0,2,2],"tags":"Hs1c","blurb":"One sheet of paper, no glue.","wiki":"Origami","guide":["Origami Guide","https://origami.guide/"],"subs":["origami"]},
+{"name":"Calligraphy","cat":"Art","r":[1,0,3,0,0,2],"m":[0,0,2,3],"tags":"Hs1c","blurb":"Slow, beautiful letters.","wiki":"Calligraphy","guide":["IAMPETH lessons","https://www.iampeth.com/"],"subs":["Calligraphy"]},
+{"name":"Model trains","cat":"Making","r":[3,2,1,0,0,3],"m":[2,1,1,2],"tags":"Hb3c","blurb":"Run a tiny railway to a timetable.","wiki":"Rail transport modelling","guide":["National Model Railroad Assoc.","https://www.nmra.org/"],"subs":["modeltrains","modelrailroads"]},
+{"name":"Miniature painting","cat":"Art","r":[1,0,3,1,0,2],"m":[0,0,2,3],"tags":"Hs2c","blurb":"Tiny figures, tinier brushes.","wiki":"Miniature figure (gaming)","guide":["Tale of Painters","https://taleofpainters.com/"],"subs":["minipainting"]},
+{"name":"Electronics","cat":"Tech","r":[3,3,0,0,0,2],"m":[3,0,2,0],"tags":"Hs2c","blurb":"Make lights blink, then much more.","wiki":"Electronics","guide":["SparkFun tutorials","https://learn.sparkfun.com/"],"subs":["arduino","AskElectronics"]},
+{"name":"Home automation","cat":"Tech","r":[2,3,0,0,0,2],"m":[3,0,1,0],"tags":"Hs2c","blurb":"Teach your house some manners.","wiki":"Home automation","guide":["Home Assistant: Getting started","https://www.home-assistant.io/getting-started/"],"subs":["homeassistant","homeautomation"]},
+{"name":"Home servers","cat":"Tech","r":[2,3,0,0,0,3],"m":[3,0,2,0],"tags":"Hs3c","blurb":"Run your own cloud from a closet.","wiki":"Home server","guide":["Perfect Media Server","https://perfectmediaserver.com/"],"subs":["selfhosted","homelab"]},
+{"name":"Mechanical keyboards","cat":"Tech","r":[2,1,1,0,1,3],"m":[1,0,1,1],"tags":"Hs3c","blurb":"Build the exact click you want.","wiki":"Keyboard technology","guide":null,"subs":["MechanicalKeyboards"]},
+{"name":"Speedcubing","cat":"Games","r":[1,2,0,0,2,3],"m":[1,1,3,0],"tags":"Hb1c","blurb":"Learn algorithms, chase seconds.","wiki":"Speedcubing","guide":["J Perm tutorials","https://jperm.net/"],"subs":["Cubers"]},
+{"name":"Lockpicking","cat":"Games","r":[3,3,0,0,0,1],"m":[2,0,3,1],"tags":"Hs1c","blurb":"A puzzle you solve by feel.","wiki":"Lock picking","guide":["Lockwiki","https://www.lockwiki.com/"],"subs":["lockpicking"]},
+{"name":"Escape rooms","cat":"Games","r":[1,3,0,3,1,0],"m":[1,3,3,0],"tags":"Vg2c","blurb":"Sixty minutes, one locked door, your team.","wiki":"Escape room","guide":["Room Escape Artist","https://roomescapeartist.com/"],"subs":["escaperooms"]},
+{"name":"Juggling","cat":"Performing","r":[2,1,1,1,0,1],"m":[0,1,2,2],"tags":"Hb1a","blurb":"Three balls and stubbornness.","wiki":"Juggling","guide":["Library of Juggling","https://libraryofjuggling.com/"],"subs":["juggling"]},
+{"name":"Archery","cat":"Sports","r":[3,1,0,0,1,2],"m":[0,0,3,2],"tags":"Vb2a","blurb":"Quiet focus, repeated precisely.","wiki":"Archery","guide":["USA Archery","https://www.usarchery.org/"],"subs":["Archery"]},
+{"name":"Fencing","cat":"Sports","r":[3,2,0,1,3,0],"m":[1,2,3,0],"tags":"Vg2a","blurb":"Physical chess at arm's length.","wiki":"Fencing","guide":["USA Fencing","https://www.usafencing.org/"],"subs":["Fencing"]},
+{"name":"Disc golf","cat":"Sports","r":[3,0,0,2,1,1],"m":[0,2,2,1],"tags":"Ob1a","blurb":"A walk in the park with a scorecard.","wiki":"Disc golf","guide":["PDGA: Introduction","https://www.pdga.com/introduction"],"subs":["discgolf"]},
+{"name":"Pickleball","cat":"Sports","r":[3,0,0,3,2,0],"m":[0,3,2,0],"tags":"Vg1a","blurb":"Easy to start, hard to quit.","wiki":"Pickleball","guide":["USA Pickleball","https://usapickleball.org/"],"subs":["Pickleball"]},
+{"name":"Kayaking & canoeing","cat":"Outdoors","r":[3,1,0,1,0,0],"m":[0,1,1,3],"tags":"Ob3a","blurb":"See the shore from the water.","wiki":"Kayaking","guide":["Paddling.com","https://paddling.com/"],"subs":["Kayaking","canoeing"]},
+{"name":"Skiing & snowboarding","cat":"Outdoors","r":[3,0,0,1,1,0],"m":[0,2,3,1],"tags":"Ob3a","blurb":"Gravity, snow and good company.","wiki":"Skiing","guide":["SKI Magazine","https://www.skimag.com/"],"subs":["skiing","snowboarding"]},
+{"name":"Skateboarding & roller skating","cat":"Sports","r":[3,0,2,1,0,0],"m":[0,1,3,0],"tags":"Ob1a","blurb":"Wheels, style and a few bruises.","wiki":"Skateboarding","guide":null,"subs":["NewSkaters","Rollerskating"]},
+{"name":"Surfing","cat":"Outdoors","r":[3,0,1,0,0,0],"m":[0,0,3,2],"tags":"Os2a","blurb":"Read the water, catch the wave.","wiki":"Surfing","guide":["SurferToday","https://www.surfertoday.com/"],"subs":["BeginnerSurfers","surfing"]},
+{"name":"Sailing","cat":"Outdoors","r":[3,2,0,2,1,1],"m":[2,2,2,2],"tags":"Og3a","blurb":"Wind, crew and a plan.","wiki":"Sailing","guide":["American Sailing","https://americansailing.com/"],"subs":["sailing"]},
+{"name":"Horseback riding","cat":"Outdoors","r":[3,0,0,2,0,1],"m":[1,1,2,2],"tags":"Ob3a","blurb":"A sport where your teammate has opinions.","wiki":"Equestrianism","guide":["The Horse","https://thehorse.com/"],"subs":["Equestrian","Horses"]},
+{"name":"Dog training","cat":"Community","r":[2,1,0,3,1,1],"m":[1,1,2,1],"tags":"Hb1a","blurb":"Teach tricks, agility or just manners.","wiki":"Dog training","guide":["AKC training advice","https://www.akc.org/expert-advice/training/"],"subs":["Dogtraining","OpenDogTraining"]},
+{"name":"Meditation","cat":"Fitness","r":[0,2,1,1,0,1],"m":[1,0,0,3],"tags":"Hs1c","blurb":"Practice paying attention.","wiki":"Meditation","guide":["Mindful: Getting started","https://www.mindful.org/meditation/mindfulness-getting-started/"],"subs":["Meditation"]},
+{"name":"Tai chi","cat":"Fitness","r":[2,1,0,2,0,2],"m":[1,1,1,3],"tags":"Og1a","blurb":"Slow, precise movement, often in a group.","wiki":"Tai chi","guide":["NCCIH: Tai chi","https://www.nccih.nih.gov/health/tai-chi-what-you-need-to-know"],"subs":["taichi"]},
+{"name":"Weather watching","cat":"Nature","r":[1,3,0,0,0,3],"m":[3,0,0,1],"tags":"Hs2c","blurb":"Log rain, read clouds, feed real data.","wiki":"Weather spotting","guide":["CoCoRaHS","https://www.cocorahs.org/"],"subs":["weather","meteorology"]},
+{"name":"Metal detecting","cat":"Outdoors","r":[3,2,0,0,1,1],"m":[1,0,1,2],"tags":"Os2a","blurb":"Mostly bottle caps. Sometimes silver.","wiki":"Metal detector","guide":null,"subs":["metaldetecting"]},
+{"name":"Urban sketching","cat":"Art","r":[1,1,3,1,0,0],"m":[1,1,1,2],"tags":"Ob1c","blurb":"Draw where you are, often with others.","wiki":"Urban Sketchers","guide":["Urban Sketchers","https://urbansketchers.org/"],"subs":["sketching"]},
+{"name":"Beatmaking & DJing","cat":"Performing","r":[1,1,3,1,2,0],"m":[1,2,2,0],"tags":"Hb2c","blurb":"Build a groove and move a room.","wiki":"Disc jockey","guide":["Ableton: Learning Music","https://learningmusic.ableton.com/"],"subs":["makinghiphop","Beatmatch"]},
+{"name":"Worldbuilding","cat":"Writing","r":[0,3,3,0,0,1],"m":[2,0,1,2],"tags":"Hs1c","blurb":"Invent the map, then the history.","wiki":"Worldbuilding","guide":["World Anvil","https://www.worldanvil.com/"],"subs":["worldbuilding"]},
+{"name":"Conlanging","cat":"Writing","r":[0,3,2,0,0,2],"m":[3,0,1,1],"tags":"Hs1c","blurb":"Invent a language that hangs together.","wiki":"Constructed language","guide":["Language Construction Kit","https://www.zompist.com/kit.html"],"subs":["conlangs"]},
+{"name":"Journaling","cat":"Writing","r":[0,1,2,0,0,2],"m":[1,0,0,3],"tags":"Hs1c","blurb":"A page a day, for nobody else.","wiki":"Diary","guide":null,"subs":["Journaling"]},
+{"name":"Book clubs","cat":"Community","r":[0,2,1,3,0,0],"m":[2,3,0,1],"tags":"Vg1c","blurb":"Read alone, argue together.","wiki":"Book discussion club","guide":["LitLovers","https://www.litlovers.com/"],"subs":["bookclub"]},
+{"name":"Tea","cat":"Food","r":[0,1,1,1,0,2],"m":[2,1,0,3],"tags":"Hs1c","blurb":"Steep, taste, take notes.","wiki":"Tea","guide":["Tea Epicure","https://teaepicure.com/"],"subs":["tea","GongFuTea"]},
+{"name":"Home espresso","cat":"Food","r":[2,2,0,0,0,3],"m":[2,0,2,1],"tags":"Hs3c","blurb":"Grams, seconds and one great shot.","wiki":"Espresso","guide":["Espresso Aficionados","https://espressoaf.com/"],"subs":["espresso","coffee"]},
+{"name":"Cocktail making","cat":"Food","r":[1,1,2,3,1,1],"m":[1,3,1,1],"tags":"Hg2c","blurb":"Balance a drink, with or without alcohol.","wiki":"Cocktail","guide":["Difford's Guide","https://www.diffordsguide.com/"],"subs":["cocktails"]},
+{"name":"Fermenting food","cat":"Food","r":[2,3,1,0,0,1],"m":[2,0,1,1],"tags":"Hs1c","blurb":"Kimchi, kraut and friendly microbes.","wiki":"Fermentation in food processing","guide":["Wild Fermentation","https://www.wildfermentation.com/"],"subs":["fermentation"]},
+{"name":"Barbecue & smoking","cat":"Food","r":[3,1,1,2,1,1],"m":[1,2,1,2],"tags":"Og3c","blurb":"Low, slow and popular with neighbors.","wiki":"Barbecue","guide":["AmazingRibs","https://amazingribs.com/"],"subs":["BBQ","smoking"]},
+{"name":"Cheese making","cat":"Food","r":[2,2,1,0,0,3],"m":[2,0,2,1],"tags":"Hs2c","blurb":"Milk, time and careful temperatures.","wiki":"Cheesemaking","guide":["New England Cheesemaking","https://cheesemaking.com/"],"subs":["cheesemaking"]},
+{"name":"Upcycling","cat":"Making","r":[3,0,3,0,1,0],"m":[1,0,2,1],"tags":"Hs1c","blurb":"Give the curbside find a second life.","wiki":"Upcycling","guide":["Instructables: Workshop","https://www.instructables.com/workshop/"],"subs":["upcycling"]},
+{"name":"Visible mending","cat":"Making","r":[2,0,2,0,0,2],"m":[0,0,1,3],"tags":"Hs1c","blurb":"Repair clothes and show it off.","wiki":"Visible mending","guide":null,"subs":["Visiblemending"]},
+{"name":"Robotics","cat":"Tech","r":[3,3,0,1,1,1],"m":[3,2,3,0],"tags":"Hb3c","blurb":"Build a machine that decides.","wiki":"Robotics","guide":["FIRST","https://www.firstinspires.org/"],"subs":["robotics"]},
+{"name":"FPV drones","cat":"Tech","r":[3,2,1,0,1,0],"m":[1,0,3,1],"tags":"Ob3c","blurb":"Fly like you're in the cockpit.","wiki":"First-person view (radio control)","guide":["Oscar Liang","https://oscarliang.com/"],"subs":["fpv"]},
+{"name":"Game design","cat":"Tech","r":[0,3,3,1,1,1],"m":[2,1,2,0],"tags":"Hb1c","blurb":"Make rules other people have fun with.","wiki":"Game design","guide":["Godot docs","https://docs.godotengine.org/en/stable/"],"subs":["gamedesign","tabletopgamedesign"]},
+{"name":"Data visualization","cat":"Tech","r":[0,3,2,0,0,3],"m":[3,0,2,0],"tags":"Hs1c","blurb":"Turn a spreadsheet into an argument.","wiki":"Data and information visualization","guide":["From Data to Viz","https://www.data-to-viz.com/"],"subs":["dataisbeautiful"]},
+{"name":"Local history","cat":"Learning","r":[0,3,0,1,0,2],"m":[3,1,0,1],"tags":"Vb1c","blurb":"Find out what stood on your corner.","wiki":"Local history","guide":["Amer. Assoc. for State & Local History","https://aaslh.org/"],"subs":["AskHistorians"]},
+{"name":"Philosophy","cat":"Learning","r":[0,3,1,1,0,0],"m":[3,1,0,1],"tags":"Hb1c","blurb":"Old questions, still open.","wiki":"Philosophy","guide":["Stanford Encyclopedia of Philosophy","https://plato.stanford.edu/"],"subs":["askphilosophy"]},
+{"name":"Community gardening","cat":"Community","r":[2,1,0,3,0,1],"m":[1,3,0,2],"tags":"Og1a","blurb":"Share a plot and the zucchini.","wiki":"Community gardening","guide":["American Community Gardening Assoc.","https://www.communitygarden.org/"],"subs":["gardening"]},
+{"name":"Coaching youth sports","cat":"Community","r":[2,0,0,3,3,1],"m":[1,3,2,0],"tags":"Og1a","blurb":"Teach the game and the teamwork.","wiki":"Coach (sport)","guide":["Positive Coaching Alliance","https://positivecoach.org/"],"subs":[]},
+{"name":"Fostering pets","cat":"Community","r":[2,0,0,3,0,1],"m":[0,2,0,2],"tags":"Hb2c","blurb":"A safe stop on the way to a home.","wiki":"Animal shelter","guide":["Best Friends Animal Society","https://bestfriends.org/"],"subs":[]},
+{"name":"Points & miles travel","cat":"Travel","r":[0,2,0,0,2,3],"m":[2,0,2,0],"tags":"Hs2c","blurb":"Optimize your way into a better seat.","wiki":"Frequent-flyer program","guide":["Frequent Miler","https://frequentmiler.com/"],"subs":["awardtravel"]},
+{"name":"Karaoke","cat":"Performing","r":[0,0,3,3,2,0],"m":[0,3,1,1],"tags":"Vg1c","blurb":"Three minutes of fame.","wiki":"Karaoke","guide":null,"subs":["karaoke"]},
+{"name":"Selling at craft fairs","cat":"Money","r":[1,0,2,2,3,1],"m":[1,2,2,0],"tags":"Vg2c","blurb":"Turn what you make into a small business.","wiki":"Craft fair","guide":["Etsy Seller Handbook","https://www.etsy.com/seller-handbook"],"subs":[]},
+{"name":"Community organizing","cat":"Community","r":[0,1,0,3,3,1],"m":[2,3,2,0],"tags":"Vg1c","blurb":"Rally people around something that matters.","wiki":"Community organizing","guide":["Community Tool Box","https://ctb.ku.edu/en"],"subs":[]},
+{"name":"LARP","cat":"Performing","r":[2,0,3,3,1,0],"m":[0,3,2,1],"tags":"Og2a","blurb":"Tabletop, but you're wearing the armor.","wiki":"Live action role-playing","guide":["Nordic Larp","https://nordiclarp.org/"],"subs":["LARP"]},
+{"name":"Model rocketry","cat":"Tech","r":[3,3,0,0,0,1],"m":[2,1,2,0],"tags":"Ob2c","blurb":"Countdowns in a field.","wiki":"Model rocket","guide":["National Association of Rocketry","https://www.nar.org/"],"subs":["modelrocketry"]},
+{"name":"Voice acting","cat":"Performing","r":[0,0,3,1,2,0],"m":[1,1,2,0],"tags":"Hs2c","blurb":"Every character, one microphone.","wiki":"Voice acting","guide":["I Want to Be a Voice Actor","https://www.iwanttobeavoiceactor.com/"],"subs":["VoiceActing"]},
+{"name":"Watch collecting","cat":"Collecting","r":[2,2,0,0,1,3],"m":[2,0,1,1],"tags":"Hs3c","blurb":"Tiny gears and strong opinions.","wiki":"Watch","guide":["The Naked Watchmaker","https://www.thenakedwatchmaker.com/"],"subs":["Watches"]},
+{"name":"Trainspotting","cat":"Collecting","r":[1,1,0,0,0,3],"m":[2,1,0,2],"tags":"Ob1c","blurb":"Timetables, sightings and logs.","wiki":"Railfan","guide":null,"subs":["trains"]}]};
+const T=[["R","Realistic","Hands-on, physical, outdoors"],["I","Investigative","Curious, analytical, science-minded"],["A","Artistic","Creative, expressive, original"],["S","Social","Helping, teaching, connecting"],["E","Enterprising","Leading, persuading, competing"],["C","Conventional","Organized, precise, systematic"]];
+const Q=[
+["R","Fixing a squeaky door or a broken bike"],["I","Figuring out why something works the way it does"],["A","Making art, music or writing nobody asked for"],["S","Teaching a friend a new skill"],["E","Organizing a group trip or event"],["C","Keeping a collection neatly sorted and catalogued"],
+["R","Spending a whole day outdoors"],["I","Reading about a science topic just for fun"],["A","Putting your own style on your clothes or room"],["S","Joining a club mainly for the people"],["E","Persuading people to try your idea"],["C","Following a recipe or pattern exactly"],
+["R","Building something from wood, metal or parts"],["I","Cracking a tricky logic puzzle"],["A","Performing or showing your work to an audience"],["S","Volunteering at a community event"],["E","Competing to win, not just to play"],["C","Tracking stats, budgets or progress in a spreadsheet"],
+["R","Training your body for a physical challenge"],["I","Identifying the plants, birds or rocks you spot"],["A","Dreaming up stories, characters or worlds"],["S","Talking through a friend's problem with them"],["E","Starting a side hustle or selling things you made"],["C","Drilling a routine until it's precise"]];
+/* Second model: the four reasons people take up leisure activities (after Beard & Ragheb, 1983). Items are original. */
+const W=[["Learn","learning something"],["People","being with people"],["Challenge","a challenge"],["Unwind","unwinding"]];
+const MQ=[[0,"Learning things I didn't know"],[1,"Time with friends or family"],[2,"Getting better at something hard"],[3,"Switching off after a long day"],[0,"Going down a rabbit hole"],[1,"Meeting new people"],[2,"Testing myself against a goal or rival"],[3,"Quiet time away from demands"]];
+const ML=["Not at all","A little","Some","A lot","A must"];
+const L=["Hate it","Meh","Okay","Like it","Love it"];
+const SAMPLE=[4,5,2,3,2,4,4,5,2,2,1,4,5,4,1,3,2,4,3,5,3,3,2,3];
+const K="hff-answers-v1",KP="hff-prefs-v1";
+let A=new Array(24).fill(0),limit=8;
+try{const s=JSON.parse(localStorage.getItem(K));if(Array.isArray(s)&&s.length===24)A=s}catch(e){}
+const F={mode:"balanced",fplace:"",fwho:"",fcost:"",fpace:""};
+let mot=new Array(8).fill(0),tie={},rated={},blind=[],pid="";
+const KR="hff-review-v1";
+const FORM={url:"https://docs.google.com/forms/d/e/1FAIpQLScb2mWj67Qk5Zuia4b0VZ8fkyshga_IrA6wGKwAc-htMc7ZEw/",entry:""};
+try{const p=JSON.parse(localStorage.getItem(KP));if(p){Object.assign(F,p.F);tie=p.tie||{};if(Array.isArray(p.mot)&&p.mot.length===8)mot=p.mot;rated=p.rated||{};blind=(p.blind||[]).filter(n=>D.hobbies.some(h=>h.name===n));pid=p.pid||""}}catch(e){}
+function savePrefs(){try{localStorage.setItem(KP,JSON.stringify({F,mot,tie,rated,blind,pid}))}catch(e){}}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const col=t=>`var(--${t})`;
+
+$("qs").innerHTML=Q.map(([t,txt],i)=>`<li><div class="t"><span class="dot" style="background:${col(t)}"></span><span id="ql${i}">${txt}</span></div><div class="scale" role="group" aria-labelledby="ql${i}">${L.map((l,v)=>`<button type="button" id="q${i}v${v+1}" data-i="${i}" data-v="${v+1}" aria-pressed="false">${l}</button>`).join("")}</div></li>`).join("");
+
+$("ms").innerHTML=MQ.map(([,t],i)=>`<li><div class="t"><span id="ml${i}">${esc(t)}</span></div><div class="scale" role="group" aria-labelledby="ml${i}">${ML.map((l,v)=>`<button type="button" id="m${i}v${v+1}" data-m="${i}" data-v="${v+1}" aria-pressed="false">${l}</button>`).join("")}</div></li>`).join("");
+$("ms").addEventListener("click",e=>{const b=e.target.closest("button[data-m]");if(!b)return;const i=+b.dataset.m,v=+b.dataset.v;mot[i]=mot[i]===v?0:v;savePrefs();render()});
+function answered(){return A.filter(Boolean).length}
+const LAM={focused:0,balanced:1,adventurous:2.2};
+/* Type scores: each type's mean is pulled one "average answer" toward the person's overall mean,
+   so one strong rating can't dominate; a type with no answers sits at the overall mean. */
+const PAIRS={RI:["Repair the broken lamp","Work out why it keeps breaking"],RA:["Build a sturdy shelf","Paint a mural"],RS:["Spend the day clearing a trail","Spend the day helping at a food drive"],RE:["Fix up an old bike","Sell the bike for a profit"],RC:["Dig the garden beds","Plan the garden on graph paper"],IA:["Learn how music works","Write a song"],IS:["Read up on a topic","Talk it over with friends"],IE:["Research the best option","Win the group over to it"],IC:["Explore a question with no clear answer","Finish a job with clear steps"],AS:["Make the costumes","Welcome the guests"],AE:["Design the poster","Run the event"],AC:["Decorate a room on instinct","Organize it top to bottom"],SE:["Coach a beginner","Captain the team"],SC:["Host game night","Keep the scores and stats"],EC:["Pitch a new idea","Build the schedule and budget"]};
+/* The 60 ways to link all six types in one ring: each ring is six pairs, every type in exactly two, all types connected. */
+const RINGS=[];(function go(path,left){if(!left.length){if(path[1]<path[5])RINGS.push(path.map((t,i)=>{const n=path[(i+1)%6];return PAIRS[t+n]?t+n:n+t}));return}left.forEach((t,i)=>go([...path,t],left.filter((_,j)=>j!==i)))})(["R"],["I","A","S","E","C"]);
+/* Tiebreakers appear once all 24 are answered and the profile is not already distinct, using the ring whose pairs are closest. */
+function tiePairs(ans){if(ans.some(a=>!a))return[];const p=profile(ans,{});if(p.clear>=.75)return[];
+ const d=Object.fromEntries(T.map((t,k)=>[t[0],p.d[k]])),cost=r=>r.reduce((a,k)=>a+Math.abs(d[k[0]]-d[k[1]]),0);
+ return RINGS.reduce((a,b)=>cost(b)<cost(a)-1e-9?b:a)}
+function profile(ans,ties=tie){const all=ans.filter(Boolean),mu=all.length?all.reduce((a,b)=>a+b,0)/all.length:3;
+ const u=T.map(([t])=>{const v=ans.filter((a,i)=>a&&Q[i][0]===t);return(v.reduce((a,b)=>a+b,0)+mu)/(v.length+1)});
+ if(Object.keys(ties).length)for(const k of tiePairs(ans)){const w=ties[k];if(w)for(const c of k)u[T.findIndex(t=>t[0]===c)]+=c===w?.25:-.25}
+ const m=u.reduce((a,b)=>a+b,0)/6,d=u.map(x=>x-m),sd=Math.sqrt(d.reduce((a,x)=>a+x*x,0)/6);
+ return{d,sd,mean:m,clear:Math.min(1,sd/.85)}}
+/* Fit blends two questions, weighted by how distinct the profile is:
+   same shape? (matters for distinct profiles) and close overall? (favours all-round hobbies for even profiles). */
+function fitOf(p,r){const m=r.reduce((a,b)=>a+b,0)/r.length;let dot=0,nu=0,nh=0,dist=0;
+ r.forEach((x,k)=>{const y=x-m,z=p.d[k];dot+=z*y;nu+=z*z;nh+=y*y;dist+=(z-y)**2});
+ const shape=nu&&nh?.5+.5*dot/Math.sqrt(nu*nh):.5,near=Math.max(0,1-Math.sqrt(dist/r.length)/2.6);
+ return p.clear*shape+(1-p.clear)*near}
+/* Motive scores use the same pull toward the person's average. Null until at least four of the eight are answered. */
+function motives(){const all=mot.filter(Boolean);if(all.length<4)return null;const mu=all.reduce((a,b)=>a+b,0)/all.length;
+ const u=W.map((_,k)=>{const v=mot.filter((a,i)=>a&&MQ[i][0]===k);return(v.reduce((a,b)=>a+b,0)+mu)/(v.length+1)}),m=u.reduce((a,b)=>a+b,0)/4,d=u.map(x=>x-m),sd=Math.sqrt(d.reduce((a,x)=>a+x*x,0)/4);
+ return{d,sd,clear:Math.min(1,sd/.85)}}
+/* Overall fit: interests 70%, motives 30%. The split is a judgement call; the review panel tests whether motives earn it. */
+const MW=.3;
+function scorer(){const p=profile(A),w=motives();return h=>{const i=fitOf(p,h.r);return{f:w?(1-MW)*i+MW*fitOf(w,h.m):i,i}}}
+const lead=r=>{const m=Math.max(...r);return T.map(t=>t[0]).filter((_,k)=>r[k]===m)};
+/* Greedy pick: each repeat of a family or lead type already in the list costs a hobby some score. */
+function pick(list,n,p,mode){const pool=list.slice(),out=[],fam={},ty={},lam=LAM[mode]*(.9+.5*(1-p.clear));
+ while(out.length<n&&pool.length){let bi=0,bv=-9;pool.forEach((x,i)=>{const l=lead(x.h.r);
+   const v=x.f-lam*(.045*(fam[x.h.cat]||0)+.03*l.reduce((a,t)=>a+(ty[t]||0),0)/l.length);if(v>bv){bv=v;bi=i}});
+  const x=pool.splice(bi,1)[0];out.push(x);fam[x.h.cat]=(fam[x.h.cat]||0)+1;lead(x.h.r).forEach(t=>ty[t]=(ty[t]||0)+1)}
+ return out}
+
+const svg=$("hex");
+function drawHex(){
+ const w=svg.clientWidth,h=svg.clientHeight;if(!w)return;
+ svg.setAttribute("viewBox",`0 0 ${w} ${h}`);
+ const fs=w<380?12:14,cx=w/2,cy=h/2,R=Math.max(40,Math.min(h/2-30,(w/2-fs*7.5)/0.87)),p=profile(A),s=T.map(([t],k)=>Q.some((q,i)=>q[0]===t&&A[i])?p.d[k]+p.mean:0),n=answered();
+ const pt=(k,r)=>{const a=-Math.PI/2+k*Math.PI/3;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]};
+ const ring=f=>T.map((t,k)=>pt(k,R*f).join(",")).join(" ");
+ let g=[0.25,0.5,0.75,1].map(f=>`<polygon points="${ring(f)}" fill="none" stroke="rgba(255,255,255,${f===1?.55:.22})" stroke-width="${f===1?2:1}"/>`).join("");
+ g+=T.map((t,k)=>{const[x,y]=pt(k,R);return`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="rgba(255,255,255,.18)"/>`}).join("");
+ const vals=s.map(v=>v?(v-1)/4:0);
+ if(n){g+=`<polygon points="${vals.map((v,k)=>pt(k,R*Math.max(v,.04)).join(",")).join(" ")}" fill="rgba(255,106,43,.42)" stroke="#ff6a2b" stroke-width="3" stroke-linejoin="round"/>`;
+  g+=vals.map((v,k)=>{const[x,y]=pt(k,R*Math.max(v,.04));return`<circle cx="${x}" cy="${y}" r="6" fill="${getComputedStyle(document.documentElement).getPropertyValue("--"+T[k][0])}" stroke="#fff" stroke-width="2"/>`}).join("")}
+ g+=T.map((t,k)=>{const[x,y]=pt(k,R+14);const an=x>cx+5?"start":x<cx-5?"end":"middle";return`<text x="${x}" y="${y}" fill="#fff" font-family="Rubik,sans-serif" font-weight="700" font-size="${fs}" text-anchor="${an}" dominant-baseline="middle">${t[1]}</text>`}).join("");
+ svg.innerHTML=g;
+}
+const ro=new ResizeObserver(drawHex);ro.observe(svg);
+
+const WHERE={H:"At home",O:"Outdoors",V:"At a venue"},WHO={s:"Solo",g:"With people",b:"Solo or with people"},COST={1:"$",2:"$$",3:"$$$"};
+const ext=(url,text,c="")=>`<a${c&&` class="${c}"`} href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>`;
+const wikiUrl=w=>"https://en.wikipedia.org/wiki/"+encodeURIComponent(w.replace(/ /g,"_"));
+const subChips=(list,cap)=>list.slice(0,cap).map(s=>ext(`https://www.reddit.com/r/${encodeURIComponent(s)}/`,"r/"+s)).join("");
+const guideLinks=h=>`<div class="guide">${h.guide?ext(h.guide[1],"Start here: "+h.guide[0])+ext(wikiUrl(h.wiki),"Wikipedia"):ext(wikiUrl(h.wiki),"Start here: Wikipedia")}</div>`;
+const allows=h=>{const[w,c,m,e]=h.tags;return(!F.fplace||w===F.fplace)&&(!F.fwho||c===F.fwho||c==="b")&&(!F.fcost||m===F.fcost)&&(!F.fpace||e===F.fpace)};
+const scored=()=>{const sc=scorer();return D.hobbies.filter(allows).map(h=>({h,f:sc(h).f})).sort((a,b)=>b.f-a.f)};
+/* First 8, then the rest: each block is sorted by fit, so "Show more" never reshuffles the first ones. */
+function results(n=limit){const l=pick(scored(),n,profile(A),F.mode),by=(a,b)=>b.f-a.f;return l.slice(0,8).sort(by).concat(l.slice(8).sort(by))}
+/* Stretch picks: best options led by the person's three lowest types, one per family, not already listed. */
+function stretch(shown){const p=profile(A),low=T.map((t,k)=>[t[0],p.d[k]]).sort((a,b)=>a[1]-b[1]).slice(0,3).map(x=>x[0]),names=new Set(shown.map(x=>x.h.name)),fam=new Set(),out=[];
+ for(const x of scored()){const l=lead(x.h.r);if(names.has(x.h.name)||fam.has(x.h.cat)||l.length>1||!low.includes(l[0])||out.some(o=>lead(o.h.r)[0]===l[0]))continue;fam.add(x.h.cat);out.push(x);if(out.length===3)break}
+ return out}
+/* A rating is kept with the fit it had at that moment. src: c = match card, s = stretch card, b = blind check. */
+const RATE=["No","Maybe","Yes","Already do it"];
+const rateRow=(h,src)=>{const r=rated[src+"|"+h.name];return`<div class="rate" role="group" aria-label="Rate ${esc(h.name)}"><span>${src==="b"?"Does this appeal to you?":"Did you like this pick?"}</span><div>${RATE.slice(0,3).map((l,v)=>`<button type="button" data-rate="${src}|${esc(h.name)}|${v}" aria-pressed="${!!r&&Math.min(r.v,2)===v}">${l}</button>`).join("")}</div></div>`};
+function card({h,f},src){const pct=Math.round(f*100),[w,c,m,e]=h.tags,nm=esc(h.name);
+ return`<article class="hob"><div class="top"><h3>${nm}</h3><span class="fit">${pct}%</span></div><div class="meta">${h.cat} · ${WHERE[w]} · ${WHO[c]} · ${COST[m]}</div><div class="bar"><i style="width:${pct}%"></i></div><p style="margin:0 0 4px">${esc(h.blurb)}</p>${guideLinks(h)}<div class="chips">${subChips(h.subs,3)}</div>${rateRow(h,src)}</article>`}
+
+function render(){
+ const n=answered(),p=profile(A);renderTies();renderCheck();$("sample").hidden=n>0;
+ Q.forEach((q,i)=>{for(let v=1;v<=5;v++)$(`q${i}v${v}`).setAttribute("aria-pressed",A[i]===v)});
+ $("count").textContent=`${n} of 24`;$("bar").style.width=(n/24*100)+"%";
+ for(let i=0;i<8;i++)for(let v=1;v<=5;v++)$(`m${i}v${v}`).setAttribute("aria-pressed",mot[i]===v);
+ $("wcount").textContent=`${mot.filter(Boolean).length} of 8`;
+ drawHex();
+ const ready=n>=6;$("selfsend").hidden=$("showall").hidden=$("filters").hidden=!ready;
+ if(!ready){$("code").textContent="Answer a few questions to see your shape";
+  $("profile").innerHTML=`<p class="note">Your matches appear after 6 answers and sharpen as you go. Try to answer at least two items in each color.</p>`;
+  $("res").innerHTML=$("extra").innerHTML="";return}
+ const order=T.map((t,k)=>({t,d:p.d[k]})).sort((a,b)=>b.d-a.d),even=p.clear<.4;
+ $("code").textContent=(even?"All-round profile":`Your Holland code: ${order.slice(0,3).map(x=>x.t[0]).join("")}`)+(n<24?" (so far)":"");
+ $("profile").innerHTML=p.sd<.05?`<p class="note">You rated all six types about the same, so these are all-rounders. The filters below will narrow things down${tiePairs(A).some(k=>!tie[k])?`, and so will the <a href="#ties">this-or-that questions</a>`:""}.</p>`
+  :`<div class="types">${order.slice(0,3).filter(x=>x.d>.02).map(({t})=>`<div style="border-top:4px solid ${col(t[0])}"><b>${t[1]}</b><small>${t[2]}</small></div>`).join("")}</div>`+(even?`<p class="note" style="margin:10px 0 0">Your interests are fairly even, with only a slight lean to the types above. Your picks are spread wider to match.${tiePairs(A).some(k=>!tie[k])?` <a href="#ties">Answer the this-or-that questions</a> to sharpen them.`:""}</p>`:"");
+ const w=motives(),wants=w?W.map((x,k)=>({n:x[1],d:w.d[k]})).filter(x=>x.d>.15).sort((a,b)=>b.d-a.d).slice(0,2).map(x=>x.n):[];
+ $("profile").innerHTML+=wants.length?`<p class="note" style="margin:10px 0 0">What you want most from a hobby: ${wants.join(" and ")}.</p>`:w?"":`<p class="note" style="margin:10px 0 0">These use your interests only. <a href="#why">Say what you want from a hobby</a> to bring that in too.</p>`;
+ const r=results();
+ $("res").innerHTML=r.length?r.map(x=>card(x,"c")).join(""):`<p class="note">No hobbies fit all of those filters. Try loosening one.</p>`;
+ $("showall").hidden=r.length<8;$("showall").textContent=limit>8?"Show fewer matches":"Show more matches";
+ setLinks();const st=stretch(r);
+ $("extra").innerHTML=st.length?`<h3>Outside your usual lane</h3><p class="note" style="margin:4px 0 10px">The best options led by the types you scored lowest on.</p><div class="res">${st.map(x=>card(x,"s")).join("")}</div>`:"";
+}
+
+function renderTies(){const ps=tiePairs(A);$("ties").hidden=!ps.length;
+ if(ps.length)$("tnote").textContent=`Some of your interest types are nearly tied. In each row, tap the one you'd rather do. ${ps.filter(k=>tie[k]).length} of ${ps.length} answered.`;
+ $("tq").innerHTML=ps.map(k=>`<div class="pair${tie[k]?" done":""}" role="group" aria-label="Pick one: ${PAIRS[k].join(" or ")}">${[0,1].map(i=>`<button type="button" data-tie="${k}|${k[i]}" aria-pressed="${tie[k]===k[i]}">${PAIRS[k][i]}</button>`).join("<b>or</b>")}</div>`).join("")}
+/* Blind set: two hobbies drawn at random from each fifth of the fit range, then shuffled. Skips hobbies already on screen with a score. */
+function drawBlind(){const r=results(),seen=new Set(r.concat(stretch(r)).map(x=>x.h.name)),sc=scorer(),l=D.hobbies.filter(h=>!seen.has(h.name)).map(h=>({h,f:sc(h).f})).sort((a,b)=>b.f-a.f),out=[],sh=a=>{for(let i=a.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[a[i],a[k]]=[a[k],a[i]]}return a};
+ for(let q=0;q<5;q++)out.push(...sh(l.slice(Math.floor(q*l.length/5),Math.floor((q+1)*l.length/5))).slice(0,2));return sh(out).map(x=>x.h.name)}
+function renderCheck(){const full=answered()===24&&mot.every(Boolean),nb=blind.filter(n=>rated["b|"+n]).length,tot=Object.keys(rated).length;
+ $("blindgo").hidden=blind.length>0;$("blindgo").disabled=!full;
+ $("blindnote").textContent=blind.length?`${nb} of ${blind.length} rated`:full?"":"Finish the 24 activities and the 8 questions on what you want first.";
+ $("blind").innerHTML=blind.map(n=>D.hobbies.find(h=>h.name===n)).map(h=>`<article class="hob"><h3>${esc(h.name)}</h3><p>${esc(h.blurb)}</p>${rateRow(h,"b")}</article>`).join("");
+ $("sendbox").hidden=!tot;$("sendnote").textContent=`${tot} rating${tot===1?"":"s"} so far. ${FORM.entry?"":"This copies a code and opens a short form. Paste the code in and tap Submit. "}It sends your quiz answers and ratings to Matt, not your name. Nothing is sent unless you tap the button.`}
+function setRate(key){const[src,name,v]=key.split("|"),k=src+"|"+name;
+ if(rated[k]&&rated[k].v===+v)delete rated[k];
+ else{const h=D.hobbies.find(h=>h.name===name);const x=scorer()(h);rated[k]={v:+v,f:Math.round(x.f*100),i:Math.round(x.i*100)}}
+ if(!pid)pid=Math.random().toString(36).slice(2,8)}
+/* Every tap on a tiebreaker or rating goes through here; focus returns to the same button after the redraw. */
+document.addEventListener("click",e=>{const b=e.target.closest("[data-rate],[data-tie]");if(!b)return;const key=b.dataset.rate?"rate":"tie",val=b.dataset[key];
+ if(key==="rate")setRate(val);else{const[k,w]=val.split("|");if(tie[k]===w)delete tie[k];else tie[k]=w}
+ savePrefs();render();[...document.querySelectorAll(`[data-${key}]`)].find(x=>x.dataset[key]===val)?.focus({preventScroll:true})});
+$("blindgo").onclick=()=>{blind=drawBlind();savePrefs();render();$("blind").querySelector("button").focus({preventScroll:true})};
+const pack=()=>"HFF1:"+btoa(unescape(encodeURIComponent(JSON.stringify({id:pid,a:A.join(""),d:profile(A).d.map(x=>+x.toFixed(2)),w:(motives()||{d:[]}).d.map(x=>+x.toFixed(2)),r:Object.entries(rated).map(([k,r])=>{const[s,n]=k.split("|");return[n,r.v,r.f,s,num(r.i)?r.i:null]})}))));
+/* Ratings go to a Google Form that feeds a response sheet. With FORM.entry (the field's "entry.NNN" id from a pre-filled link)
+   one tap posts them. Without it, the code is copied and the form opens for the person to paste into. */
+$("openform").href=FORM.url+"viewform";
+$("send").onclick=async()=>{const code=pack(),b=$("send"),say=t=>$("sent").textContent=t;
+ if(FORM.entry){b.disabled=true;say("Sending…");
+  try{await fetch(FORM.url+"formResponse",{method:"POST",mode:"no-cors",body:new URLSearchParams({[FORM.entry]:code})});say("Sent. Thank you! If you rate more later, send again and it replaces this one.")}
+  catch(e){say("That didn't go through. Check your connection and try again.")}
+  b.disabled=false;return}
+ $("openform").hidden=false;window.open(FORM.url+"viewform","_blank","noopener");
+ try{await navigator.clipboard.writeText(code);say("Code copied. Paste it into the form and tap Submit. If the form didn't open, use the button above.");$("sendtext").hidden=true}
+ catch(e){$("sendtext").hidden=false;$("sendtext").value=code;say("Copy the code below, then paste it into the form and tap Submit.")}};
+
+/* Review panel */
+let rev={people:{},draft:""};try{const r=JSON.parse(localStorage.getItem(KR));if(r&&r.people)rev=r}catch(e){}
+const saveRev=()=>{try{localStorage.setItem(KR,JSON.stringify(rev))}catch(e){}};
+const num=x=>typeof x==="number"&&isFinite(x);
+function unpack(text){let ok=0,bad=0;for(const m of text.matchAll(/HFF1:([A-Za-z0-9+/=]+)/g)){try{const o=JSON.parse(decodeURIComponent(escape(atob(m[1]))));
+  const r=o.r.filter(x=>typeof x[0]==="string"&&[0,1,2,3].includes(x[1])&&num(x[2])&&["c","s","b"].includes(x[3]));if(!/^[a-z0-9]{1,8}$/.test(o.id)||!r.length)throw 0;
+  rev.people[o.id]={a:String(o.a).replace(/\D/g,"").slice(0,24),d:(o.d||[]).filter(num).slice(0,6),w:(o.w||[]).filter(num).slice(0,4),r};ok++}catch(e){bad++}}
+ return[ok,bad]}
+function corr(xs,ys){const n=xs.length,a=xs.reduce((p,c)=>p+c,0)/n,b=ys.reduce((p,c)=>p+c,0)/n;let q=0,u=0,v=0;xs.forEach((x,i)=>{q+=(x-a)*(ys[i]-b);u+=(x-a)**2;v+=(ys[i]-b)**2});return u&&v?q/Math.sqrt(u*v):null}
+function renderReport(){const P=Object.values(rev.people),all=P.flatMap(p=>p.r);$("tsv").hidden=$("clearp").hidden=!P.length;if(!P.length){$("report").innerHTML="";return}
+ const bands=l=>[["80 and up",80,101],["60 to 79",60,80],["Under 60",0,60]].map(([n,a,b])=>{const x=l.filter(r=>r[2]>=a&&r[2]<b),y=x.filter(r=>r[1]>1).length,pc=x.length?Math.round(100*y/x.length):0;return`<div class="lik"><span>${n}</span><div class="bar"><i style="width:${pc}%"></i></div><span>${x.length?`${pc}% (${y} of ${x.length})`:"No ratings"}</span></div>`}).join("");
+ const bl=all.filter(r=>r[3]==="b"),within=(col,ok)=>{const c=P.map(p=>p.r.filter(r=>r[3]==="b"&&ok(r))).filter(r=>r.length>=5).map(r=>corr(r.map(x=>x[col]),r.map(x=>Math.min(x[1],2)))).filter(x=>x!==null);return{n:c.length,r:c.length?c.reduce((a,b)=>a+b,0)/c.length:null}},rs=within(2,()=>true),avg=rs.r,both=r=>num(r[4]),r2=within(2,both),r1=within(4,both);
+ const H={};all.forEach(r=>{const h=H[r[0]]=H[r[0]]||{n:0,gap:0};h.n++;h.gap+=(r[1]>1?100:r[1]*50)-r[2]});
+ const off=Object.entries(H).filter(x=>x[1].n>1).map(([n,h])=>[n,h.gap/h.n,h.n]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).filter(x=>Math.abs(x[1])>=25).slice(0,8);
+ $("report").innerHTML=`<h3>${P.length} ${P.length===1?"person":"people"}, ${all.length} ratings</h3>
+ <h3>Liked, by fit score: blind check</h3>${bands(bl)}<p class="note">Liked means a Yes. If the matching works, the bars shrink from top to bottom.${avg===null?"":` Average correlation between fit and rating within each person: ${avg.toFixed(2)} (${rs.n} ${rs.n===1?"person":"people"}).`}${bl.length<100?` With ${bl.length} blind ratings this is an early read, not a result.`:""}</p>
+ ${r1.r!==null&&r2.r!==null?`<h3>Do motives help?</h3><p>Correlation with blind ratings, averaged within each person:<br>Interests only: ${r1.r.toFixed(2)}<br>Interests plus motives: ${r2.r.toFixed(2)}</p><p class="note">If the second number isn't higher once you have ten or more people, the eight extra questions aren't earning their place.</p>`:""}
+ <h3>Liked, by fit score: match cards</h3>${bands(all.filter(r=>r[3]!=="b"))}<p class="note">These people saw the score first, so expect this to look better than the blind check.</p>
+ ${off.length?`<h3>Hobby ratings to revisit</h3><p>${off.map(([n,g,c])=>`${esc(n)}: liked ${g>0?"more":"less"} than predicted (${c} ratings)`).join("<br>")}</p>`:""}`}
+$("paste").value=rev.draft||"";$("paste").addEventListener("input",()=>{rev.draft=$("paste").value;saveRev()});
+$("addp").onclick=()=>{const[ok,bad]=unpack($("paste").value);$("pnote").textContent=ok?`Added ${ok}.${bad?` ${bad} could not be read.`:""}`:"No complete code found. Codes start with HFF1.";if(ok&&!bad){$("paste").value="";rev.draft=""}saveRev();renderReport()};
+$("tsv").onclick=async()=>{const rows=[["person","hobby","fit","fit_interests_only","rating","rating_label","source",...T.map(t=>t[1]),...W.map(w=>w[0])]];Object.entries(rev.people).forEach(([id,p])=>p.r.forEach(r=>rows.push([id,/^[=+\-@]/.test(r[0])?"'"+r[0]:r[0].replace(/[\t\n\r]/g," "),r[2],num(r[4])?r[4]:"",r[1],RATE[r[1]],{c:"match",s:"stretch",b:"blind"}[r[3]],...[0,1,2,3,4,5].map(k=>p.d[k]??""),...[0,1,2,3].map(k=>(p.w||[])[k]??"")])));
+ try{await navigator.clipboard.writeText(rows.map(r=>r.join("\t")).join("\n"));$("pnote").textContent=`Copied ${rows.length-1} rows.`}catch(e){$("pnote").textContent="Copying was blocked here."}};
+const twice=(b,label,go)=>{const t=b.textContent;let h;b.addEventListener("click",()=>{if(h){clearTimeout(h);h=0;b.textContent=t;go()}else{b.textContent=label;h=setTimeout(()=>{h=0;b.textContent=t},4000)}})};
+twice($("clearp"),"Tap again to clear",()=>{rev={people:{},draft:""};$("paste").value="";$("pnote").textContent="";saveRev();renderReport()});
+
+$("filters").addEventListener("change",e=>{F[e.target.id]=e.target.value;limit=8;savePrefs();render()});
+$("qs").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;const i=+b.dataset.i,v=+b.dataset.v;A[i]=A[i]===v?0:v;save();render()});
+function save(){try{localStorage.setItem(K,JSON.stringify(A))}catch(e){}}
+twice($("reset"),"Tap again to erase everything",()=>{A=new Array(24).fill(0);limit=8;mot=new Array(8).fill(0);tie={};rated={};blind=[];pid="";save();savePrefs();render()});
+$("sample").onclick=()=>{A=SAMPLE.slice();mot=[5,2,4,3,5,2,3,4];savePrefs();save();render()};
+$("showall").onclick=()=>{limit=limit>8?8:20;render()};
+function message(cap=99){const line=h=>`${h.name}: ${h.guide?h.guide[1]:wikiUrl(h.wiki)}`,top=results().slice(0,8),names=new Set(top.map(x=>x.h.name));
+ const yes=[...new Set(Object.entries(rated).filter(x=>x[1].v>1).map(x=>x[0].split("|")[1]))].filter(n=>!names.has(n)).map(n=>D.hobbies.find(h=>h.name===n)).filter(Boolean);
+ return`My results from Your Next Hobby\n${$("code").textContent}\n\nTop matches\n${top.map(x=>`${Math.round(x.f*100)}% ${line(x.h)}`).join("\n")}`+(yes.length?`\n\nI also said yes to\n${yes.slice(0,cap).map(line).join("\n")}${yes.length>cap?`\nand ${yes.length-cap} more`:""}`:"")}
+/* Capped so the prefilled links stay short enough for mail and text apps. */
+function setLinks(){const m=message(8);$("mail").href="mailto:?subject=My%20hobby%20matches&body="+encodeURIComponent(m.replace(/\n/g,"\r\n"));$("sms").href="sms:?&body="+encodeURIComponent(m)}
+$("copy").onclick=async()=>{const t=$("copytext");try{await navigator.clipboard.writeText(message());$("copied").textContent="Copied.";t.hidden=true}catch(e){t.hidden=false;t.value=message();t.focus();t.select();$("copied").textContent="Copying was blocked here. Hold the text below to select and copy it."}};
+
+const groups=D.hobbies;
+function renderDir(){
+ const q=$("find").value.trim().toLowerCase();let shown=0;
+ const item=g=>{const hit=!q||`${g.name} ${g.cat} ${g.tags?WHERE[g.tags[0]]:""}`.toLowerCase().includes(q);if(!hit&&!g.subs.some(s=>s.toLowerCase().includes(q)))return"";shown++;
+  return`<div><h3>${esc(g.name)}</h3>${guideLinks(g)}<div class="chips">${subChips(g.subs,6)}</div></div>`};
+ $("dir").innerHTML=[...new Set(groups.map(g=>g.cat))].sort().map(c=>{const l=groups.filter(g=>g.cat===c).sort((a,b)=>a.name.localeCompare(b.name)).map(item).filter(Boolean);
+  return l.length?`<details${q?" open":""}><summary>${c} <span class="note">${l.length}</span></summary><div class="dirlist">${l.join("")}</div></details>`:""}).join("")||`<p class="note">Nothing matches “${esc(q)}”.</p>`;
+ $("dircount").textContent=q?`${shown} match${shown===1?"":"es"}`:`${D.hobbies.length} hobbies. Open a category or search.`;
+}
+$("find").addEventListener("input",renderDir);
+for(const k in F){$(k).value=F[k];if($(k).selectedIndex<0){$(k).selectedIndex=0;F[k]=$(k).value}}
+render();renderDir();renderReport();
+}
+</script>
+</body>
+</html>
