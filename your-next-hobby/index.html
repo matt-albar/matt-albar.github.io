@@ -432,7 +432,7 @@ try{const s=JSON.parse(localStorage.getItem(K));if(Array.isArray(s)&&s.length===
 const F={mode:"balanced",fplace:"",fwho:"",fcost:"",fpace:""};
 let mot=new Array(8).fill(0),tie={},rated={},blind=[],pid="";
 const KR="hff-review-v1";
-const FORM={url:"https://docs.google.com/forms/d/e/1FAIpQLScb2mWj67Qk5Zuia4b0VZ8fkyshga_IrA6wGKwAc-htMc7ZEw/",entry:""};
+const FORM={url:"https://docs.google.com/forms/d/e/1FAIpQLScb2mWj67Qk5Zuia4b0VZ8fkyshga_IrA6wGKwAc-htMc7ZEw/",entry:"entry.784088457"};
 try{const p=JSON.parse(localStorage.getItem(KP));if(p){Object.assign(F,p.F);tie=p.tie||{};if(Array.isArray(p.mot)&&p.mot.length===8)mot=p.mot;rated=p.rated||{};blind=(p.blind||[]).filter(n=>D.hobbies.some(h=>h.name===n));pid=p.pid||""}}catch(e){}
 function savePrefs(){try{localStorage.setItem(KP,JSON.stringify({F,mot,tie,rated,blind,pid}))}catch(e){}}
 const $=id=>document.getElementById(id);
