@@ -102,6 +102,8 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .types small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
 section.dir{background:var(--card)}
 .dirbar{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.who{display:grid;gap:6px;max-width:320px;margin-bottom:14px;font-size:14px;font-weight:500;color:var(--mute)}
+.who input{font:16px Inter,sans-serif;min-height:44px;width:100%;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
 input[type=search]{font:16px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);flex:1 1 260px}
 .dirlist{columns:3 240px;column-gap:28px}
 .dirlist div{break-inside:avoid;margin-bottom:14px}
@@ -195,6 +197,7 @@ footer{font-size:14px;color:var(--mute)}
   <div id="sendbox" hidden>
    <h3>Send your ratings back</h3>
    <p class="note" id="sendnote"></p>
+   <label class="who" for="who">Your name (optional)<input type="text" id="who" maxlength="40" autocomplete="given-name"></label>
    <div class="row"><button class="btn pri" id="send" type="button">Send my ratings</button><a class="btn" id="openform" target="_blank" rel="noopener" hidden>Open the form</a></div>
    <p class="note" id="sent" role="status"></p>
    <textarea id="sendtext" readonly aria-label="Your ratings to send" hidden></textarea>
@@ -430,11 +433,11 @@ const K="hff-answers-v1",KP="hff-prefs-v1";
 let A=new Array(24).fill(0),limit=8;
 try{const s=JSON.parse(localStorage.getItem(K));if(Array.isArray(s)&&s.length===24)A=s}catch(e){}
 const F={mode:"balanced",fplace:"",fwho:"",fcost:"",fpace:""};
-let mot=new Array(8).fill(0),tie={},rated={},blind=[],pid="";
+let mot=new Array(8).fill(0),tie={},rated={},blind=[],pid="",who="";
 const KR="hff-review-v1";
 const FORM={url:"https://docs.google.com/forms/d/e/1FAIpQLScb2mWj67Qk5Zuia4b0VZ8fkyshga_IrA6wGKwAc-htMc7ZEw/",entry:"entry.784088457"};
-try{const p=JSON.parse(localStorage.getItem(KP));if(p){Object.assign(F,p.F);tie=p.tie||{};if(Array.isArray(p.mot)&&p.mot.length===8)mot=p.mot;rated=p.rated||{};blind=(p.blind||[]).filter(n=>D.hobbies.some(h=>h.name===n));pid=p.pid||""}}catch(e){}
-function savePrefs(){try{localStorage.setItem(KP,JSON.stringify({F,mot,tie,rated,blind,pid}))}catch(e){}}
+try{const p=JSON.parse(localStorage.getItem(KP));if(p){Object.assign(F,p.F);tie=p.tie||{};if(Array.isArray(p.mot)&&p.mot.length===8)mot=p.mot;rated=p.rated||{};blind=(p.blind||[]).filter(n=>D.hobbies.some(h=>h.name===n));pid=p.pid||"";who=typeof p.who==="string"?p.who:""}}catch(e){}
+function savePrefs(){try{localStorage.setItem(KP,JSON.stringify({F,mot,tie,rated,blind,pid,who}))}catch(e){}}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const col=t=>`var(--${t})`;
@@ -550,7 +553,7 @@ function renderCheck(){const full=answered()===24&&mot.every(Boolean),nb=blind.f
  $("blindgo").hidden=blind.length>0;$("blindgo").disabled=!full;
  $("blindnote").textContent=blind.length?`${nb} of ${blind.length} rated`:full?"":"Finish the 24 activities and the 8 questions on what you want first.";
  $("blind").innerHTML=blind.map(n=>D.hobbies.find(h=>h.name===n)).map(h=>`<article class="hob"><h3>${esc(h.name)}</h3><p>${esc(h.blurb)}</p>${rateRow(h,"b")}</article>`).join("");
- $("sendbox").hidden=!tot;$("sendnote").textContent=`${tot} rating${tot===1?"":"s"} so far. ${FORM.entry?"":"This copies a code and opens a short form. Paste the code in and tap Submit. "}It sends your quiz answers and ratings to Matt, not your name. Nothing is sent unless you tap the button.`}
+ $("sendbox").hidden=!tot;$("sendnote").textContent=`${tot} rating${tot===1?"":"s"} so far. ${FORM.entry?"":"This copies a code and opens a short form. Paste the code in and tap Submit. "}It sends your quiz answers and ratings to Matt, plus your name if you add it. Nothing is sent unless you tap the button.`}
 function setRate(key){const[src,name,v]=key.split("|"),k=src+"|"+name;
  if(rated[k]&&rated[k].v===+v)delete rated[k];
  else{const h=D.hobbies.find(h=>h.name===name);const x=scorer()(h);rated[k]={v:+v,f:Math.round(x.f*100),i:Math.round(x.i*100)}}
@@ -560,7 +563,10 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-rate],[dat
  if(key==="rate")setRate(val);else{const[k,w]=val.split("|");if(tie[k]===w)delete tie[k];else tie[k]=w}
  savePrefs();render();[...document.querySelectorAll(`[data-${key}]`)].find(x=>x.dataset[key]===val)?.focus({preventScroll:true})});
 $("blindgo").onclick=()=>{blind=drawBlind();savePrefs();render();$("blind").querySelector("button").focus({preventScroll:true})};
-const pack=()=>"HFF1:"+btoa(unescape(encodeURIComponent(JSON.stringify({id:pid,a:A.join(""),d:profile(A).d.map(x=>+x.toFixed(2)),w:(motives()||{d:[]}).d.map(x=>+x.toFixed(2)),r:Object.entries(rated).map(([k,r])=>{const[s,n]=k.split("|");return[n,r.v,r.f,s,num(r.i)?r.i:null]})}))));
+/* The name goes in front of the code so it reads at a glance in the response sheet, and inside it for the review panel. */
+const cleanName=x=>String(x??"").replace(/[|\s]+/g," ").trim().slice(0,40);
+$("who").value=who;$("who").addEventListener("input",()=>{who=$("who").value;savePrefs()});
+const pack=()=>(cleanName(who)?`Name: ${cleanName(who)} | `:"")+"HFF1:"+btoa(unescape(encodeURIComponent(JSON.stringify({id:pid,n:cleanName(who),a:A.join(""),d:profile(A).d.map(x=>+x.toFixed(2)),w:(motives()||{d:[]}).d.map(x=>+x.toFixed(2)),r:Object.entries(rated).map(([k,r])=>{const[s,n]=k.split("|");return[n,r.v,r.f,s,num(r.i)?r.i:null]})}))));
 /* Ratings go to a Google Form that feeds a response sheet. With FORM.entry (the field's "entry.NNN" id from a pre-filled link)
    one tap posts them. Without it, the code is copied and the form opens for the person to paste into. */
 $("openform").href=FORM.url+"viewform";
@@ -579,7 +585,7 @@ const saveRev=()=>{try{localStorage.setItem(KR,JSON.stringify(rev))}catch(e){}};
 const num=x=>typeof x==="number"&&isFinite(x);
 function unpack(text){let ok=0,bad=0;for(const m of text.matchAll(/HFF1:([A-Za-z0-9+/=]+)/g)){try{const o=JSON.parse(decodeURIComponent(escape(atob(m[1]))));
   const r=o.r.filter(x=>typeof x[0]==="string"&&[0,1,2,3].includes(x[1])&&num(x[2])&&["c","s","b"].includes(x[3]));if(!/^[a-z0-9]{1,8}$/.test(o.id)||!r.length)throw 0;
-  rev.people[o.id]={a:String(o.a).replace(/\D/g,"").slice(0,24),d:(o.d||[]).filter(num).slice(0,6),w:(o.w||[]).filter(num).slice(0,4),r};ok++}catch(e){bad++}}
+  rev.people[o.id]={n:cleanName(o.n),a:String(o.a).replace(/\D/g,"").slice(0,24),d:(o.d||[]).filter(num).slice(0,6),w:(o.w||[]).filter(num).slice(0,4),r};ok++}catch(e){bad++}}
  return[ok,bad]}
 function corr(xs,ys){const n=xs.length,a=xs.reduce((p,c)=>p+c,0)/n,b=ys.reduce((p,c)=>p+c,0)/n;let q=0,u=0,v=0;xs.forEach((x,i)=>{q+=(x-a)*(ys[i]-b);u+=(x-a)**2;v+=(ys[i]-b)**2});return u&&v?q/Math.sqrt(u*v):null}
 function renderReport(){const P=Object.values(rev.people),all=P.flatMap(p=>p.r);$("tsv").hidden=$("clearp").hidden=!P.length;if(!P.length){$("report").innerHTML="";return}
@@ -587,14 +593,14 @@ function renderReport(){const P=Object.values(rev.people),all=P.flatMap(p=>p.r);
  const bl=all.filter(r=>r[3]==="b"),within=(col,ok)=>{const c=P.map(p=>p.r.filter(r=>r[3]==="b"&&ok(r))).filter(r=>r.length>=5).map(r=>corr(r.map(x=>x[col]),r.map(x=>Math.min(x[1],2)))).filter(x=>x!==null);return{n:c.length,r:c.length?c.reduce((a,b)=>a+b,0)/c.length:null}},rs=within(2,()=>true),avg=rs.r,both=r=>num(r[4]),r2=within(2,both),r1=within(4,both);
  const H={};all.forEach(r=>{const h=H[r[0]]=H[r[0]]||{n:0,gap:0};h.n++;h.gap+=(r[1]>1?100:r[1]*50)-r[2]});
  const off=Object.entries(H).filter(x=>x[1].n>1).map(([n,h])=>[n,h.gap/h.n,h.n]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).filter(x=>Math.abs(x[1])>=25).slice(0,8);
- $("report").innerHTML=`<h3>${P.length} ${P.length===1?"person":"people"}, ${all.length} ratings</h3>
+ $("report").innerHTML=`<h3>${P.length} ${P.length===1?"person":"people"}, ${all.length} ratings</h3><p>${Object.entries(rev.people).map(([id,p])=>`${esc(p.n||"No name")} (${p.n?"":esc(id)+", "}${p.r.length})`).join(", ")}</p>
  <h3>Liked, by fit score: blind check</h3>${bands(bl)}<p class="note">Liked means a Yes. If the matching works, the bars shrink from top to bottom.${avg===null?"":` Average correlation between fit and rating within each person: ${avg.toFixed(2)} (${rs.n} ${rs.n===1?"person":"people"}).`}${bl.length<100?` With ${bl.length} blind ratings this is an early read, not a result.`:""}</p>
  ${r1.r!==null&&r2.r!==null?`<h3>Do motives help?</h3><p>Correlation with blind ratings, averaged within each person:<br>Interests only: ${r1.r.toFixed(2)}<br>Interests plus motives: ${r2.r.toFixed(2)}</p><p class="note">If the second number isn't higher once you have ten or more people, the eight extra questions aren't earning their place.</p>`:""}
  <h3>Liked, by fit score: match cards</h3>${bands(all.filter(r=>r[3]!=="b"))}<p class="note">These people saw the score first, so expect this to look better than the blind check.</p>
  ${off.length?`<h3>Hobby ratings to revisit</h3><p>${off.map(([n,g,c])=>`${esc(n)}: liked ${g>0?"more":"less"} than predicted (${c} ratings)`).join("<br>")}</p>`:""}`}
 $("paste").value=rev.draft||"";$("paste").addEventListener("input",()=>{rev.draft=$("paste").value;saveRev()});
 $("addp").onclick=()=>{const[ok,bad]=unpack($("paste").value);$("pnote").textContent=ok?`Added ${ok}.${bad?` ${bad} could not be read.`:""}`:"No complete code found. Codes start with HFF1.";if(ok&&!bad){$("paste").value="";rev.draft=""}saveRev();renderReport()};
-$("tsv").onclick=async()=>{const rows=[["person","hobby","fit","fit_interests_only","rating","rating_label","source",...T.map(t=>t[1]),...W.map(w=>w[0])]];Object.entries(rev.people).forEach(([id,p])=>p.r.forEach(r=>rows.push([id,/^[=+\-@]/.test(r[0])?"'"+r[0]:r[0].replace(/[\t\n\r]/g," "),r[2],num(r[4])?r[4]:"",r[1],RATE[r[1]],{c:"match",s:"stretch",b:"blind"}[r[3]],...[0,1,2,3,4,5].map(k=>p.d[k]??""),...[0,1,2,3].map(k=>(p.w||[])[k]??"")])));
+$("tsv").onclick=async()=>{const rows=[["person","name","hobby","fit","fit_interests_only","rating","rating_label","source",...T.map(t=>t[1]),...W.map(w=>w[0])]];Object.entries(rev.people).forEach(([id,p])=>p.r.forEach(r=>rows.push([id,/^[=+\-@]/.test(p.n||"")?"'"+p.n:p.n||"",/^[=+\-@]/.test(r[0])?"'"+r[0]:r[0].replace(/[\t\n\r]/g," "),r[2],num(r[4])?r[4]:"",r[1],RATE[r[1]],{c:"match",s:"stretch",b:"blind"}[r[3]],...[0,1,2,3,4,5].map(k=>p.d[k]??""),...[0,1,2,3].map(k=>(p.w||[])[k]??"")])));
  try{await navigator.clipboard.writeText(rows.map(r=>r.join("\t")).join("\n"));$("pnote").textContent=`Copied ${rows.length-1} rows.`}catch(e){$("pnote").textContent="Copying was blocked here."}};
 const twice=(b,label,go)=>{const t=b.textContent;let h;b.addEventListener("click",()=>{if(h){clearTimeout(h);h=0;b.textContent=t;go()}else{b.textContent=label;h=setTimeout(()=>{h=0;b.textContent=t},4000)}})};
 twice($("clearp"),"Tap again to clear",()=>{rev={people:{},draft:""};$("paste").value="";$("pnote").textContent="";saveRev();renderReport()});
@@ -602,7 +608,7 @@ twice($("clearp"),"Tap again to clear",()=>{rev={people:{},draft:""};$("paste").
 $("filters").addEventListener("change",e=>{F[e.target.id]=e.target.value;limit=8;savePrefs();render()});
 $("qs").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;const i=+b.dataset.i,v=+b.dataset.v;A[i]=A[i]===v?0:v;save();render()});
 function save(){try{localStorage.setItem(K,JSON.stringify(A))}catch(e){}}
-twice($("reset"),"Tap again to erase everything",()=>{A=new Array(24).fill(0);limit=8;mot=new Array(8).fill(0);tie={};rated={};blind=[];pid="";save();savePrefs();render()});
+twice($("reset"),"Tap again to erase everything",()=>{A=new Array(24).fill(0);limit=8;mot=new Array(8).fill(0);tie={};rated={};blind=[];pid="";who="";$("who").value="";save();savePrefs();render()});
 $("sample").onclick=()=>{A=SAMPLE.slice();mot=[5,2,4,3,5,2,3,4];savePrefs();save();render()};
 $("showall").onclick=()=>{limit=limit>8?8:20;render()};
 function message(cap=99){const line=h=>`${h.name}: ${h.guide?h.guide[1]:wikiUrl(h.wiki)}`,top=results().slice(0,8),names=new Set(top.map(x=>x.h.name));
