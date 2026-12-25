@@ -3,7 +3,7 @@
    Fields: t title · m media · y release year · g genre · i interest (0-2 stars, where set) · tier favorite tier */
 window.DATA = window.DATA || {};
 DATA.watchlist = {
-  updated: "2026-12-23",
+  updated: "2026-12-25",
   queue: [
     { t: "The Furious", m: "Movie", y: 2026, g: "Action" },
     { t: "The Talented Mr. Ripley", m: "Movie", y: 1999, g: "Drama" },
