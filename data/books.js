@@ -3,7 +3,7 @@
            s started · e finished · r my rating · isbn · gid Goodreads book id · l reading list year · pri priority · have on my shelf */
 window.DATA = window.DATA || {};
 DATA.books = {
-  updated: "2026-12-23",
+  updated: "2026-12-25",
   goals: { 2026: 20, 2027: 24 },
   lifetime_goodreads: 108,
   next_year: 2027,
@@ -41,10 +41,10 @@ DATA.books = {
     { t: "The Code Breaker: Jennifer Doudna, Gene Editing, and the Future of the Human Race", a: "Walter Isaacson", c: "Topic of interest", p: 536, gr: 4.27, rv: 5130, s: "2026-09-26", e: "2026-10-12", r: 3.5, isbn: "9781982115852", gid: "54968118", l: 2026 },
     { t: "Serling: A Journey Into The Twilight Zone with TV's First Visionary", a: "Alan Sepinwall", c: "Biography", p: 400, gr: 4.21, rv: 70, s: "2026-10-13", e: "2026-10-29", r: 4.5, isbn: "9781538773888", gid: "247476766", l: 2026 },
     { t: "Demon Copperhead", a: "Barbara Kingsolver", c: "Book club", p: 560, gr: 4.47, rv: 81587, s: "2026-10-30", e: "2026-11-17", r: 5, isbn: "9780063251922", gid: "60194162", l: 2026 },
-    { t: "Blockers", a: "Michael Lewis", c: "Topic of interest", p: 256, gr: 4.16, rv: 508, s: "2026-11-18", e: "2026-11-23", r: 4.5, isbn: "9781324131656", gid: "250243861", l: 2026 },
+    { t: "Blockers", a: "Michael Lewis", c: "Topic of interest", p: 256, gr: 4.16, rv: 509, s: "2026-11-18", e: "2026-11-23", r: 4.5, isbn: "9781324131656", gid: "250243861", l: 2026 },
     { t: "Bad Blood: Secrets and Lies in a Silicon Valley Startup", a: "John Carreyrou", c: "Topic of interest", p: 339, gr: 4.4, rv: 25748, s: "2026-11-28", e: "2026-12-04", r: 4.5, gid: "37976541", l: 2026 },
     { t: "The Killer Angels", a: "Michael Shaara", c: "Historical fiction", p: 345, gr: 4.34, rv: 6302, s: "2026-12-06", e: "2026-12-12", r: 4, isbn: "9780345348104", gid: "682804", l: 2026 },
-    { t: "Stoner", a: "John Edward Williams", c: "Literary classic", p: 278, gr: 4.36, rv: 45362, s: "2026-12-13", e: "2026-12-17", r: 5, isbn: "9781590171998", gid: "166997", l: 2026 },
+    { t: "Stoner", a: "John Edward Williams", c: "Literary classic", p: 278, gr: 4.36, rv: 45369, s: "2026-12-13", e: "2026-12-17", r: 5, isbn: "9781590171998", gid: "166997", l: 2026 },
     { t: "The Sabbath", a: "Abraham Joshua Heschel", c: "Topic of interest", p: 118, gr: 4.36, rv: 1005, s: "2026-12-21", e: "2026-12-22", isbn: "9780374529758", gid: "345500", l: 2026 }
   ],
   next: [ // 2027 reading list, in sheet order
@@ -83,7 +83,7 @@ DATA.books = {
     { t: "Edgar A. Poe: Mournful and Never-ending Remembrance", a: "Kenneth Silverman", c: "Biography", p: 592, gr: 3.95, isbn: "9780060923310", gid: "30028", have: true },
     { t: "Klara and the Sun", a: "Kazuo Ishiguro", c: "Book club", p: 303, gr: 3.73, isbn: "9780735281264", gid: "60013119" },
     { t: "The Lifecycle of Software Objects", a: "Ted Chiang", c: "Book club", p: 150, gr: 3.9, isbn: "9781596063174", gid: "7886338" },
-    { t: "The Telephone: A New History", a: "James Gleick", c: "Topic of interest", p: 544, gr: 3.93, isbn: "9780374618940", gid: "245670954" },
+    { t: "The Telephone: A New History", a: "James Gleick", c: "Topic of interest", p: 544, gr: 3.94, isbn: "9780374618940", gid: "245670954" },
     { t: "Time Travel: A History", a: "James Gleick", c: "Topic of interest", p: 313, gr: 3.58, isbn: "9780307908797", gid: "28587950" }
   ]
 };
