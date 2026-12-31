@@ -342,3 +342,55 @@ function reading(R) {
     }
   });
 }
+
+/* ---------- Travel map ----------
+   Read live from the travel-map site, which rebuilds daily from a Google Sheet,
+   so nothing here goes stale. Loaded only when the section is near the screen. */
+function travel(world, usa, places, ratings) {
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const US = "United States of America", want = places.filter(d => d.status === "Backlog"), been = places.filter(d => d.status !== "Backlog");
+  const visited = been.filter(d => d.status === "Visited"), uniq = (a, f) => new Set(a.map(f).filter(Boolean));
+  const beenC = uniq(been, d => d.country), beenS = uniq(been, d => d.state), wantC = uniq(want, d => d.country), wantS = uniq(want, d => d.state);
+  kv("t-kv", [[beenC.size, "countries visited"], [beenS.size, "US states + DC"], [uniq(visited, d => d.trip + "|" + d.when).size, "trips logged"], [uniq(want, d => d.trip).size, "trips on the list"]]);
+  const land = topojson.feature(world, world.objects.countries).features, states = topojson.feature(usa, usa.objects.states).features;
+  const pts = { A: 4, B: 3, C: 2, D: 1, F: 0 }, date = d3.utcParse("%Y-%m");
+  const trips = ratings.trips.filter(d => d.overall && d.score != null).map(d => ({ ...d, date: date(d.sort) }));
+  const crit = ratings.criteria.map(c => ({ key: c.name, covers: c.covers, val: d3.mean(ratings.trips, t => pts[t.grades[c.name]]) })).filter(d => d.val != null).sort((a, b) => b.val - a.val);
+  onTheme(() => {
+    const P = colors();
+    { // map
+      legend("t-map-lg", [[P.s1, "Been"], [P.s2, "On the list"]]);
+      const W = 880, H = 430, svg = fresh("#t-map", W, H).attr("role", "img").attr("aria-label", "World map of places visited and places on the travel list");
+      const proj = d3.geoNaturalEarth1().fitExtent([[4, 4], [W - 4, H - 4]], { type: "Sphere" }), path = d3.geoPath(proj);
+      const shade = (sel, b, w) => sel.attr("d", path).attr("stroke", P.surface).attr("stroke-width", .5)
+        .attr("fill", d => b.has(d.properties.name) ? P.s1 : w.has(d.properties.name) ? P.s2 : P.muted)
+        .attr("fill-opacity", d => b.has(d.properties.name) ? .45 : w.has(d.properties.name) ? .3 : .45);
+      shade(svg.append("g").selectAll("path").data(land.filter(d => d.properties.name !== US)).join("path"), beenC, wantC);
+      shade(svg.append("g").selectAll("path").data(states).join("path"), beenS, wantS);
+      svg.append("g").selectAll("circle").data([...want, ...been]).join("circle")
+        .attr("transform", d => `translate(${proj([d.lng, d.lat])})`).attr("r", 4)
+        .attr("fill", d => d.status === "Backlog" ? P.s2 : P.s1).attr("stroke", P.surface).attr("stroke-width", 1)
+        .on("mouseenter", (e, d) => showTip(e, `<b>${esc(d.place)}</b><br>` + (d.status === "Backlog" ? `On the list: ${esc(d.trip)}` : d.status === "Visited" ? `${esc(d.trip)} · ${esc(d.when)}` : d.status === "Home" ? "Home base" : "Lived here")))
+        .on("mousemove", moveTip).on("mouseleave", hideTip);
+    }
+    { // graded trips over time
+      const W = 560, H = 300, m = { t: 14, r: 16, b: 28, l: 30 }, svg = fresh("#t-trips", W, H);
+      const x = d3.scaleUtc().domain(d3.extent(trips, d => d.date)).nice().range([m.l + 10, W - m.r - 6]), y = d3.scaleLinear().domain([0, 4]).range([H - m.b, m.t]);
+      axisY(svg, y, m, W, [0, 1, 2, 3, 4], d => d);
+      svg.append("g").selectAll("text").data(x.ticks(6)).join("text").attr("x", x).attr("y", H - 8).attr("text-anchor", "middle").text(d3.utcFormat("%Y"));
+      const g = svg.append("g").selectAll("g").data(trips).join("g").attr("transform", d => `translate(${x(d.date)},${y(d.score)})`)
+        .on("mouseenter", (e, d) => showTip(e, `<b>${esc(d.trip)}</b><br>${esc(d.when)}<br>Grade ${esc(d.overall)} · ${d.score.toFixed(2)} out of 4${d.again ? `<br>Go again? ${esc(d.again)}` : ""}`)).on("mousemove", moveTip).on("mouseleave", hideTip);
+      g.append("circle").attr("r", 10).attr("fill", P.surface).attr("stroke", P.s1).attr("stroke-width", 2);
+      g.append("text").attr("class", "lbl-strong").attr("text-anchor", "middle").attr("y", 4).text(d => d.overall);
+    }
+    hbars("#t-crit", crit, { fmt: d3.format(".1f"), max: 4, hi: () => true, labelW: 150, tip: d => `<b>${esc(d.key)}</b><br>${esc(d.covers)}<br>Average ${d.val.toFixed(2)} out of 4` });
+  });
+}
+{
+  const base = "https://matt-albar.github.io/travel-map/", el = document.getElementById("travel");
+  const script = src => new Promise((ok, no) => document.head.append(Object.assign(document.createElement("script"), { src, onload: ok, onerror: no })));
+  const load = () => Promise.all([...["countries-50m", "states-10m", "places", "ratings"].map(f => d3.json(base + f + ".json")), script(base + "topojson-client.min.js")])
+    .then(([w, u, p, r]) => travel(w, u, p, r))
+    .catch(() => { el.querySelectorAll(".kv, .chart-row, .chart-card").forEach(n => n.remove()); });
+  new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); load(); } }, { rootMargin: "800px" }).observe(el);
+}
