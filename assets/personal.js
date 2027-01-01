@@ -1,11 +1,11 @@
-/* Personal projects page. Coolors palette: teal (series-1) is the main mark,
-   burnt sienna (series-2) is the highlight / second series, gray is context. */
+/* Personal projects page. Green (series-1) is the main mark,
+   blue (series-2) is the highlight / second series, gray is context. */
 const pct = d3.format(".0%"), num = d3.format(","), usd = v => "$" + d3.format(".3~s")(v).replace("G", "B");
 const kv = (id, rows) => document.getElementById(id).innerHTML = rows.map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("");
 const legend = (id, items) => document.getElementById(id).innerHTML = items.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join("");
 const setFoot = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
 
-/* generic horizontal bar chart: highlighted bars teal, the rest gray */
+/* generic horizontal bar chart: highlighted bars green, the rest gray */
 function hbars(sel, data, { fmt, ref, max, hi, tip, labelW = 110, note }) {
   const P = colors();
   const W = cw(560), H = 34 * data.length + 28, m = { t: 6, r: 70, b: 22, l: labelW };
@@ -78,8 +78,8 @@ function cribguessr(s, rounds) {
         .on("mouseenter", (e, d) => showTip(e, `<b>${d.tier}</b><br>${pct(d.share_over)} of ${d.n} guesses were too high<br>Typical guess: ${pct(d.geo_mean_ratio)} of listing price`)).on("mousemove", moveTip).on("mouseleave", hideTip);
       svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(.5)).attr("y2", y(.5)).attr("stroke", P.ink).attr("stroke-dasharray", "4 4").attr("stroke-width", 1.5);
       svg.append("text").attr("x", W - m.r).attr("y", y(.5) - mob(6, 24)).attr("text-anchor", "end").attr("class", "lbl-strong halo").text("50%: no bias");
-      svg.append("g").selectAll("text").data(data).join("text").attr("x", d => x(d.tier) + x.bandwidth() / 2).attr("y", H - m.b + 18).attr("text-anchor", "middle").text(d => mob(d.tier, d.tier.split("–")[0]))
-        .filter(d => phone() && d.tier.includes("–")).append("tspan").attr("x", d => x(d.tier) + x.bandwidth() / 2).attr("dy", 14).text(d => "–" + d.tier.split("–")[1]);
+      svg.append("g").selectAll("text").data(data).join("text").attr("x", d => x(d.tier) + x.bandwidth() / 2).attr("y", H - m.b + 18).attr("text-anchor", "middle").text(d => d.tier.split("–")[0])
+        .filter(d => d.tier.includes("–")).append("tspan").attr("x", d => x(d.tier) + x.bandwidth() / 2).attr("dy", 14).text(d => "–" + d.tier.split("–")[1]);
       svg.append("g").selectAll("text").data(data).join("text").attr("x", d => x(d.tier) + x.bandwidth() / 2).attr("y", d => y(d.share_over) - 6).attr("text-anchor", "middle").attr("class", "lbl-strong halo").text(d => pct(d.share_over));
     }
     { // regions

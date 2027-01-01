@@ -6,7 +6,7 @@
 <title>Screening room · Matt Albar</title>
 <meta name="description" content="Every movie and TV season Matt Albar has watched since 2024: a month-by-month marquee, posters, ratings by genre, binges, sequels and the watchlist.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Zilla+Slab:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/theme.js"></script>
 <style>
@@ -14,16 +14,15 @@
    Rating scale: one hue (teal), light to dark in light mode, dark to bright in dark mode. */
 body.movies {
   --cat-1: #257de0; --cat-2: #f47230; --cat-3: #00b894; --cat-4: #f2a600; --cat-5: #ee7fac; --cat-6: #008a17;
-  --seq-lo: #dcefec; --seq-hi: #0e5a52; --poster-ink: #10151a; --screen: #11161c;
+  --seq-lo: #dcefe5; --seq-hi: #00563b; --poster-ink: #10151a; --screen: #11161c;
 }
 [data-theme="dark"] body.movies {
   --cat-1: #338ced; --cat-2: #e76624; --cat-3: #00a888; --cat-4: #d28e05; --cat-5: #e24d8b; --cat-6: #0aac23;
-  --seq-lo: #1d3431; --seq-hi: #7fe0d2; --screen: #0a0d11;
+  --seq-lo: #1b3428; --seq-hi: #8fe3bd; --screen: #0a0d11;
 }
 .movies .page-hero { padding-bottom: 8px; }
 .hero-mv { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: center; }
-.now { display: grid; grid-template-columns: 100px 1fr; gap: 18px; align-items: center; border-top: 3px solid var(--p-sienna); }
-.now .eyebrow { color: var(--p-sienna); }
+.now { display: grid; grid-template-columns: 100px 1fr; gap: 18px; align-items: center; border-top: 4px solid var(--blue); }
 .now h3 { font-size: 20px; margin: 4px 0; }
 .now p { margin: 0; font-size: 14px; color: var(--ink-2); }
 .poster { position: relative; aspect-ratio: 2 / 3; border-radius: 6px; overflow: hidden; background: var(--bg-alt);
@@ -45,7 +44,7 @@ body.movies {
 .posters.small { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 16px 14px; }
 .stars { color: var(--gold-ink); letter-spacing: 1px; font-size: 12px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; align-items: center; }
-.chip { border: 1px solid var(--line); background: var(--surface); padding: 6px 12px; border-radius: 999px; font: 600 13px var(--sans); color: var(--ink-2); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.chip { border: 1px solid var(--line); background: var(--surface); padding: 6px 12px; border-radius: 4px; font: 600 13px var(--sans); color: var(--ink-2); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .chips select { font: inherit; font-size: 13px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); margin-left: auto; }
 .tbl-wrap { overflow-x: auto; max-height: 520px; overflow-y: auto; }

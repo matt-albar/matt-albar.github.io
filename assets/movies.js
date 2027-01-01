@@ -138,7 +138,7 @@ function posterLink(p, cap) {
 })();
 
 /* ---------- marquee ---------- */
-const MQ_LO = "#3a5f5a", MQ_HI = "#a8f2e6", MQ_GOLD = "#f2c95c";
+const MQ_LO = "#35604c", MQ_HI = "#a9f0cd", MQ_GOLD = "#f2c95c";
 const mqRating = d3.scaleLinear().domain([1, 4.5]).range([MQ_LO, MQ_HI]).interpolate(d3.interpolateLab).clamp(true);
 function drawMarquee() {
   const mode = document.getElementById("mq-color").value, P = colors();
