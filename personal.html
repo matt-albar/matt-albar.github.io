@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Personal projects · Matt Albar</title>
-<meta name="description" content="Personal data projects by Matt Albar: a fantasy football analytics site, a hobby-matching quiz, a travel map with graded trips, an AI traffic camera, house-price guessing, a watch log going back to 2024, a Goodreads reading log and NJ high school basketball.">
+<meta name="description" content="Personal data projects by Matt Albar: a fantasy football analytics site, a hobby-matching quiz, a short horror game, an AI traffic camera and house-price guessing.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/theme.js"></script>
-<style>/* eight project links: keep the nav on one line in mid-size windows */
+<style>/* keep the nav on one line in mid-size windows */
 .nav a{white-space:nowrap}
 @media(max-width:1160px){.nav ul{gap:13px;font-size:13px}.nav .wrap{gap:12px}.nav-r{gap:12px}}
 @media(max-width:960px){.nav ul{display:none}}</style>
@@ -18,14 +18,14 @@
 <nav class="nav"><div class="wrap">
   <a class="brand" href="index.html">Matt Albar<span>.</span></a>
   <div class="nav-r"><ul>
-    <li><a href="#fantasy">Fantasy football</a></li><li><a href="#hobby">Hobby quiz</a></li><li><a href="#travel">Travel map</a></li><li><a href="#intersection">Traffic cam</a></li><li><a href="#cribguessr">CribGuessr</a></li><li><a href="#watch">Watch log</a></li><li><a href="#reading">Reading</a></li><li><a href="#basketball">Basketball</a></li><li><a href="index.html">← Professional site</a></li>
+    <li><a href="#fantasy">Fantasy football</a></li><li><a href="#hobby">Hobby quiz</a></li><li><a href="#bumps">Bumps in the Night</a></li><li><a href="#intersection">Traffic cam</a></li><li><a href="#cribguessr">CribGuessr</a></li><li><a href="index.html">← Professional site</a></li>
   </ul><button class="theme-btn" id="theme-btn" type="button"></button></div>
 </div></nav>
 
 <header class="page-hero"><div class="wrap">
   <div class="eyebrow">Personal projects</div>
   <h1>Curiosity, quantified</h1>
-  <p class="lede">The same habits I use at work (log it, clean it, test the hunch) pointed at fantasy football, hobbies, travel, a traffic camera, TV, books and a YouTube series.</p>
+  <p class="lede">The same habits I use at work (log it, clean it, test the hunch) pointed at fantasy football, hobbies, a traffic camera and a YouTube series. Plus a small horror game, just for fun.</p>
 </div></header>
 
 <!-- Fantasy football (featured) -->
@@ -96,34 +96,14 @@
   <div class="tags" style="margin-top:16px"><span class="tag">RIASEC</span><span class="tag">Leisure motivation</span><span class="tag">Network analysis</span><span class="tag">JavaScript</span><span class="tag">Built with Claude</span><a class="tag" href="https://github.com/matt-albar/matt-albar.github.io/tree/main/your-next-hobby" target="_blank" rel="noopener">Code ↗</a></div>
 </div></section>
 
-<!-- Travel map -->
-<section class="proj" id="travel"><div class="wrap">
+<!-- Bumps in the Night -->
+<section class="proj" id="bumps"><div class="wrap">
   <div class="section-head"><div>
-    <div class="eyebrow">Personal data · Interactive map</div>
-    <h2>Where I've been, and where I'm going next</h2>
-    <p>A map of every trip I've logged since 2003 and the ones still on my list. You can play it year by year, filter the list by month, budget and trip length, and click any pin for details. I also grade past trips from A to F on six weighted criteria. It all runs from a Google Sheet and updates daily.</p>
-  </div><a class="btn primary" href="https://matt-albar.github.io/travel-map/" target="_blank" rel="noopener">Open the travel map ↗</a></div>
-  <div class="kv" id="t-kv" style="grid-template-columns:repeat(4,1fr)"><div><b>–</b><span>countries visited</span></div><div><b>–</b><span>US states + DC</span></div><div><b>–</b><span>trips logged</span></div><div><b>–</b><span>trips on the list</span></div></div>
-  <div class="card chart-card" style="margin-top:20px">
-    <h3>The map so far</h3>
-    <p class="sub">Shaded countries and states are places I've been or want to go. Hover a dot for the trip.</p><div class="legend" id="t-map-lg"></div>
-    <div id="t-map" class="chart" style="aspect-ratio:880/430"></div>
-  </div>
-  <div class="chart-row">
-    <div class="card chart-card">
-      <h3>Every graded trip</h3>
-      <p class="sub">Weighted score out of 4, with the letter grade it earned. Hover for the trip.</p>
-      <div id="t-trips" class="chart" style="aspect-ratio:560/300"></div>
-      <p class="foot">Work trips and most weddings are left out: too little free time to judge the place fairly.</p>
-    </div>
-    <div class="card chart-card">
-      <h3>What my trips do well</h3>
-      <p class="sub">Average grade on each criterion, where A = 4 and F = 0.</p>
-      <div id="t-crit" class="chart" style="aspect-ratio:560/232"></div>
-      <p class="foot">Enjoyment, things to do and scenery count the most toward the overall grade.</p>
-    </div>
-  </div>
-  <div class="tags" style="margin-top:16px"><span class="tag">Google Sheets</span><span class="tag">Python</span><span class="tag">GitHub Actions</span><span class="tag">D3</span><span class="tag">Built with Claude</span><a class="tag" href="https://matt-albar.github.io/travel-map/trips.html" target="_blank" rel="noopener">Trip grades ↗</a><a class="tag" href="https://github.com/matt-albar/travel-map" target="_blank" rel="noopener">Code ↗</a></div>
+    <div class="eyebrow">Game · Free download</div>
+    <h2>Bumps in the Night</h2>
+    <p>Maybe it's just the wind. A short horror game that takes a few minutes to play, built in the Godot engine with Claude Code. The code and graphics are AI-assisted, and it's out now on itch.io.</p>
+  </div><a class="btn primary" href="https://gekthegecko.itch.io/bumps-in-the-night" target="_blank" rel="noopener">Get it on itch.io ↗</a></div>
+  <div class="tags" style="margin-top:16px"><span class="tag">Godot</span><span class="tag">Horror</span><span class="tag">Game design</span><span class="tag">Built with Claude Code</span></div>
 </div></section>
 
 <!-- Intersection Watch -->
@@ -179,104 +159,6 @@
   <div class="tags" style="margin-top:16px"><span class="tag">R</span><span class="tag">Log–log regression</span><span class="tag">Kruskal–Wallis</span><a class="tag" href="https://github.com/matt-albar/hatfilms-cribguessr" target="_blank" rel="noopener">Code ↗</a></div>
 </div></section>
 
-<!-- Watch log -->
-<section class="proj" id="watch"><div class="wrap">
-  <div class="section-head"><div>
-    <div class="eyebrow">Personal data</div>
-    <h2>Everything I've watched since 2024</h2>
-    <p>I log every movie and TV season with a rating out of 5. The log answers a few questions: what I watch the most, what I actually rate highly, and when I binge.</p>
-  </div><a class="btn primary" href="movies.html">Open the screening room →</a></div>
-  <div class="kv" id="w-kv" style="grid-template-columns:repeat(4,1fr)"></div>
-  <div class="chart-row">
-    <div class="card chart-card">
-      <div class="ctrl"><label for="w-metric">Show</label>
-        <select id="w-metric"><option value="rating">Average rating by genre</option><option value="hours">Hours watched by genre</option><option value="count">Titles by genre</option></select></div>
-      <div id="w-genre" class="chart"></div>
-      <p class="foot">Primary genre of each title. Genres with fewer than 5 titles are left out.</p>
-    </div>
-    <div class="card chart-card">
-      <h3>Hours watched per month</h3>
-      <p class="sub">TV seasons and movies combined. Hover a month for the split and the highlights.</p>
-      <div id="w-month" class="chart"></div>
-      <p class="foot" id="w-foot"></p>
-    </div>
-  </div>
-  <div class="chart-row">
-    <div class="card chart-card">
-      <h3>How harsh am I?</h3>
-      <p class="sub">Count of ratings by half-star, movies vs. TV seasons.</p><div class="legend" id="w-dist-lg"></div>
-      <div id="w-dist" class="chart"></div>
-    </div>
-    <div class="card chart-card">
-      <h3>Old favorites vs. new releases</h3>
-      <p class="sub">Average rating by release decade. Dot size = number of titles.</p>
-      <div id="w-decade" class="chart"></div><p class="foot">Older titles score higher: I only rewatch or seek out the classics people still recommend (survivorship bias).</p>
-    </div>
-  </div>
-  <div class="tags" style="margin-top:16px"><span class="tag">Google Sheets</span><span class="tag">Personal data</span><span class="tag">D3</span></div>
-</div></section>
-
-<!-- Reading log -->
-<section class="proj" id="reading"><div class="wrap">
-  <div class="section-head"><div>
-    <div class="eyebrow">Personal data · Goodreads export</div>
-    <h2>A reading log, rebuilt from my Goodreads data</h2>
-    <p>I requested my full Goodreads data export and kept only the book-level pieces: titles, my ratings, shelves and read dates. Two years of logging every book shows how I read now, and how differently I rate books I chose than books I was assigned.</p>
-  </div><a class="btn primary" href="https://matt-albar.github.io/books.html" target="_blank" rel="noopener">Open the bookshelf ↗</a></div>
-  <div class="kv" id="r-kv" style="grid-template-columns:repeat(5,1fr)"></div>
-  <div class="card chart-card" style="margin-top:20px">
-    <h3>2026, book by book</h3>
-    <p class="sub">Each bar runs from the day I started a book to the day I finished it. Hover a bar for the genre, dates and my rating.</p><div class="legend" id="r-tl-lg"></div>
-    <div id="r-timeline" class="chart"></div>
-    <p class="foot" id="r-tl-foot"></p>
-  </div>
-  <div class="chart-row">
-    <div class="card chart-card">
-      <div class="ctrl"><label for="r-metric">Show</label>
-        <select id="r-metric"><option value="rating">Average rating by genre</option><option value="count">Books by genre</option></select></div>
-      <div id="r-genre" class="chart"></div>
-      <p class="foot">Genres are my own tags. Genres with fewer than 5 rated books are left out. Dashed line = my overall average.</p>
-    </div>
-    <div class="card chart-card">
-      <h3>Chosen vs. assigned</h3>
-      <p class="sub">Share of ratings at each star level. Books I logged from memory are mostly school and childhood reads.</p><div class="legend" id="r-dist-lg"></div>
-      <div id="r-dist" class="chart"></div>
-      <p class="foot" id="r-dist-foot"></p>
-    </div>
-  </div>
-  <div class="tags" style="margin-top:16px"><span class="tag">Python</span><span class="tag">Goodreads data export</span><span class="tag">Google Sheets</span><span class="tag">JSON</span><span class="tag">D3</span><a class="tag" href="https://matt-albar.github.io/books.html" target="_blank" rel="noopener">Bookshelf site ↗</a></div>
-</div></section>
-
-<!-- Basketball -->
-<section class="proj" id="basketball"><div class="wrap">
-  <div class="section-head"><div>
-    <div class="eyebrow">Web scraping</div>
-    <h2>Chris Albar vs. New Jersey's statewide leaders</h2>
-    <p>I scraped NJ.com's 2020–21 statewide top-100 tables (rvest) to see where my brother Chris, playing for West Milford, ranked among every boys' basketball player in the state.</p>
-  </div></div>
-  <div class="panel-grid">
-    <div><div class="kv" id="bb-kv" style="grid-template-columns:1fr"></div></div>
-    <div class="card chart-card">
-      <h3>Season totals of the statewide leaders</h3>
-      <p class="sub">Each dot is one top-100 player. <b style="color:var(--series-2)">The highlighted dot</b> is Chris. Other players are left unlabeled.</p>
-      <div id="bb-chart" class="chart"></div>
-    </div>
-  </div>
-  <div class="chart-row">
-    <div class="card chart-card">
-      <h3>Where Chris lands in each category</h3>
-      <p class="sub">Percentile among the statewide top-100 leaders, by season total.</p>
-      <div id="bb-pct" class="chart"></div><p class="foot">Chris didn't make the top-100 lists for points, rebounds or blocks.</p>
-    </div>
-    <div class="card chart-card">
-      <h3>Per game vs. the typical leader</h3>
-      <p class="sub">Chris's per-game average compared with the median top-100 player.</p><div class="legend" id="bb-pergame-lg"></div>
-      <div id="bb-pergame" class="chart"></div>
-    </div>
-  </div>
-  <div class="tags" style="margin-top:16px"><span class="tag">R</span><span class="tag">rvest</span><span class="tag">Web scraping</span></div>
-</div></section>
-
 <footer><div class="wrap">
   <div>© 2026 Matt Albar · <a href="index.html" style="margin:0">Professional site</a></div>
   <div><a href="https://www.linkedin.com/in/mattalbar/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/matt-albar" target="_blank" rel="noopener">GitHub</a><a href="mailto:matt.albar@gmail.com">Email</a></div>
@@ -286,9 +168,6 @@
 <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
 <script src="data/cribguessr_stats.js"></script>
 <script src="data/cribguessr_rounds.js"></script>
-<script src="data/watch.js"></script>
-<script src="data/reading.js"></script>
-<script src="data/basketball.js"></script>
 <script src="data/wmffb.js"></script>
 <script src="assets/personal.js"></script>
 </body>
