@@ -108,19 +108,19 @@ function run() {
 }
 function draw(data, thr) {
   d3.select("#ai-chart").selectAll("*").remove();
-  const W = 560, H = 170, m = { t: 10, r: 60, b: 26, l: 86 };
+  const W = cw(560), H = 170, m = { t: 10, r: 60, b: 26, l: 86 };
   const svg = d3.select("#ai-chart").append("svg").attr("viewBox", `0 0 ${W} ${H}`);
   const y = d3.scaleBand().domain(data.map(d => d.g)).range([m.t, H - m.b]).padding(.35);
   const x = d3.scaleLinear().domain([0, Math.max(1e-9, d3.max(data, d => d.r)) * 1.1]).nice().range([m.l, W - m.r]);
   svg.append("g").attr("class", "grid").selectAll("line").data(x.ticks(5)).join("line").attr("x1", x).attr("x2", x).attr("y1", m.t).attr("y2", H - m.b);
-  svg.append("g").selectAll("text").data(x.ticks(5)).join("text").attr("x", x).attr("y", H - 6).attr("text-anchor", "middle").text(d3.format(".0%"));
+  svg.append("g").selectAll("text").data(x.ticks(mob(5, 3))).join("text").attr("x", x).attr("y", H - 6).attr("text-anchor", "middle").text(d3.format(".0%"));
   const tt = $("tt");
   svg.selectAll("rect").data(data).join("rect").attr("x", x(0)).attr("y", d => y(d.g)).attr("height", y.bandwidth()).attr("rx", 4)
     .attr("width", d => Math.max(0, x(d.r) - x(0))).attr("fill", (d, i) => i ? colors().s2 : colors().s1)
     .on("mouseenter", (e, d) => { tt.innerHTML = `<b>${d.g}</b><br>${d.p} of ${d.n} passed (${pct(d.r)})`; tt.style.opacity = 1; tt.style.left = e.clientX + 12 + "px"; tt.style.top = e.clientY - 40 + "px"; })
-    .on("mouseleave", () => tt.style.opacity = 0);
+    .on("mouseleave", hideTip);
   svg.selectAll("text.l").data(data).join("text").attr("class", "lbl-strong").attr("x", m.l - 8).attr("y", d => y(d.g) + y.bandwidth() / 2 + 4).attr("text-anchor", "end").text(d => d.g);
-  svg.selectAll("text.v").data(data).join("text").attr("x", d => x(d.r) + 6).attr("y", d => y(d.g) + y.bandwidth() / 2 + 4).text(d => pct(d.r));
+  svg.selectAll("text.v").data(data).join("text").attr("class", "halo").attr("x", d => x(d.r) + 6).attr("y", d => y(d.g) + y.bandwidth() / 2 + 4).text(d => pct(d.r));
   svg.append("line").attr("x1", x(thr)).attr("x2", x(thr)).attr("y1", m.t - 4).attr("y2", H - m.b).attr("stroke", colors().ink).attr("stroke-dasharray", "4 4").attr("stroke-width", 1.5);
   svg.append("text").attr("x", x(thr)).attr("y", m.t + 2).attr("dx", 4).attr("class", "lbl-strong").style("font-size", "11px").text("4/5ths");
 }

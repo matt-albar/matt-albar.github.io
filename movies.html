@@ -93,15 +93,15 @@ table.list .t { font-weight: 600; }
 </div></header>
 
 <section class="proj" id="marquee" style="border-top:0;padding-top:24px"><div class="wrap">
-  <div class="kv" id="kv" style="grid-template-columns:repeat(6,1fr)"></div>
+  <div class="kv" id="kv" style="--kv:6"></div>
   <div class="card chart-card marquee-card" style="margin-top:20px">
     <div class="bulbs" aria-hidden="true"></div>
     <div class="ctrl"><h3 style="margin-right:auto">Every month on one marquee</h3>
       <label for="mq-color">Color by</label>
       <select id="mq-color"><option value="rating">My rating</option><option value="genre">Genre</option><option value="media">Movie vs. TV</option></select></div>
-    <p class="sub">One tile per movie or TV season, stacked by the month I finished it. Hover a tile for details, click to look it up.</p>
+    <p class="sub">One tile per movie or TV season, stacked by the month I finished it. Hover or tap a tile for details, click to look it up.</p>
     <div class="legend" id="mq-lg"></div>
-    <div id="mq" class="chart"></div>
+    <div id="mq" class="wide chart"></div>
     <p class="foot" id="mq-foot"></p>
     <details class="sr-table"><summary>Show the full log as a table</summary>
       <div class="card" style="padding:12px;margin-top:8px"><input class="search" id="log-q" type="search" placeholder="Search titles or genres" aria-label="Search the watch log">
@@ -147,13 +147,13 @@ table.list .t { font-weight: 600; }
   <div class="chart-row" style="margin-top:20px">
     <div class="card chart-card">
       <h3>Do shows get better or worse?</h3>
-      <p class="sub">My rating for each season, for every show where I logged three or more seasons. Hover a line to trace one show.</p>
+      <p class="sub">My rating for each season, for every show where I logged three or more seasons. Hover or tap a line to trace one show.</p>
       <div id="arcs" class="chart"></div>
       <p class="foot" id="arcs-foot"></p>
     </div>
     <div class="card chart-card">
       <h3>Sequels: diminishing returns?</h3>
-      <p class="sub">Movie franchises I watched as a run, rated in series order. Hover a dot for the title.</p>
+      <p class="sub">Movie franchises I watched as a run, rated in series order. Hover or tap a dot for the title.</p>
       <div id="sequels" class="chart"></div>
       <p class="foot" id="seq-foot"></p>
     </div>
@@ -175,7 +175,7 @@ table.list .t { font-weight: 600; }
   <div class="chart-row">
     <div class="card chart-card">
       <h3>Cumulative hours, year over year</h3>
-      <p class="sub">Hours count toward the month I finished a title. Hover a line for the running total.</p>
+      <p class="sub">Hours count toward the month I finished a title. Hover or tap a line for the running total.</p>
       <div class="legend" id="cum-lg"></div>
       <div id="cum" class="chart"></div>
       <p class="foot" id="cum-foot"></p>
@@ -190,7 +190,7 @@ table.list .t { font-weight: 600; }
   </div>
   <div class="card chart-card" style="margin-top:20px">
     <h3>The biggest binges</h3>
-    <p class="sub">Most hours spent on a single show in one calendar month. Hover for the seasons.</p>
+    <p class="sub">Most hours spent on a single show in one calendar month. Hover or tap for the seasons.</p>
     <div class="legend" id="binge-lg"></div>
     <div id="binges" class="chart"></div>
   </div>
