@@ -8,6 +8,7 @@ const MERGE = { Sitcom: "Comedy", "Rom-com": "Comedy" };
 const num = d3.format(","), pct = d3.format(".0%");
 const fmtM = d3.utcFormat("%b %Y"), fmtMon = d3.utcFormat("%b");
 const TODAY = new Date(WL.updated + "T12:00:00Z");
+const inProgress = d => d.getUTCFullYear() === TODAY.getUTCFullYear() && d.getUTCMonth() === TODAY.getUTCMonth(); // month not over yet
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const starStr = r => r == null ? "" : "★".repeat(Math.floor(r)) + (r % 1 ? "½" : "");
 const rStr = r => (Math.round(r * 2) / 2 === r ? r : r.toFixed(1)) + "★";
@@ -122,7 +123,7 @@ function posterLink(p, cap) {
   el.innerHTML = `<a href="${imdb(last.q, last.year)}" target="_blank" rel="noopener">${poster(last, { badge: rStr(last.rating) })}</a><div>
     <div class="eyebrow">Last watched</div><h3>${esc(last.title)}</h3>
     <p>${last.media === "TV" ? "TV" : "Movie"} · ${esc(last.g)} · ${last.year}</p>
-    <p style="margin-top:6px">My rating: <span class="stars">${starStr(last.rating)}</span> (${last.rating}). ${fmtM(last.date)} so far: ${lastMonth.length} titles, ${Math.round(d3.sum(lastMonth, d => d.hours))} hours.</p></div>`;
+    <p style="margin-top:6px">My rating: <span class="stars">${starStr(last.rating)}</span> (${last.rating}). ${fmtM(last.date)}${inProgress(last.date) ? " so far" : ""}: ${lastMonth.length} titles, ${Math.round(d3.sum(lastMonth, d => d.hours))} hours.</p></div>`;
   hydrate(el);
   const hours = d3.sum(items, d => d.hours);
   kv("kv", [
@@ -171,7 +172,7 @@ function drawMarquee() {
   else if (mode === "genre") legend("mq-lg", [...GENRES, "Other"].map(g => [catColor(g), g]));
   else legend("mq-lg", [[P.s1, "TV season"], [P.s2, "Movie"]]);
   const octs = items.filter(d => d.mo === 9), octHorror = octs.filter(d => d.cat === "Horror").length;
-  setText("mq-foot", `Busiest month: ${fmtM(peak)} with ${pn} titles. Across the three Octobers I finished ${octs.length} titles, ${octHorror} of them horror. ${fmtM(d3.max(items, d => d.date))} is partial.`);
+  setText("mq-foot", `Busiest month: ${fmtM(peak)} with ${pn} titles. Across the three Octobers I finished ${octs.length} titles, ${octHorror} of them horror.${inProgress(d3.max(items, d => d.date)) ? ` ${fmtM(d3.max(items, d => d.date))} is partial.` : ""}`);
 }
 document.getElementById("mq-color").addEventListener("change", drawMarquee);
 onTheme(drawMarquee);
@@ -445,7 +446,7 @@ onTheme(drawBinges);
   };
   render();
   const q = WL.queue, oldest = q.reduce((a, b) => (b.y || 9999) < (a.y || 9999) ? b : a);
-  setText("next-sub", `${q.length} titles on the watchlist: ${q.filter(d => d.m === "Movie").length} movies and ${q.filter(d => d.m === "TV").length} shows, heavy on the classics I never got to. Oldest: ${oldest.t} (${oldest.y}). Hollow stars show the interest level I gave a title (☆ slight, ☆☆ moderate), where I set one.`);
+  setText("next-sub", `${q.length} titles on the watchlist: ${q.filter(d => d.m === "Movie").length} movies and ${q.filter(d => d.m === "TV").length} shows, heavy on the classics I never got to. Oldest: ${oldest.t} (${oldest.y}).${q.some(d => d.i) ? " Hollow stars show the interest level I gave a title (☆ slight, ☆☆ moderate), where I set one." : ""}`);
   document.getElementById("favs").innerHTML = WL.favorites.slice().sort((a, b) => b.tier - a.tier || d3.ascending(a.m, b.m))
     .map(f => `<li><a href="${imdb(f.t, f.y)}" target="_blank" rel="noopener" style="color:inherit">${esc(f.t)}<em>${f.m === "TV" ? "TV" : f.y}</em></a><span>${"★".repeat(f.tier)}</span></li>`).join("");
 })();

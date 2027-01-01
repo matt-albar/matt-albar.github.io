@@ -103,7 +103,7 @@ function hydrateCovers(root) {
     [D.next.length, `on the ${D.next_year} list`],
     [thisYear.filter(b => b.r === 5).length, `five-star reads in ${YEAR}`]
   ]);
-  document.getElementById("updated").textContent = `Data as of ${fmtD(TODAY)}. Before 2025 my reading lived on Goodreads only (${D.lifetime_goodreads} books shelved as read); that history is on the personal projects page.`;
+  document.getElementById("updated").textContent = `Data as of ${fmtD(TODAY)}. Before 2025 my reading lived on Goodreads only (${D.lifetime_goodreads} books shelved as read).`;
 })();
 
 /* ---------- shelf ---------- */

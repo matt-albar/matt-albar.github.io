@@ -3,7 +3,7 @@
            s started · e finished · r my rating · isbn · gid Goodreads book id · l reading list year · pri priority · have on my shelf */
 window.DATA = window.DATA || {};
 DATA.books = {
-  updated: "2026-12-25",
+  updated: "2027-01-01",
   goals: { 2026: 20, 2027: 24 },
   lifetime_goodreads: 108,
   next_year: 2027,
@@ -34,21 +34,21 @@ DATA.books = {
     { t: "Inside the Box: How Constraints Make Us Better", a: "David Epstein", c: "Topic of interest", p: 304, gr: 4, rv: 93, s: "2026-06-01", e: "2026-06-12", r: 4.5, isbn: "9780593715710", gid: "240336791", l: 2026 },
     { t: "East of Eden", a: "John Steinbeck", c: "Literary classic", p: 601, gr: 4.44, rv: 41423, s: "2026-06-13", e: "2026-06-28", r: 5, isbn: "9780142000656", gid: "4406", l: 2026 },
     { t: "The Lost City of the Monkey God", a: "Douglas Preston", c: "Topic of interest", p: 326, gr: 3.93, rv: 6758, s: "2026-06-30", e: "2026-07-10", r: 4.5, isbn: "9781455569410", gid: "40873920", l: 2026 },
-    { t: "Crisis in the Red Zone: The Story of the Deadliest Ebola Outbreak in History, and of the Outbreaks to Come", a: "Douglas Preston", c: "Topic of interest", p: 375, gr: 4.43, rv: 1070, s: "2026-07-12", e: "2026-07-24", r: 4, isbn: "9780812998832", gid: "44526650", l: 2026 },
+    { t: "Crisis in the Red Zone: The Story of the Deadliest Ebola Outbreak in History, and of the Outbreaks to Come", a: "Richard Preston", c: "Topic of interest", p: 375, gr: 4.43, rv: 1071, s: "2026-07-12", e: "2026-07-24", r: 4, isbn: "9780812998832", gid: "44526650", l: 2026 },
     { t: "Blood Meridian: Or the Evening Redness in the West", a: "Cormac McCarthy", c: "Historical fiction", p: 351, gr: 4.15, rv: 26545, s: "2026-07-25", e: "2026-08-26", r: 3, gid: "394535", l: 2026 },
-    { t: "Cults Like Us: Why Doomsday Thinking Drives America", a: "Jane Borden", c: "Topic of interest", p: 245, gr: 3.89, rv: 385, s: "2026-08-27", e: "2026-09-04", r: 4, isbn: "9781668007808", gid: "214151345", l: 2026 },
-    { t: "Chaos: Making a New Science", a: "James Gleick", c: "Topic of interest", p: 352, gr: 4.03, rv: 1699, s: "2026-09-15", e: "2026-09-25", r: 3, isbn: "9780140092509", gid: "64582", l: 2026 },
-    { t: "The Code Breaker: Jennifer Doudna, Gene Editing, and the Future of the Human Race", a: "Walter Isaacson", c: "Topic of interest", p: 536, gr: 4.27, rv: 5130, s: "2026-09-26", e: "2026-10-12", r: 3.5, isbn: "9781982115852", gid: "54968118", l: 2026 },
-    { t: "Serling: A Journey Into The Twilight Zone with TV's First Visionary", a: "Alan Sepinwall", c: "Biography", p: 400, gr: 4.21, rv: 70, s: "2026-10-13", e: "2026-10-29", r: 4.5, isbn: "9781538773888", gid: "247476766", l: 2026 },
+    { t: "Cults Like Us: Why Doomsday Thinking Drives America", a: "Jane Borden", c: "Topic of interest", p: 245, gr: 3.89, rv: 389, s: "2026-08-27", e: "2026-09-04", r: 4, isbn: "9781668007808", gid: "214151345", l: 2026 },
+    { t: "Chaos: Making a New Science", a: "James Gleick", c: "Topic of interest", p: 352, gr: 4.03, rv: 1702, s: "2026-09-15", e: "2026-09-25", r: 3, isbn: "9780140092509", gid: "64582", l: 2026 },
+    { t: "The Code Breaker: Jennifer Doudna, Gene Editing, and the Future of the Human Race", a: "Walter Isaacson", c: "Topic of interest", p: 536, gr: 4.27, rv: 5138, s: "2026-09-26", e: "2026-10-12", r: 3.5, isbn: "9781982115852", gid: "54968118", l: 2026 },
+    { t: "Serling: A Journey Into The Twilight Zone with TV's First Visionary", a: "Alan Sepinwall", c: "Biography", p: 400, gr: 4.2, rv: 81, s: "2026-10-13", e: "2026-10-29", r: 4.5, isbn: "9781538773888", gid: "247476766", l: 2026 },
     { t: "Demon Copperhead", a: "Barbara Kingsolver", c: "Book club", p: 560, gr: 4.47, rv: 81587, s: "2026-10-30", e: "2026-11-17", r: 5, isbn: "9780063251922", gid: "60194162", l: 2026 },
-    { t: "Blockers", a: "Michael Lewis", c: "Topic of interest", p: 256, gr: 4.16, rv: 509, s: "2026-11-18", e: "2026-11-23", r: 4.5, isbn: "9781324131656", gid: "250243861", l: 2026 },
+    { t: "Blockers", a: "Michael Lewis", c: "Topic of interest", p: 256, gr: 4.15, rv: 579, s: "2026-11-18", e: "2026-11-23", r: 4.5, isbn: "9781324131656", gid: "250243861", l: 2026 },
     { t: "Bad Blood: Secrets and Lies in a Silicon Valley Startup", a: "John Carreyrou", c: "Topic of interest", p: 339, gr: 4.4, rv: 25748, s: "2026-11-28", e: "2026-12-04", r: 4.5, gid: "37976541", l: 2026 },
-    { t: "The Killer Angels", a: "Michael Shaara", c: "Historical fiction", p: 345, gr: 4.34, rv: 6302, s: "2026-12-06", e: "2026-12-12", r: 4, isbn: "9780345348104", gid: "682804", l: 2026 },
-    { t: "Stoner", a: "John Edward Williams", c: "Literary classic", p: 278, gr: 4.36, rv: 45369, s: "2026-12-13", e: "2026-12-17", r: 5, isbn: "9781590171998", gid: "166997", l: 2026 },
-    { t: "The Sabbath", a: "Abraham Joshua Heschel", c: "Topic of interest", p: 118, gr: 4.36, rv: 1005, s: "2026-12-21", e: "2026-12-22", isbn: "9780374529758", gid: "345500", l: 2026 }
+    { t: "The Killer Angels", a: "Michael Shaara", c: "Historical fiction", p: 345, gr: 4.34, rv: 6316, s: "2026-12-06", e: "2026-12-12", r: 4, isbn: "9780345348104", gid: "682804", l: 2026 },
+    { t: "Stoner", a: "John Edward Williams", c: "Literary classic", p: 278, gr: 4.36, rv: 45826, s: "2026-12-13", e: "2026-12-17", r: 5, isbn: "9781590171998", gid: "166997", l: 2026 },
+    { t: "The Sabbath", a: "Abraham Joshua Heschel", c: "Topic of interest", p: 118, gr: 4.36, rv: 1007, s: "2026-12-21", e: "2026-12-22", r: 3, isbn: "9780374529758", gid: "345500", l: 2026 },
+    { t: "Exoplanet", a: "Benjamin Percy", c: "Book club", gr: 3.61, rv: 1285, s: "2027-01-01", gid: "256792251", l: 2027 }
   ],
   next: [ // 2027 reading list, in sheet order
-    { t: "Exoplanet", a: "Andy Weir", c: "", have: true },
     { t: "Hamnet", a: "Maggie O'Farrell", c: "Book club", p: 372, gr: 4.2, isbn: "9781472223791", gid: "43890641", have: true },
     { t: "Hiding the Elephant: How Magicians Invented the Impossible and Learned to Disappear", a: "Jim Steinmeyer", c: "Topic of interest", p: 393, gr: 4.15, isbn: "9780786714018", gid: "202703", have: true },
     { t: "The Grapes of Wrath", a: "John Steinbeck", c: "Literary classic", p: 536, gr: 4.04, isbn: "9780670016907", gid: "18114322", have: true },
@@ -84,6 +84,8 @@ DATA.books = {
     { t: "Klara and the Sun", a: "Kazuo Ishiguro", c: "Book club", p: 303, gr: 3.73, isbn: "9780735281264", gid: "60013119" },
     { t: "The Lifecycle of Software Objects", a: "Ted Chiang", c: "Book club", p: 150, gr: 3.9, isbn: "9781596063174", gid: "7886338" },
     { t: "The Telephone: A New History", a: "James Gleick", c: "Topic of interest", p: 544, gr: 3.94, isbn: "9780374618940", gid: "245670954" },
-    { t: "Time Travel: A History", a: "James Gleick", c: "Topic of interest", p: 313, gr: 3.58, isbn: "9780307908797", gid: "28587950" }
+    { t: "Time Travel: A History", a: "James Gleick", c: "Topic of interest", p: 313, gr: 3.58, isbn: "9780307908797", gid: "28587950" },
+    { t: "Hitler's American Model: The United States and the Making of Nazi Race Law", a: "James Q. Whitman", c: "Topic of interest", p: 208, gr: 3.9, isbn: "9780691172422", gid: "31951513" },
+    { t: "A Deadly Education", a: "Naomi Novik", c: "Book club", p: 321, gr: 3.93, isbn: "9780593128503", gid: "57640243" }
   ]
 };
