@@ -133,6 +133,7 @@ function refreshWatch() {
     const media = r.MEDIA || fill.m;
     if (!["Movie", "TV"].includes(media)) { errors.push(`${what}: media is "${r.MEDIA}"; it needs to be Movie or TV`); continue; }
     const name = media === "TV" && r.SEASON && !fix.noSeason ? `${base} S${r.SEASON}` : base;
+    if (!fix.again && fresh.some(d => d.month === month && d.media === media && d.name === name)) { notes.push(`${what}: entered twice in ${month}, so only the first is published; set "again" in scripts/fixes.json if it was a rewatch`); continue; }
     const known = [...OLD.watch, ...fresh].find(d => d.media === media && showOf(d.name) === base);
     const genres = fix.g || (r.GENRE ? genreList(r.GENRE) : fill.g || known?.genres);
     const year = fix.y || number(r.YEAR, what) || fill.y || known?.year;
@@ -153,7 +154,7 @@ function refreshWatch() {
 
 /* ---------- watchlist ---------- */
 function refreshQueue(watch) {
-  const list = rows("watchlist.json", ["MEDIA", "NAME", "YEAR", "GENRE", "INPUT - INTEREST", "REWATCH", "COMPLETE"]);
+  const list = rows("watchlist.json", ["MEDIA", "NAME", "YEAR", "GENRE", "REWATCH", "COMPLETE"]);
   if (!list) return null;
   const seen = new Set(watch.filter(d => d.done).map(d => d.media + norm(showOf(d.name))));
   const queue = [];
@@ -163,7 +164,7 @@ function refreshQueue(watch) {
     const t = fix.t || r.NAME, y = fix.y || number(r.YEAR, what), g = fix.g || (r.GENRE && mainGenre(genreList(r.GENRE)[0]));
     if (r.REWATCH.toUpperCase() !== "TRUE" && seen.has(r.MEDIA + norm(t))) { notes.push(`${what}: already in the watch history, so not published`); continue; }
     if (!y || !g) { errors.push(`${what}: needs a ${[!y && "year", !g && "genre"].filter(Boolean).join(" and ")}; add it to "watchlist" in scripts/fixes.json`); continue; }
-    queue.push(dropUndefined({ t, m: r.MEDIA, y, g, i: number(r["INPUT - INTEREST"], what) || undefined }));
+    queue.push(dropUndefined({ t, m: r.MEDIA, y, g, i: number(r["INPUT - INTEREST"] ?? "", what) || undefined }));
   }
   diff("watchlist", OLD.watchlist.queue, queue, q => q.m + norm(q.t));
   return queue;
