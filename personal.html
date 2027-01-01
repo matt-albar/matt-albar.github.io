@@ -11,8 +11,8 @@
 <script src="assets/theme.js"></script>
 <style>/* keep the nav on one line in mid-size windows */
 .nav a{white-space:nowrap}
-@media(max-width:1160px){.nav ul{gap:13px;font-size:13px}.nav .wrap{gap:12px}.nav-r{gap:12px}}
-@media(max-width:960px){.nav ul{display:none}}</style>
+@media(min-width:961px) and (max-width:1160px){.nav ul{gap:13px;font-size:13px}.nav .wrap{gap:12px}.nav-r{gap:12px}}
+#bumps .tagline{font:italic 500 20px/1.4 var(--serif);color:var(--ink)}#bumps .made{font-size:14px;color:var(--ink-3)}</style>
 </head>
 <body class="personal">
 <nav class="nav"><div class="wrap">
@@ -35,7 +35,7 @@
     <h2>West Milford Fantasy Football, 2010 to today</h2>
     <p>My biggest personal build: a full history and analytics site for our 12-team league. I stitched together NFL.com exports, years of league spreadsheets and Sleeper's live API into one dataset, then built standings, brackets, head-to-head records, all-play luck, playoff odds, draft grades and injury luck on top of it. It updates weekly during the season.</p>
   </div><a class="btn primary" href="https://matt-albar.github.io/wmffb/" target="_blank" rel="noopener">Open the league site ↗</a></div>
-  <div class="kv" id="ff-kv" style="grid-template-columns:repeat(5,1fr)"></div>
+  <div class="kv" id="ff-kv" style="--kv:5"></div>
   <div class="chart-row">
     <div class="card chart-card">
       <h3>My finish, season by season</h3>
@@ -56,7 +56,7 @@
       <p class="sub">Win % vs. points per game, managers with 4+ seasons since 2015. Dot size = all-time titles.</p>
       <div class="legend" id="ff-career-lg"></div>
       <div id="ff-career" class="chart"></div>
-      <p class="foot">Hover any dot for titles and playoff trips; the league site has the full leaderboard.</p>
+      <p class="foot">Hover or tap any dot for titles and playoff trips; the league site has the full leaderboard.</p>
     </div>
     <div class="card chart-card">
       <h3>Does a top draft pick matter?</h3>
@@ -101,7 +101,10 @@
   <div class="section-head"><div>
     <div class="eyebrow">Game · Free download</div>
     <h2>Bumps in the Night</h2>
-    <p>Maybe it's just the wind. A short first-person horror game set in a dark house, with a flashlight to see by. It takes a few minutes to play, and I built it in the Godot engine with Claude Code. The code and graphics are AI-assisted, and it's out now on itch.io.</p>
+    <p class="tagline">You're alone in the house. So what was that?</p>
+    <p>It's almost eleven. Lock the front door, turn off the lights, go to bed. Then something wakes you up.</p>
+    <p>Bumps in the Night is a 15-minute first-person horror game about being home alone and hearing something you can't explain. Follow the sounds through your dark house, find out what's wrong, and try to get back to sleep. What you hear changes each time you play.</p>
+    <p class="made">Made in the Godot engine with Claude Code. The code and graphics are AI-assisted.</p>
   </div><a class="btn primary" href="https://gekthegecko.itch.io/bumps-in-the-night" target="_blank" rel="noopener">Get it on itch.io ↗</a></div>
   <div class="chart-row">
     <figure class="card shot"><img src="assets/bumps-stairs.jpg" width="1280" height="720" loading="lazy" alt="Game screenshot: a flashlight beam pointing down a wooden staircase"></figure>
@@ -137,7 +140,7 @@
   <div class="chart-row">
     <div class="card chart-card">
       <h3>Guess vs. listing price</h3>
-      <p class="sub">Every house, log scale. Dots above the line were over-guessed. Hover for details.</p>
+      <p class="sub">Every house, log scale. Dots above the line were over-guessed. Hover or tap for details.</p>
       <div id="cg-scatter" class="chart"></div><p class="foot">The fitted line is flatter than perfect accuracy: a slope below 1 is regression to the mean in action.</p>
     </div>
     <div class="card chart-card">

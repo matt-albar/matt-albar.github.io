@@ -77,14 +77,14 @@ table.list .sub2 { color: var(--ink-3); font-size: 12px; }
 </div></header>
 
 <section class="proj" id="shelf" style="border-top:0;padding-top:24px"><div class="wrap">
-  <div class="kv" id="kv" style="grid-template-columns:repeat(6,1fr)"></div>
+  <div class="kv" id="kv" style="--kv:6"></div>
   <div class="card chart-card shelf-chart" style="margin-top:20px">
     <div class="ctrl"><h3 style="margin-right:auto">Every book since 2025, on one shelf</h3>
       <label for="shelf-sort">Arrange by</label>
       <select id="shelf-sort"><option value="date">Date finished</option><option value="cat">Category</option><option value="rating">My rating</option><option value="pages">Length</option></select></div>
-    <p class="sub">Taller spine, longer book; color is category. Hover a spine for details, click to open it on Goodreads.</p>
+    <p class="sub">Taller spine, longer book; color is category. Hover or tap a spine for details, click to open it on Goodreads.</p>
     <div class="legend" id="shelf-lg"></div>
-    <div id="shelf-svg" class="chart"></div>
+    <div id="shelf-svg" class="wide chart"></div>
     <details class="sr-table"><summary>Show as a table</summary><div class="tbl-wrap"><table class="list" id="read-tbl"></table></div></details>
   </div>
 </div></section>
@@ -129,7 +129,7 @@ table.list .sub2 { color: var(--ink-3); font-size: 12px; }
   <div class="chart-row">
     <div class="card chart-card">
       <h3>Cumulative pages finished</h3>
-      <p class="sub">Pages count toward the day I finished the book. Hover a step for the book.</p>
+      <p class="sub">Pages count toward the day I finished the book. Hover or tap a step for the book.</p>
       <div class="legend" id="cum-lg"></div>
       <div id="cum" class="chart"></div>
       <p class="foot" id="cum-foot"></p>

@@ -154,7 +154,7 @@ function drawShelf() {
   const hOf = b => Math.max(90, h(b.p || medPages));
   const H = m.t + 290 + m.b, base = m.t + 290;
   const el = d3.select("#shelf-svg"); el.selectAll("*").remove();
-  const svg = el.append("svg").attr("viewBox", `0 0 ${W} ${H}`);
+  const svg = el.append("svg").attr("viewBox", `0 0 ${W} ${H}`).style("min-width", mob(null, W * .85 + "px"));
   // shelf plank
   svg.append("rect").attr("x", 0).attr("y", base).attr("width", W).attr("height", 10).attr("rx", 2).attr("fill", "var(--wood)");
   svg.append("rect").attr("x", 0).attr("y", base + 10).attr("width", W).attr("height", 4).attr("fill", "var(--wood-dark)");
@@ -209,7 +209,7 @@ const both = done.filter(b => b.gr && hasRating(b));
 function drawScatter() {
   const P = colors();
   legend("sc-lg", [[P.s1, "Non-fiction"], [P.s2, "Fiction"]]);
-  const W = 560, H = 360, m = { t: 14, r: 16, b: 40, l: 58 };
+  const W = cw(560), H = 360, m = { t: 14, r: 16, b: 40, l: 58 };
   const svg = fresh("#scatter", W, H);
   const x = d3.scaleLinear().domain([Math.min(3.7, Math.floor(d3.min(both, b => b.gr) * 10) / 10), Math.max(4.5, Math.ceil(d3.max(both, b => b.gr) * 10) / 10)]).range([m.l, W - m.r]);
   const y = d3.scaleLinear().domain([2.25, 5.25]).range([H - m.b, m.t]);
@@ -234,7 +234,9 @@ function drawScatter() {
   const diff = pts.map(b => ({ ...b, d: b.r - b.gr })).sort((a, b) => a.d - b.d);
   const lab = [diff[0], diff[diff.length - 1], diff[diff.length - 2]];
   svg.append("g").selectAll("text").data(lab).join("text").attr("class", "halo lbl-strong")
-    .attr("x", b => b.cx + (b.cx > W * .5 ? -10 : 10)).attr("y", b => b.cy + 4).attr("text-anchor", b => b.cx > W * .5 ? "end" : "start").text(b => short(b.t));
+    .attr("x", b => b.cx + (b.cx > W * .5 ? -10 : 10)).attr("y", b => b.cy + 4).attr("text-anchor", b => b.cx > W * .5 ? "end" : "start").text(b => short(b.t))
+    .filter(phone).attr("text-anchor", "middle").attr("y", b => b.cy - 11) // phones: above the dot, kept inside the plot
+    .attr("x", function (b) { const h = this.getComputedTextLength() / 2; return Math.max(m.l + h, Math.min(W - h, b.cx)); });
   const above = diff.filter(b => b.d > 0).length;
   document.getElementById("sc-foot").textContent = `I rated ${above} of ${diff.length} books above their Goodreads average. Biggest gap below the crowd: ${short(diff[0].t)} (${diff[0].r}★ vs. ${diff[0].gr.toFixed(2)}). Books with no Goodreads score in the sheet are left out.`;
 }
@@ -245,12 +247,12 @@ function drawCatRating() {
   const P = colors();
   const data = d3.rollups(done.filter(hasRating), v => ({ n: v.length, val: d3.mean(v, b => b.r), best: v.slice().sort((a, b) => b.r - a.r)[0] }), b => b.c || "Untagged")
     .map(([key, v]) => ({ key, ...v })).sort((a, b) => b.val - a.val);
-  const W = 560, H = 40 * data.length + 30, m = { t: 6, r: 90, b: 24, l: 140 };
+  const W = cw(560), H = 40 * data.length + 30, m = { t: 6, r: mob(90, 98), b: 24, l: mob(140, 118) };
   const svg = fresh("#cat-rating", W, H);
   const y = d3.scaleBand().domain(data.map(d => d.key)).range([m.t, H - m.b]).padding(.3);
   const x = d3.scaleLinear().domain([0, 5]).range([m.l, W - m.r]);
   svg.append("g").attr("class", "grid").selectAll("line").data([0, 1, 2, 3, 4, 5]).join("line").attr("x1", x).attr("x2", x).attr("y1", m.t).attr("y2", H - m.b);
-  svg.append("g").selectAll("text").data([0, 1, 2, 3, 4, 5]).join("text").attr("x", x).attr("y", H - 6).attr("text-anchor", "middle").text(d => d + "★");
+  svg.append("g").selectAll("text").data(mob([0, 1, 2, 3, 4, 5], [0, 5])).join("text").attr("x", x).attr("y", H - 6).attr("text-anchor", "middle").text(d => d + "★");
   svg.append("line").attr("x1", x(avgMine)).attr("x2", x(avgMine)).attr("y1", m.t - 2).attr("y2", H - m.b).attr("stroke", P.ink).attr("stroke-dasharray", "4 4").attr("stroke-width", 1.5);
   const g = svg.append("g").selectAll("g").data(data).join("g")
     .on("mouseenter", (e, d) => showTip(e, `<b>${d.key}</b><br>${d.n} books · avg ${d.val.toFixed(2)}★<br>Top: ${esc(short(d.best.t))} (${d.best.r}★)`)).on("mousemove", moveTip).on("mouseleave", hideTip);
@@ -275,7 +277,7 @@ function drawCum() {
     });
     return { yr, pts: [{ doy: 0, c: 0 }, ...pts] };
   });
-  const W = 560, H = 320, m = { t: 14, r: 64, b: 28, l: 48 };
+  const W = cw(560), H = 320, m = { t: 14, r: 64, b: 28, l: 48 };
   const svg = fresh("#cum", W, H);
   const x = d3.scaleLinear().domain([0, 365]).range([m.l, W - m.r]);
   const y = d3.scaleLinear().domain([0, d3.max(series, s => s.pts.at(-1).c)]).nice().range([H - m.b, m.t]);
@@ -315,11 +317,11 @@ function drawMix() {
     const tagged = arr.filter(b => CATS.includes(b.c));
     return { key: k, n: tagged.length, total: arr.length, segs: CATS.map(c => ({ c, n: tagged.filter(b => b.c === c).length })).filter(s => s.n) };
   });
-  const W = 560, H = groups.length * 56 + 20, m = { t: 6, r: 12, b: 20, l: 110 };
+  const W = cw(560), H = groups.length * 56 + 20, m = { t: 6, r: 12, b: 20, l: mob(110, 96) };
   const svg = fresh("#mix", W, H);
   const y = d3.scaleBand().domain(groups.map(g => g.key)).range([m.t, H - m.b]).padding(.32);
   const x = d3.scaleLinear().domain([0, 1]).range([m.l, W - m.r]);
-  svg.append("g").selectAll("text").data([0, .25, .5, .75, 1]).join("text").attr("x", x).attr("y", H - 4).attr("text-anchor", "middle").text(pct);
+  svg.append("g").selectAll("text").data(mob([0, .25, .5, .75, 1], [0, .5, 1])).join("text").attr("x", x).attr("y", H - 4).attr("text-anchor", "middle").text(pct);
   groups.forEach(gp => {
     let acc = 0;
     const g = svg.append("g");

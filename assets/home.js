@@ -27,12 +27,12 @@ function hero() {
   const P = colors(), sr = +document.getElementById("sr").value / 100;
   document.getElementById("sr-v").textContent = Math.round(sr * 100) + "%";
   const data = METHODS.map(d => ({ ...d, p: successRate(d.r, sr) }));
-  const W = 520, H = 268, m = { t: 6, r: 44, b: 22, l: 150 };
+  const W = cw(520), H = 268, m = { t: 6, r: mob(44, 36), b: 22, l: mob(150, 142) };
   const svg = fresh("#hero-chart", W, H);
   const y = d3.scaleBand().domain(data.map(d => d.m)).range([m.t, H - m.b]).padding(.3);
   const x = d3.scaleLinear().domain([0, 1]).range([m.l, W - m.r]);
   svg.append("g").attr("class", "grid").selectAll("line").data([.25, .5, .75, 1]).join("line").attr("x1", x).attr("x2", x).attr("y1", m.t).attr("y2", H - m.b);
-  svg.append("g").selectAll("text").data([0, .25, .5, .75, 1]).join("text").attr("x", x).attr("y", H - 4).attr("text-anchor", "middle").text(d3.format(".0%"));
+  svg.append("g").selectAll("text").data(mob([0, .25, .5, .75, 1], [0, .5, 1])).join("text").attr("x", x).attr("y", H - 4).attr("text-anchor", "middle").text(d3.format(".0%"));
   svg.append("g").selectAll("path").data(data).join("path")
     .attr("d", d => hBarPath(x(0), y(d.m), x(d.p) - x(0), y.bandwidth()))
     .attr("fill", d => d.r === 0 ? P.muted : P.s1)

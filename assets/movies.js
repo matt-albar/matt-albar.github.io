@@ -151,7 +151,7 @@ function drawMarquee() {
   const maxN = d3.max(months, m => (by.get(key(m)) || []).length);
   const W = 1072, th = 12, gap = 2, m = { t: 22, r: 4, b: 40, l: 4 }, H = m.t + maxN * (th + gap) + m.b;
   const x = d3.scaleBand().domain(months.map(key)).range([m.l, W - m.r]).paddingInner(.16);
-  const svg = fresh("#mq", W, H), base = H - m.b;
+  const svg = fresh("#mq", W, H).style("min-width", mob(null, W * .85 + "px")), base = H - m.b;
   const tiles = months.flatMap(mo => (by.get(key(mo)) || []).slice().sort(order).map((d, j) => ({ d, k: key(mo), j })));
   svg.append("g").selectAll("rect").data(tiles).join("rect")
     .attr("x", t => x(t.k)).attr("y", t => base - (t.j + 1) * (th + gap) + gap).attr("width", x.bandwidth()).attr("height", th).attr("rx", 3)
@@ -244,7 +244,7 @@ function axisY(svg, y, m, W, ticks, fmt) {
 function drawGenreStrip() {
   const P = colors(), cats = [...GENRES, "Other"];
   const stats = cats.map(c => { const v = rated.filter(d => d.cat === c); return { c, v, n: v.length, avg: d3.mean(v, d => d.rating) }; });
-  const W = 1072, rowH = 50, m = { t: 18, r: 150, b: 34, l: 110 }, H = m.t + rowH * cats.length + m.b;
+  const W = cw(1072), rowH = 50, m = { t: 18, r: mob(150, 50), b: 34, l: mob(110, 84) }, H = m.t + rowH * cats.length + m.b;
   const svg = fresh("#genre-strip", W, H);
   const x = d3.scaleLinear().domain([0.75, 5.25]).range([m.l, W - m.r]);
   const y = d3.scaleBand().domain(cats).range([m.t, H - m.b]).padding(.12);
@@ -262,7 +262,7 @@ function drawGenreStrip() {
       .attr("fill", col).attr("fill-opacity", .8).attr("stroke", P.surface).attr("stroke-width", 1.5)
       .call(tipOn, p => `<b>${esc(p.d.title)}</b><br>${p.d.media} · ${esc(p.d.genres.join(", "))}<br>${starStr(p.d.rating)} ${p.d.rating}`);
     g.append("rect").attr("x", x(s.avg) - 2).attr("y", -2).attr("width", 4).attr("height", y.bandwidth() + 4).attr("rx", 2).attr("fill", P.ink);
-    g.append("text").attr("x", W - m.r + 14).attr("y", y.bandwidth() / 2 + 4).html(`<tspan class="lbl-strong">${s.avg.toFixed(2)}★</tspan><tspan dx="8">${s.n} titles</tspan>`);
+    g.append("text").attr("x", W - m.r + 14).attr("y", y.bandwidth() / 2 + 4).html(`<tspan class="lbl-strong">${s.avg.toFixed(2)}★</tspan>${mob(`<tspan dx="8">${s.n} titles</tspan>`, "")}`);
   });
   const ranked = stats.filter(s => s.c !== "Other").sort((a, b) => b.avg - a.avg);
   setText("gr-foot", `Highest-rated genre: ${ranked[0].c} (${ranked[0].avg.toFixed(2)}★). Lowest: ${ranked[ranked.length - 1].c} (${ranked[ranked.length - 1].avg.toFixed(2)}★). Sitcoms and rom-coms count as Comedy; Other is mostly sci-fi and thrillers. Primary genre only.`);
@@ -276,7 +276,7 @@ function drawArcs() {
     .map(([show, v]) => { const s = d3.rollups(v, w => d3.mean(w, d => d.rating), d => d.season).sort((a, b) => a[0] - b[0]).map(([season, r]) => ({ season, r }));
       return { show, s, delta: s[s.length - 1].r - s[0].r }; })
     .filter(d => d.s.length >= 3).sort((a, b) => a.delta - b.delta);
-  const W = 560, H = 320, m = { t: 14, r: 150, b: 32, l: 36 }, svg = fresh("#arcs", W, H);
+  const W = cw(560), H = 320, m = { t: 14, r: mob(150, 24), b: 32, l: 36 }, svg = fresh("#arcs", W, H);
   const x = d3.scaleLinear().domain([1, d3.max(shows, d => d3.max(d.s, p => p.season))]).range([m.l, W - m.r]);
   const y = d3.scaleLinear().domain([1.5, 5.2]).range([H - m.b, m.t]);
   axisY(svg, y, m, W - m.r + 8, [2, 3, 4, 5], d => d + "★");
@@ -311,7 +311,7 @@ const FRANCHISES = [
 function drawSequels() {
   const P = colors();
   const fr = FRANCHISES.map(([name, f]) => ({ name, v: movies.filter(d => f(d) && !d.rewatch).sort((a, b) => a.year - b.year || a.i - b.i) })).filter(f => f.v.length >= 2);
-  const cols = 3, rows = Math.ceil(fr.length / cols), W = 560, pw = W / cols, ph = 100, H = rows * ph + 4;
+  const cols = mob(3, 2), rows = Math.ceil(fr.length / cols), W = cw(560), pw = W / cols, ph = 100, H = rows * ph + 4;
   const svg = fresh("#sequels", W, H);
   const y = d3.scaleLinear().domain([1, 5]).range([ph - 22, 26]);
   fr.forEach((f, k) => {
@@ -337,10 +337,10 @@ function drawEra() {
   const P = colors();
   const mv = movies.filter(d => d.year && d.rating && !d.rewatch).map(d => ({ ...d, fresh: d.year >= d.yr - 1 }));
   legend("era-lg", [[P.s1, "New release (out within a year of watching)"], [P.s2, "Catalog (older)"]]);
-  const W = 1072, H = 300, m = { t: 14, r: 16, b: 30, l: 40 }, svg = fresh("#era", W, H), END = TODAY.getUTCFullYear() + 1;
+  const W = cw(1072), H = 300, m = { t: 14, r: 16, b: 30, l: 40 }, svg = fresh("#era", W, H), END = TODAY.getUTCFullYear() + 1;
   const x = d3.scaleLinear().domain([1950, END]).range([m.l, W - m.r]), y = d3.scaleLinear().domain([0.75, 5.25]).range([H - m.b, m.t]);
   axisY(svg, y, m, W, [1, 2, 3, 4, 5], d => d + "★");
-  svg.append("g").selectAll("text").data(d3.range(1950, END + 1, 10)).join("text").attr("x", x).attr("y", H - 8).attr("text-anchor", "middle").text(d => d);
+  svg.append("g").selectAll("text").data(d3.range(1950, END + 1, mob(10, 20))).join("text").attr("x", x).attr("y", H - 8).attr("text-anchor", "middle").text(d => d);
   // decade averages only where there are at least 4 movies, so one film can't make a decade
   const dec = d3.rollups(mv, v => [d3.mean(v, d => d.rating), v.length], d => Math.floor(d.year / 10) * 10).filter(d => d[1][1] >= 4)
     .map(([k, [a, n]]) => [k, a, n]).sort((a, b) => a[0] - b[0]);
@@ -368,7 +368,7 @@ function drawCum() {
     return { yr, pts };
   });
   legend("cum-lg", series.slice().reverse().map(s => [colOf(s.yr), s.yr + (s.yr === TODAY.getUTCFullYear() ? ` (through ${d3.utcFormat("%b %-d")(TODAY)})` : s.yr === YEARS[0] ? " (from Feb)" : "")]));
-  const W = 560, H = 280, m = { t: 14, r: 50, b: 28, l: 44 }, svg = fresh("#cum", W, H);
+  const W = cw(560), H = 280, m = { t: 14, r: 50, b: 28, l: 44 }, svg = fresh("#cum", W, H);
   const x = d3.scaleLinear().domain([0, 11]).range([m.l, W - m.r]), y = d3.scaleLinear().domain([0, d3.max(series, s => s.pts[s.pts.length - 1].c)]).nice().range([H - m.b, m.t]);
   axisY(svg, y, m, W, y.ticks(5), d => num(d));
   svg.append("g").selectAll("text").data(d3.range(12)).join("text").attr("x", x).attr("y", H - 8).attr("text-anchor", "middle").text(d => "JFMAMJJASOND"[d]);
@@ -401,7 +401,7 @@ function drawSeason() {
   legend("season-lg", cats.map(c => [catColor(c), c]));
   const data = d3.range(12).map(mo => { const v = items.filter(d => d.mo === mo); const o = { mo, n: v.length }; cats.forEach(c => o[c] = v.filter(d => d.cat === c).length / (v.length || 1)); return o; });
   const stack = d3.stack().keys(cats)(data);
-  const W = 560, H = 280, m = { t: 10, r: 8, b: 28, l: 40 }, svg = fresh("#season", W, H);
+  const W = cw(560), H = 280, m = { t: 10, r: 8, b: 28, l: 40 }, svg = fresh("#season", W, H);
   const x = d3.scaleBand().domain(d3.range(12)).range([m.l, W - m.r]).padding(.18), y = d3.scaleLinear().domain([0, 1]).range([H - m.b, m.t]);
   axisY(svg, y, m, W, [0, .25, .5, .75, 1], pct);
   svg.append("g").selectAll("text").data(d3.range(12)).join("text").attr("x", d => x(d) + x.bandwidth() / 2).attr("y", H - 8).attr("text-anchor", "middle")
@@ -422,10 +422,10 @@ function drawBinges() {
   const b = d3.rollups(tv, v => ({ h: d3.sum(v, d => d.hours), v }), d => d.show + "|" + d.month).map(([k, o]) => ({ show: k.split("|")[0], date: o.v[0].date, ...o, cat: o.v[0].cat }))
     .sort((a, b) => b.h - a.h).slice(0, 10);
   document.getElementById("binge-lg").innerHTML = "";
-  const W = 1072, rowH = 28, m = { t: 4, r: 130, b: 4, l: 230 }, H = m.t + rowH * b.length + m.b, svg = fresh("#binges", W, H);
-  const x = d3.scaleLinear().domain([0, d3.max(b, d => d.h)]).range([m.l, W - m.r]), y = d3.scaleBand().domain(d3.range(b.length)).range([m.t, H - m.b]).padding(.25);
+  const W = cw(1072), rowH = mob(28, 46), m = { t: mob(4, 22), r: mob(130, 106), b: 4, l: mob(230, 0) }, H = m.t + rowH * b.length + m.b, svg = fresh("#binges", W, H);
+  const x = d3.scaleLinear().domain([0, d3.max(b, d => d.h)]).range([m.l, W - m.r]), y = d3.scaleBand().domain(d3.range(b.length)).range([m.t, H - m.b]).padding(mob(.25, .55));
   const row = svg.append("g").selectAll("g").data(b).join("g").attr("transform", (d, i) => `translate(0,${y(i)})`);
-  row.append("text").attr("x", m.l - 12).attr("y", y.bandwidth() / 2 + 4).attr("text-anchor", "end").html(d => `<tspan class="lbl-strong">${esc(d.show)}</tspan><tspan dx="6">${fmtM(d.date)}</tspan>`);
+  row.append("text").attr("x", mob(m.l - 12, 0)).attr("y", mob(y.bandwidth() / 2 + 4, -6)).attr("text-anchor", mob("end", "start")).html(d => `<tspan class="lbl-strong">${esc(d.show)}</tspan><tspan dx="6">${fmtM(d.date)}</tspan>`);
   row.append("path").attr("d", d => hBarPath(m.l, 0, x(d.h) - m.l, y.bandwidth(), 4)).attr("fill", (d, i) => i === 0 ? P.s2 : P.s1)
     .call(tipOn, d => `<b>${esc(d.show)}</b>, ${fmtM(d.date)}<br>${d.v.map(s => s.season ? "S" + s.season : "special").join(", ")} · ${Math.round(d.h)} hours<br>Avg rating ${d3.mean(d.v, s => s.rating).toFixed(1)}★`);
   row.append("text").attr("x", d => x(d.h) + 8).attr("y", y.bandwidth() / 2 + 4).text(d => `${Math.round(d.h)} h · ${d.v.length} season${d.v.length > 1 ? "s" : ""}`);
